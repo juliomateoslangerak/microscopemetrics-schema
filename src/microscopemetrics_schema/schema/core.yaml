@@ -14,6 +14,7 @@ prefixes:
 
 imports:
   - linkml:types
+  - measurements
 
 default_range: string
 
@@ -601,10 +602,6 @@ classes:
         required: false
         multivalued: false
 
-  KeyMeasurement:
-    description: A dict-like of key measurements.
-    abstract: true
-
   Table:
     is_a: MetricsObject
     description: A microscope-metrics table
@@ -684,13 +681,11 @@ slots:
 
   # MetricsOutput slots
   key_measurements:
-    range: KeyMeasurement
-    description: >-
-      A list of KeyMeasurement subclasses summarizing the most important
-      measurements as a function of, for example, channels
+    range: KeyMeasurementsSeries
     required: true
     multivalued: true
     inlined: true
+    inlined_as_list: true
   intensity_profiles:
     range: Table
     description: >-
@@ -1081,20 +1076,6 @@ enums:
         description: The XZ plane
       YZ:
         description: The YZ plane
-
-  AxisEnum:
-    description: The axis of the image
-    permissible_values:
-      X:
-        description: The X axis
-      Y:
-        description: The Y axis
-      Z:
-        description: The Z axis
-      C:
-        description: The C axis
-      T:
-        description: The T axis
 
   CommentTypesEnum:
     description: The type of the comment

@@ -1,0 +1,166 @@
+id: https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/measurements
+name: measurements
+prefixes:
+  linkml: https://w3id.org/linkml/
+  isa: https://isa-specs.readthedocs.io/en/latest/isamodel.html#
+  schema: http://schema.org/
+  ome: https://www.openmicroscopy.org/Schemas/Documentation/Generated/OME-2016-06/ome.html#
+  ORCID: https://orcid.org/
+  wiki: https://en.wikipedia.org/wiki/
+  qudt: http://qudt.org/schema/qudt/
+
+imports:
+  - linkml:types
+#  - qudt
+
+default_range: string
+
+classes:
+  KeyMeasurementsSeries:
+    description: >-
+      A series of Measurements sharing the same conditional origin
+    abstract: true
+
+  Measurement:
+    description: >-
+      A derived measurement taken in a metrics dataset
+#    abstract: true
+    slots:
+      - value
+      - error
+      - unit
+      - domain
+      - dimension
+      - aggregation_method
+
+  HasImage:
+    mixin: true
+    slots:
+      - image_name
+      - image_id
+
+  HasChannel:
+    mixin: true
+    slots:
+      - channel_name
+      - channel_nr
+      - ex_wavelength
+      - em_wavelength
+
+  HasMeasurementDevice:
+    mixin: true
+    slots:
+      - measurement_device
+
+  HasMeasuredDevice:
+    mixin: true
+    slots:
+      - measured_device
+
+
+slots:
+  measurement:
+    range: Measurement
+    abstract: true
+    multivalued: false
+
+  ex_wavelength:
+    range: integer
+    description: >-
+      The excitation wavelength used during acquisition
+    required: false
+  em_wavelength:
+    range: integer
+    description: >-
+      The emission wavelength used during acquisition
+    required: false
+  measurement_device:
+    range: string
+    description: Device used for measurement
+    required: true
+  measured_device:
+    range: string
+    description: Device measured by measurement_device
+    required: true
+
+  value:
+    range: float
+    multivalued: false
+    description: >-
+      The literal value of the measurement
+    required: true
+  unit:
+    range: unit
+  error:
+    range: float
+    multivalued: false
+    description: >-
+      The literal indicating the systematic error measured
+    required: false
+  domain:
+    range: DomainEnum
+    description: >-
+      Enum describing the domain of the measurement
+    required: false
+  dimension:
+    range: DimensionEnum
+    description: >-
+      Enum describing in which dimension the measurement is taken
+  aggregation_method:
+    range: AggregationMethod
+    description: >-
+      Method used to aggregate the measurements
+  min_value:
+    range: float
+    multivalued: false
+    description: >-
+      The minimum value of the measurement
+    required: false
+  max_value:
+    range: float
+    multivalued: false
+    description: >-
+      The maximum value of the measurement
+    required: false
+
+enums:
+  DomainEnum:
+    description: Enum describing the physical domain of the measurement
+    permissible_values:
+      SPACE:
+        description: The physical space
+      TIME:
+        description: The temporal domain
+  DimensionEnum:
+    description: Possible axis of measurement
+    permissible_values:
+      X:
+        description: The X axis
+      Y:
+        description: The Y axis
+      Z:
+        description: The Z axis
+      C:
+        description: The C axis
+      T:
+        description: The T axis
+      XY:
+        description: The XY plane
+      XZ:
+        description: The XZ plane
+      YZ:
+        description: The YZ plane
+
+  AggregationMethod:
+    description: Methods for data aggregation
+    permissible_values:
+      MEAN:
+        description: The mean value
+      MEDIAN:
+        description: The median value
+      MAX:
+        description: The maximum value
+      MIN:
+        description: The minimum value
+      STD:
+        description: The standard deviation of the mean

@@ -58,7 +58,7 @@ classes:
         range: StageDriftKeyMeasurement
 
   StageDriftKeyMeasurement:
-    is_a: KeyMeasurement
+    is_a: KeyMeasurementsSeries
     slots:
       - stabilization_timepoint_x
       - stabilization_timepoint_y

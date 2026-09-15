@@ -20,6 +20,7 @@ default_range: string
 imports:
   - linkml:types
   - core
+  - measurements
   - analyses/field_illumination
   - analyses/psf_beads
   - analyses/coregistration

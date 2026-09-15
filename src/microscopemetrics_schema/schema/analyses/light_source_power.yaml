@@ -49,10 +49,11 @@ classes:
 
 
   LightSourcePowerKeyMeasurement:
-    is_a: KeyMeasurement
+    is_a: KeyMeasurementsSeries
+    mixins:
+      - HasMeasurementDevice
+      - HasMeasuredDevice
     slots:
-      - light_source
-      - power_meter
       - measuring_location
       - nr_of_measurements
       - power_mean_mw

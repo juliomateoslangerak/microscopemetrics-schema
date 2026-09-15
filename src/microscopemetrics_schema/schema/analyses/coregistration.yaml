@@ -63,14 +63,12 @@ classes:
         range: CoRegistrationKeyMeasurement
 
   CoRegistrationKeyMeasurement:
-    is_a: KeyMeasurement
+    is_a: KeyMeasurementsSeries
+    mixins:
+      - HasChannel
     slots:
       - reference_channel_name
       - reference_channel_nr
-      - channel_name
-      - channel_nr
-      - excitation_wavelength_nm
-      - emission_wavelength_nm
       - total_bead_count
       - considered_valid_count
       - considered_self_proximity_count
