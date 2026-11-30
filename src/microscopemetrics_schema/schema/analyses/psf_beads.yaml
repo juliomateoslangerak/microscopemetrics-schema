@@ -164,7 +164,7 @@ classes:
         range: PSFBeadsKeyMeasurement
 
   PSFBeadsKeyMeasurement:
-    is_a: KeyMeasurementsSeries
+    is_a: MeasurementsSeries
     mixins:
       - HasChannel
     slots:

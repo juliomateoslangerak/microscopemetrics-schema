@@ -63,7 +63,7 @@ classes:
         range: CoRegistrationKeyMeasurement
 
   CoRegistrationKeyMeasurement:
-    is_a: KeyMeasurementsSeries
+    is_a: MeasurementsSeries
     mixins:
       - HasChannel
     slots:

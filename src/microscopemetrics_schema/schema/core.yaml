@@ -681,7 +681,7 @@ slots:
 
   # MetricsOutput slots
   key_measurements:
-    range: KeyMeasurementsSeries
+    range: MeasurementsSeries
     required: true
     multivalued: true
     inlined: true

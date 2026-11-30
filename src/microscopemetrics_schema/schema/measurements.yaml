@@ -16,7 +16,7 @@ imports:
 default_range: string
 
 classes:
-  KeyMeasurementsSeries:
+  MeasurementsSeries:
     description: >-
       A series of Measurements sharing the same conditional origin
     abstract: true
@@ -24,11 +24,10 @@ classes:
   Measurement:
     description: >-
       A derived measurement taken in a metrics dataset
-#    abstract: true
+    abstract: true
     slots:
       - value
       - error
-      - unit
       - domain
       - dimension
       - aggregation_method
@@ -59,11 +58,6 @@ classes:
 
 
 slots:
-  measurement:
-    range: Measurement
-    abstract: true
-    multivalued: false
-
   ex_wavelength:
     range: integer
     description: >-
@@ -89,8 +83,6 @@ slots:
     description: >-
       The literal value of the measurement
     required: true
-  unit:
-    range: unit
   error:
     range: float
     multivalued: false
@@ -106,21 +98,11 @@ slots:
     range: DimensionEnum
     description: >-
       Enum describing in which dimension the measurement is taken
+    required: false
   aggregation_method:
-    range: AggregationMethod
+    range: AggregationMethodEnum
     description: >-
       Method used to aggregate the measurements
-  min_value:
-    range: float
-    multivalued: false
-    description: >-
-      The minimum value of the measurement
-    required: false
-  max_value:
-    range: float
-    multivalued: false
-    description: >-
-      The maximum value of the measurement
     required: false
 
 enums:
@@ -131,6 +113,8 @@ enums:
         description: The physical space
       TIME:
         description: The temporal domain
+      INTENSITY:
+        description: The light intensity domain
   DimensionEnum:
     description: Possible axis of measurement
     permissible_values:
@@ -151,13 +135,15 @@ enums:
       YZ:
         description: The YZ plane
 
-  AggregationMethod:
+  AggregationMethodEnum:
     description: Methods for data aggregation
     permissible_values:
       MEAN:
         description: The mean value
       MEDIAN:
         description: The median value
+      RATIO:
+        description: The ratio value
       MAX:
         description: The maximum value
       MIN:

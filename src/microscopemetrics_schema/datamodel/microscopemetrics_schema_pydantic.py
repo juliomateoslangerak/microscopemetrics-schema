@@ -73,6 +73,7 @@ linkml_meta = LinkMLMeta({'default_prefix': 'microscopemetrics_schema',
      'id': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema',
      'imports': ['linkml:types',
                  'core',
+                 'measurements',
                  'analyses/field_illumination',
                  'analyses/psf_beads',
                  'analyses/coregistration',
@@ -110,32 +111,6 @@ class PlaneAxisEnum(str, Enum):
     YZ = "YZ"
     """
     The YZ plane
-    """
-
-
-class AxisEnum(str, Enum):
-    """
-    The axis of the image
-    """
-    X = "X"
-    """
-    The X axis
-    """
-    Y = "Y"
-    """
-    The Y axis
-    """
-    Z = "Z"
-    """
-    The Z axis
-    """
-    C = "C"
-    """
-    The C axis
-    """
-    T = "T"
-    """
-    The T axis
     """
 
 
@@ -234,6 +209,84 @@ class OMEROObjectTypeEnum(str, Enum):
     FILEANNOTATION = "FILEANNOTATION"
     """
     A file
+    """
+
+
+class DomainEnum(str, Enum):
+    """
+    Enum describing the physical domain of the measurement
+    """
+    SPACE = "SPACE"
+    """
+    The physical space
+    """
+    TIME = "TIME"
+    """
+    The temporal domain
+    """
+
+
+class DimensionEnum(str, Enum):
+    """
+    Possible axis of measurement
+    """
+    X = "X"
+    """
+    The X axis
+    """
+    Y = "Y"
+    """
+    The Y axis
+    """
+    Z = "Z"
+    """
+    The Z axis
+    """
+    C = "C"
+    """
+    The C axis
+    """
+    T = "T"
+    """
+    The T axis
+    """
+    XY = "XY"
+    """
+    The XY plane
+    """
+    XZ = "XZ"
+    """
+    The XZ plane
+    """
+    YZ = "YZ"
+    """
+    The YZ plane
+    """
+
+
+class AggregationMethod(str, Enum):
+    """
+    Methods for data aggregation
+    """
+    MEAN = "MEAN"
+    """
+    The mean value
+    """
+    MEDIAN = "MEDIAN"
+    """
+    The median value
+    """
+    MAX = "MAX"
+    """
+    The maximum value
+    """
+    MIN = "MIN"
+    """
+    The minimum value
+    """
+    STD = "STD"
+    """
+    The standard deviation of the mean
     """
 
 
@@ -490,7 +543,7 @@ class MetricsOutput(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'abstract': True,
          'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/core'})
 
-    key_measurements: list[KeyMeasurement] = Field(default=..., description="""A list of KeyMeasurement subclasses summarizing the most important measurements as a function of, for example, channels""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
+    key_measurements: list[MeasurementsSeries] = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     comment: Optional[Comment] = Field(default=None, description="""A human readable comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     processing_application: list[str] = Field(default=..., description="""The application used to process the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     processing_version: list[str] = Field(default=..., description="""The version of the application used to process the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
@@ -596,16 +649,8 @@ class Channel(MetricsObject):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/core'})
 
-    excitation_wavelength_nm: Optional[float] = Field(default=None, description="""The excitation wavelength in nm""", json_schema_extra = { "linkml_meta": {'domain_of': ['Channel',
-                       'FieldIlluminationKeyMeasurement',
-                       'PSFBeadsKeyMeasurement',
-                       'CoRegistrationKeyMeasurement',
-                       'UserExperimentKeyMeasurement']} })
-    emission_wavelength_nm: Optional[float] = Field(default=None, description="""The emission wavelength in nm""", json_schema_extra = { "linkml_meta": {'domain_of': ['Channel',
-                       'FieldIlluminationKeyMeasurement',
-                       'PSFBeadsKeyMeasurement',
-                       'CoRegistrationKeyMeasurement',
-                       'UserExperimentKeyMeasurement']} })
+    excitation_wavelength_nm: Optional[float] = Field(default=None, description="""The excitation wavelength in nm""", json_schema_extra = { "linkml_meta": {'domain_of': ['Channel']} })
+    emission_wavelength_nm: Optional[float] = Field(default=None, description="""The emission wavelength in nm""", json_schema_extra = { "linkml_meta": {'domain_of': ['Channel']} })
     data_reference: Optional[DataReference] = Field(default=None, description="""A reference to the data""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsObject']} })
     linked_references: Optional[list[DataReference]] = Field(default=None, description="""A list of linked references""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsObject']} })
     name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
@@ -867,16 +912,6 @@ class RoiMeasurements(ConfiguredBaseModel):
     measurements_table: Optional[Table] = Field(default=None, description="""Linked table of measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['RoiMeasurements']} })
 
 
-class KeyMeasurement(ConfiguredBaseModel):
-    """
-    A dict-like of key measurements.
-    """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'abstract': True,
-         'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/core'})
-
-    pass
-
-
 class Table(MetricsObject):
     """
     A microscope-metrics table
@@ -890,6 +925,62 @@ class Table(MetricsObject):
     linked_references: Optional[list[DataReference]] = Field(default=None, description="""A list of linked references""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsObject']} })
     name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+
+
+class MeasurementsSeries(ConfiguredBaseModel):
+    """
+    A series of Measurements sharing the same conditional origin
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'abstract': True,
+         'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/measurements'})
+
+    pass
+
+
+class Measurement(ConfiguredBaseModel):
+    """
+    A derived measurement taken in a metrics dataset
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'abstract': True,
+         'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/measurements'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class HasImage(ConfiguredBaseModel):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/measurements',
+         'mixin': True})
+
+    image_name: Optional[str] = Field(default=None, description="""The name of the image where the measurement was taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasImage']} })
+    image_id: Optional[str] = Field(default=None, description="""The id of the image where the measurement was taken. If images are originary in OMERO this is the image_id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasImage']} })
+
+
+class HasChannel(ConfiguredBaseModel):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/measurements',
+         'mixin': True})
+
+    channel_name: Optional[str] = Field(default=None, description="""The channel name to which the measurements apply""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasChannel']} })
+    channel_nr: Optional[int] = Field(default=None, description="""The channel number to which the measurements apply""", ge=0, json_schema_extra = { "linkml_meta": {'domain_of': ['HasChannel', 'StageDriftInputParameters']} })
+    ex_wavelength: Optional[int] = Field(default=None, description="""The excitation wavelength used during acquisition""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasChannel']} })
+    em_wavelength: Optional[int] = Field(default=None, description="""The emission wavelength used during acquisition""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasChannel']} })
+
+
+class HasMeasurementDevice(ConfiguredBaseModel):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/measurements',
+         'mixin': True})
+
+    measurement_device: str = Field(default=..., description="""Device used for measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasMeasurementDevice']} })
+
+
+class HasMeasuredDevice(ConfiguredBaseModel):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/measurements',
+         'mixin': True})
+
+    measured_device: str = Field(default=..., description="""Device measured by measurement_device""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasMeasuredDevice']} })
 
 
 class HomogeneousField(Sample):
@@ -1005,7 +1096,7 @@ class FieldIlluminationOutput(MetricsOutput):
     roi_centers_fitted: Optional[list[Roi]] = Field(default=None, description="""Point ROIs marking the fitted center of the area of maximum illumination. One point per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationOutput']} })
     roi_centers_max_intensity: Optional[list[Roi]] = Field(default=None, description="""Point ROIs marking the maximum intensity of the area of maximum illumination. One point per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationOutput']} })
     roi_center_region: Optional[list[Roi]] = Field(default=None, description="""Mask ROIs marking the area of maximum illumination. One mask per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationOutput']} })
-    key_measurements: list[FieldIlluminationKeyMeasurement] = Field(default=..., description="""A list of KeyMeasurement subclasses summarizing the most important measurements as a function of, for example, channels""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
+    key_measurements: list[FieldIlluminationKeyMeasurement] = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     comment: Optional[Comment] = Field(default=None, description="""A human readable comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     processing_application: list[str] = Field(default=..., description="""The application used to process the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     processing_version: list[str] = Field(default=..., description="""The version of the application used to process the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
@@ -1018,74 +1109,595 @@ class FieldIlluminationOutput(MetricsOutput):
     validation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime of the validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
 
 
-class FieldIlluminationKeyMeasurement(KeyMeasurement):
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination'})
+class FieldIlluminationKeyMeasurement(HasChannel, HasImage, MeasurementsSeries):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'mixins': ['HasImage', 'HasChannel']})
 
-    image_name: Optional[str] = Field(default=None, description="""The name of the image where the measurement was taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    image_id: Optional[str] = Field(default=None, description="""The id of the image where the measurement was taken. If images are originary in OMERO this is the image_id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    channel_name: Optional[str] = Field(default=None, description="""The channel name to which the measurements apply""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement',
-                       'PSFBeadsKeyMeasurement',
-                       'CoRegistrationKeyMeasurement',
-                       'UserExperimentKeyMeasurement']} })
-    channel_nr: Optional[int] = Field(default=None, description="""The channel number to which the measurements apply""", ge=0, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement',
-                       'PSFBeadsKeyMeasurement',
-                       'CoRegistrationKeyMeasurement',
-                       'StageDriftInputParameters',
-                       'UserExperimentKeyMeasurement']} })
-    excitation_wavelength_nm: Optional[float] = Field(default=None, description="""The excitation wavelength in nm""", json_schema_extra = { "linkml_meta": {'domain_of': ['Channel',
-                       'FieldIlluminationKeyMeasurement',
-                       'PSFBeadsKeyMeasurement',
-                       'CoRegistrationKeyMeasurement',
-                       'UserExperimentKeyMeasurement']} })
-    emission_wavelength_nm: Optional[float] = Field(default=None, description="""The emission wavelength in nm""", json_schema_extra = { "linkml_meta": {'domain_of': ['Channel',
-                       'FieldIlluminationKeyMeasurement',
-                       'PSFBeadsKeyMeasurement',
-                       'CoRegistrationKeyMeasurement',
-                       'UserExperimentKeyMeasurement']} })
-    center_region_intensity_fraction: Optional[float] = Field(default=None, description="""The fraction of the upper intensity range occupied by the center of illumination region. That is, a value of 0.1 means that the center of illumination occupies the top 10% of the intensity range. microscope-metrics tries to adapt the threshold of this intensity so that the area occupied is not too large. One value per channel.""", ge=0.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    center_region_area_fraction: Optional[float] = Field(default=None, description="""The fraction of the area occupied by the center of illumination region. If the centre upper intensity fraction is 0.1, that means that the center of illumination occupies 10% of the area of the image. One value per channel.""", ge=0.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    center_of_mass_y: Optional[float] = Field(default=None, description="""The y coordinate of the center of mass of the center of illumination region. In pixels. One value per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    center_of_mass_y_relative: Optional[float] = Field(default=None, description="""The relative y position of the center of mass of the center of illumination region. Relative to the image size along that axis. -1.0 is upper edge, 0.0 is center and 1.0 is lower edge. One value per channel.""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    center_of_mass_x: Optional[float] = Field(default=None, description="""The x coordinate of the center of mass of the center of illumination region. In pixels. One value per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    center_of_mass_x_relative: Optional[float] = Field(default=None, description="""The relative x position of the center of mass of the center of illumination region. Relative to the image size along that axis. -1.0 is left edge, 0.0 is center and 1.0 is right edge. One value per channel.""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    center_of_mass_distance_relative: Optional[float] = Field(default=None, description="""The relative distance of the centers of mass to the center of the image. Relative to the distance to an image edge. 1.0 is centered, 0.0 is at the lateral edge. Negative values when center is towards the corner of the image.""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    center_geometric_y: Optional[float] = Field(default=None, description="""The y coordinate of the geometric center of the center of illumination region. In pixels. One value per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    center_geometric_y_relative: Optional[float] = Field(default=None, description="""The relative y position of the geometric center of the center of illumination region. Relative to the image size along that axis. -1.0 is upper edge, 0.0 is center and 1.0 is lower edge. One value per channel.""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    center_geometric_x: Optional[float] = Field(default=None, description="""The x coordinate of the geometric center of the center of illumination region. In pixels""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    center_geometric_x_relative: Optional[float] = Field(default=None, description="""The relative x position of the geometric center of the center of illumination region. Relative to the image size along that axis. -1.0 is left edge, 0.0 is center and 1.0 is right edge.""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    center_geometric_distance_relative: Optional[float] = Field(default=None, description="""The relative distance of the geometric center to the center of the image. Relative to the distance to an image edge. 1.0 is centered, 0.0 is at the lateral edge. Negative values when center is towards the corner of the image.""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    center_fitted_y: Optional[float] = Field(default=None, description="""The y coordinate of the fitted center of illumination. In pixels""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    center_fitted_y_relative: Optional[float] = Field(default=None, description="""The relative y position of the fitted center of illumination. Relative to the image size along that axis. -1.0 is upper edge, 0.0 is center and 1.0 is lower edge.""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    center_fitted_x: Optional[float] = Field(default=None, description="""The x coordinate of the fitted center of illumination. In pixels""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    center_fitted_x_relative: Optional[float] = Field(default=None, description="""The relative x position of the fitted center of illumination. Relative to the image size along that axis. -1.0 is left edge, 0.0 is center and 1.0 is right edge.""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    center_fitted_distance_relative: Optional[float] = Field(default=None, description="""The relative distance of the fitted center of illumination to the center of the image. Relative to the distance to an image edge. 1.0 is centered, 0.0 is at the lateral edge. Negative values when center is towards the corner of the image.""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    max_intensity: Optional[float] = Field(default=None, description="""The maximum intensity of the center of illumination""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    max_min_intensity_ratio: Optional[float] = Field(default=None, description="""The intensity ratio between the maximum and minimum intensity (min_int/max_int).""", ge=0.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    mean_corner_intensity_ratio: Optional[float] = Field(default=None, description="""The intensity ratio between the center of illumination and the mean of all four corners.""", ge=0.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    min_corner_intensity_ratio: Optional[float] = Field(default=None, description="""The intensity ratio between the center of illumination and the lowest intensity corner.""", ge=0.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    max_intensity_pos_y: Optional[float] = Field(default=None, description="""The y coordinate of the maximum intensity of the center of illumination. In pixels""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    max_intensity_pos_y_relative: Optional[float] = Field(default=None, description="""The relative y position of the maximum intensity of the center of illumination. Relative to the image size along that axis. -1.0 is upper edge, 0.0 is center and 1.0 is lower edge.""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    max_intensity_pos_x: Optional[float] = Field(default=None, description="""The x coordinate of the maximum intensity of the center of illumination. In pixels""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    max_intensity_pos_x_relative: Optional[float] = Field(default=None, description="""The relative x position of the maximum intensity of the center of illumination. Relative to the image size along that axis. -1.0 is left edge, 0.0 is center and 1.0 is right edge.""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    max_intensity_distance_relative: Optional[float] = Field(default=None, description="""The relative distance of the maximum intensity to the center of the image. Relative to the distance to an image edge. 1.0 is centered, 0.0 is at the lateral edge. Negative values when center is towards the corner of the image.""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    top_left_intensity_mean: Optional[float] = Field(default=None, description="""The mean intensity of the top-left corner of the image""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    top_left_intensity_ratio: Optional[float] = Field(default=None, description="""The mean intensity of the top-left corner of the image divided by the maximum intensity of the center of illumination""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    top_center_intensity_mean: Optional[float] = Field(default=None, description="""The mean intensity of the top-center of the image""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    top_center_intensity_ratio: Optional[float] = Field(default=None, description="""The mean intensity of the top-center of the image divided by the maximum intensity of the center of illumination""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    top_right_intensity_mean: Optional[float] = Field(default=None, description="""The mean intensity of the top-right corner of the image""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    top_right_intensity_ratio: Optional[float] = Field(default=None, description="""The mean intensity of the top-right corner of the image divided by the maximum intensity of the center of illumination""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    middle_left_intensity_mean: Optional[float] = Field(default=None, description="""The mean intensity of the middle-left of the image""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    middle_left_intensity_ratio: Optional[float] = Field(default=None, description="""The mean intensity of the middle-left of the image divided by the maximum intensity of the center of illumination""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    middle_center_intensity_mean: Optional[float] = Field(default=None, description="""The mean intensity of the middle-center of the image""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    middle_center_intensity_ratio: Optional[float] = Field(default=None, description="""The mean intensity of the middle-center of the image divided by the maximum intensity of the center of illumination""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    middle_right_intensity_mean: Optional[float] = Field(default=None, description="""The mean intensity of the middle-right of the image""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    middle_right_intensity_ratio: Optional[float] = Field(default=None, description="""The mean intensity of the middle-right of the image divided by the maximum intensity of the center of illumination""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    bottom_left_intensity_mean: Optional[float] = Field(default=None, description="""The mean intensity of the bottom-left of the image""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    bottom_left_intensity_ratio: Optional[float] = Field(default=None, description="""The mean intensity of the bottom-left of the image divided by the maximum intensity of the center of illumination""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    bottom_center_intensity_mean: Optional[float] = Field(default=None, description="""The mean intensity of the bottom-center of the image""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    bottom_center_intensity_ratio: Optional[float] = Field(default=None, description="""The mean intensity of the bottom-center of the image divided by the maximum intensity of the center of illumination""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    bottom_right_intensity_mean: Optional[float] = Field(default=None, description="""The mean intensity of the bottom-right of the image""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
-    bottom_right_intensity_ratio: Optional[float] = Field(default=None, description="""The mean intensity of the bottom-right of the image divided by the maximum intensity of the center of illumination""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    center_region_intensity_fraction: Optional[CenterRegionIntensityFraction] = Field(default=None, title="Center Region Intensity Fraction", description="""The fraction of the upper intensity range occupied by the center of illumination region. That is, a value of 0.1 means that the center of illumination occupies the top 10% of the intensity range. microscope-metrics tries to adapt the threshold of this intensity so that the area occupied is not too large. One value per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    center_region_area_fraction: Optional[CenterRegionAreaFraction] = Field(default=None, description="""The fraction of the area occupied by the center of illumination region. If the centre upper intensity fraction is 0.1, that means that the center of illumination occupies 10% of the area of the image. One value per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    center_of_mass_y: Optional[CenterOfMassY] = Field(default=None, description="""The y coordinate of the center of mass of the center of illumination region. In pixels. One value per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    center_of_mass_y_relative: Optional[CenterOfMassYRelative] = Field(default=None, description="""The relative y position of the center of mass of the center of illumination region. Relative to the image size along that axis. -1.0 is upper edge, 0.0 is center and 1.0 is lower edge. One value per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    center_of_mass_x: Optional[CenterOfMassX] = Field(default=None, description="""The x coordinate of the center of mass of the center of illumination region. In pixels. One value per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    center_of_mass_x_relative: Optional[CenterOfMassXRelative] = Field(default=None, description="""The relative x position of the center of mass of the center of illumination region. Relative to the image size along that axis. -1.0 is left edge, 0.0 is center and 1.0 is right edge. One value per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    center_of_mass_distance_relative: Optional[CenterOfMassDistanceRelative] = Field(default=None, description="""The relative distance of the centers of mass to the center of the image. Relative to the distance to an image edge. 1.0 is centered, 0.0 is at the lateral edge. Negative values when center is towards the corner of the image.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    center_geometric_y: Optional[CenterGeometricY] = Field(default=None, description="""The y coordinate of the geometric center of the center of illumination region. In pixels. One value per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    center_geometric_y_relative: Optional[CenterGeometricYRelative] = Field(default=None, description="""The relative y position of the geometric center of the center of illumination region. Relative to the image size along that axis. -1.0 is upper edge, 0.0 is center and 1.0 is lower edge. One value per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    center_geometric_x: Optional[CenterGeometricX] = Field(default=None, description="""The x coordinate of the geometric center of the center of illumination region. In pixels""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    center_geometric_x_relative: Optional[CenterGeometricXRelative] = Field(default=None, description="""The relative x position of the geometric center of the center of illumination region. Relative to the image size along that axis. -1.0 is left edge, 0.0 is center and 1.0 is right edge.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    center_geometric_distance_relative: Optional[CenterGeometricDistanceRelative] = Field(default=None, description="""The relative distance of the geometric center to the center of the image. Relative to the distance to an image edge. 1.0 is centered, 0.0 is at the lateral edge. Negative values when center is towards the corner of the image.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    center_fitted_y: Optional[CenterFittedY] = Field(default=None, description="""The y coordinate of the fitted center of illumination. In pixels""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    center_fitted_y_relative: Optional[CenterFittedYRelative] = Field(default=None, description="""The relative y position of the fitted center of illumination. Relative to the image size along that axis. -1.0 is upper edge, 0.0 is center and 1.0 is lower edge.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    center_fitted_x: Optional[CenterFittedX] = Field(default=None, description="""The x coordinate of the fitted center of illumination. In pixels""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    center_fitted_x_relative: Optional[CenterFittedXRelative] = Field(default=None, description="""The relative x position of the fitted center of illumination. Relative to the image size along that axis. -1.0 is left edge, 0.0 is center and 1.0 is right edge.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    center_fitted_distance_relative: Optional[CenterFittedDistanceRelative] = Field(default=None, description="""The relative distance of the fitted center of illumination to the center of the image. Relative to the distance to an image edge. 1.0 is centered, 0.0 is at the lateral edge. Negative values when center is towards the corner of the image.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    max_intensity: Optional[MaxIntensity] = Field(default=None, description="""The maximum intensity of the center of illumination""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    max_min_intensity_ratio: Optional[MaxMinIntensityRatio] = Field(default=None, description="""The intensity ratio between the maximum and minimum intensity (min_int/max_int).""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    mean_corner_intensity_ratio: Optional[MeanCornerIntensityRatio] = Field(default=None, description="""The intensity ratio between the center of illumination and the mean of all four corners.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    min_corner_intensity_ratio: Optional[MinCornerIntensityRatio] = Field(default=None, description="""The intensity ratio between the center of illumination and the lowest intensity corner.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    max_intensity_pos_y: Optional[MaxIntensityPosY] = Field(default=None, description="""The y coordinate of the maximum intensity of the center of illumination. In pixels""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    max_intensity_pos_y_relative: Optional[MaxIntensityPosYRelative] = Field(default=None, description="""The relative y position of the maximum intensity of the center of illumination. Relative to the image size along that axis. -1.0 is upper edge, 0.0 is center and 1.0 is lower edge.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    max_intensity_pos_x: Optional[MaxIntensityPosX] = Field(default=None, description="""The x coordinate of the maximum intensity of the center of illumination. In pixels""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    max_intensity_pos_x_relative: Optional[MaxIntensityPosXRelative] = Field(default=None, description="""The relative x position of the maximum intensity of the center of illumination. Relative to the image size along that axis. -1.0 is left edge, 0.0 is center and 1.0 is right edge.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    max_intensity_distance_relative: Optional[MaxIntensityDistanceRelative] = Field(default=None, description="""The relative distance of the maximum intensity to the center of the image. Relative to the distance to an image edge. 1.0 is centered, 0.0 is at the lateral edge. Negative values when center is towards the corner of the image.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    top_left_intensity_mean: Optional[TopLeftIntensityMean] = Field(default=None, description="""The mean intensity of the top-left corner of the image""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    top_left_intensity_ratio: Optional[TopLeftIntensityRatio] = Field(default=None, description="""The mean intensity of the top-left corner of the image divided by the maximum intensity of the center of illumination""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    top_center_intensity_mean: Optional[TopCenterIntensityMean] = Field(default=None, description="""The mean intensity of the top-center of the image""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    top_center_intensity_ratio: Optional[TopCenterIntensityRatio] = Field(default=None, description="""The mean intensity of the top-center of the image divided by the maximum intensity of the center of illumination""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    top_right_intensity_mean: Optional[TopRightIntensityMean] = Field(default=None, description="""The mean intensity of the top-right corner of the image""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    top_right_intensity_ratio: Optional[TopRightIntensityRatio] = Field(default=None, description="""The mean intensity of the top-right corner of the image divided by the maximum intensity of the center of illumination""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    middle_left_intensity_mean: Optional[MiddleLeftIntensityMean] = Field(default=None, description="""The mean intensity of the middle-left of the image""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    middle_left_intensity_ratio: Optional[MiddleLeftIntensityRatio] = Field(default=None, description="""The mean intensity of the middle-left of the image divided by the maximum intensity of the center of illumination""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    middle_center_intensity_mean: Optional[MiddleCenterIntensityMean] = Field(default=None, description="""The mean intensity of the middle-center of the image""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    middle_center_intensity_ratio: Optional[MiddleCenterIntensityRatio] = Field(default=None, description="""The mean intensity of the middle-center of the image divided by the maximum intensity of the center of illumination""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    middle_right_intensity_mean: Optional[MiddleRightIntensityMean] = Field(default=None, description="""The mean intensity of the middle-right of the image""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    middle_right_intensity_ratio: Optional[MiddleRightIntensityRatio] = Field(default=None, description="""The mean intensity of the middle-right of the image divided by the maximum intensity of the center of illumination""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    bottom_left_intensity_mean: Optional[BottomLeftIntensityMean] = Field(default=None, description="""The mean intensity of the bottom-left of the image""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    bottom_left_intensity_ratio: Optional[BottomLeftIntensityRatio] = Field(default=None, description="""The mean intensity of the bottom-left of the image divided by the maximum intensity of the center of illumination""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    bottom_center_intensity_mean: Optional[BottomCenterIntensityMean] = Field(default=None, description="""The mean intensity of the bottom-center of the image""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    bottom_center_intensity_ratio: Optional[BottomCenterIntensityRatio] = Field(default=None, description="""The mean intensity of the bottom-center of the image divided by the maximum intensity of the center of illumination""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    bottom_right_intensity_mean: Optional[BottomRightIntensityMean] = Field(default=None, description="""The mean intensity of the bottom-right of the image""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    bottom_right_intensity_ratio: Optional[BottomRightIntensityRatio] = Field(default=None, description="""The mean intensity of the bottom-right of the image divided by the maximum intensity of the center of illumination""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement']} })
+    image_name: Optional[str] = Field(default=None, description="""The name of the image where the measurement was taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasImage']} })
+    image_id: Optional[str] = Field(default=None, description="""The id of the image where the measurement was taken. If images are originary in OMERO this is the image_id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasImage']} })
+    channel_name: Optional[str] = Field(default=None, description="""The channel name to which the measurements apply""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasChannel']} })
+    channel_nr: Optional[int] = Field(default=None, description="""The channel number to which the measurements apply""", ge=0, json_schema_extra = { "linkml_meta": {'domain_of': ['HasChannel', 'StageDriftInputParameters']} })
+    ex_wavelength: Optional[int] = Field(default=None, description="""The excitation wavelength used during acquisition""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasChannel']} })
+    em_wavelength: Optional[int] = Field(default=None, description="""The emission wavelength used during acquisition""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasChannel']} })
+
+
+class CenterRegionIntensityFraction(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'slot_usage': {'value': {'maximum_value': 1.0,
+                                  'minimum_value': 0.0,
+                                  'name': 'value'}},
+         'title': 'Center Region Intensity Fraction'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", ge=0.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class CenterRegionAreaFraction(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'slot_usage': {'value': {'maximum_value': 1.0,
+                                  'minimum_value': 0.0,
+                                  'name': 'value'}},
+         'title': 'Center Region Area Fraction'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", ge=0.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class CenterOfMassY(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Center of Mass Y'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class CenterOfMassYRelative(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'slot_usage': {'value': {'maximum_value': 1.0,
+                                  'minimum_value': -1.0,
+                                  'name': 'value'}},
+         'title': 'Center of Mass Y Relative'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class CenterOfMassX(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Center of Mass X'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class CenterOfMassXRelative(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'slot_usage': {'value': {'maximum_value': 1.0,
+                                  'minimum_value': -1.0,
+                                  'name': 'value'}},
+         'title': 'Center of Mass X Relative'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class CenterOfMassDistanceRelative(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'slot_usage': {'value': {'maximum_value': 1.0,
+                                  'minimum_value': -1.0,
+                                  'name': 'value'}},
+         'title': 'Center of Mass Distance Relative'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class CenterGeometricY(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Center Geometric Y'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class CenterGeometricYRelative(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'slot_usage': {'value': {'maximum_value': 1.0,
+                                  'minimum_value': -1.0,
+                                  'name': 'value'}},
+         'title': 'Center Geometric Y Relative'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class CenterGeometricX(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Center Geometric X'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class CenterGeometricXRelative(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'slot_usage': {'value': {'maximum_value': 1.0,
+                                  'minimum_value': -1.0,
+                                  'name': 'value'}},
+         'title': 'Center Geometric X Relative'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class CenterGeometricDistanceRelative(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'slot_usage': {'value': {'maximum_value': 1.0,
+                                  'minimum_value': -1.0,
+                                  'name': 'value'}},
+         'title': 'Center Geometric Distance Relative'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class CenterFittedY(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Center Fitted Y'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class CenterFittedYRelative(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'slot_usage': {'value': {'maximum_value': 1.0,
+                                  'minimum_value': -1.0,
+                                  'name': 'value'}},
+         'title': 'Center Fitted Y Relative'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class CenterFittedX(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Center Fitted X'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class CenterFittedXRelative(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'slot_usage': {'value': {'maximum_value': 1.0,
+                                  'minimum_value': -1.0,
+                                  'name': 'value'}},
+         'title': 'Center Fitted X Relative'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class CenterFittedDistanceRelative(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'slot_usage': {'value': {'maximum_value': 1.0,
+                                  'minimum_value': -1.0,
+                                  'name': 'value'}},
+         'title': 'Center Fitted Distance Relative'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class MaxIntensity(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Max Intensity'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class MaxMinIntensityRatio(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'slot_usage': {'value': {'maximum_value': 1.0,
+                                  'minimum_value': 0.0,
+                                  'name': 'value'}},
+         'title': 'Max Min Intensity Ratio'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", ge=0.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class MeanCornerIntensityRatio(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'slot_usage': {'value': {'maximum_value': 1.0,
+                                  'minimum_value': 0.0,
+                                  'name': 'value'}},
+         'title': 'Mean Corner Intensity Ratio'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", ge=0.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class MinCornerIntensityRatio(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'slot_usage': {'value': {'maximum_value': 1.0,
+                                  'minimum_value': 0.0,
+                                  'name': 'value'}},
+         'title': 'Min Corner Intensity Ratio'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", ge=0.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class MaxIntensityPosY(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Max Intensity Pos Y'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class MaxIntensityPosYRelative(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'slot_usage': {'value': {'maximum_value': 1.0,
+                                  'minimum_value': -1.0,
+                                  'name': 'value'}},
+         'title': 'Max Intensity Pos Y Relative'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class MaxIntensityPosX(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Max Intensity Pos X'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class MaxIntensityPosXRelative(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'slot_usage': {'value': {'maximum_value': 1.0,
+                                  'minimum_value': -1.0,
+                                  'name': 'value'}},
+         'title': 'Max Intensity Pos X Relative'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class MaxIntensityDistanceRelative(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'slot_usage': {'value': {'maximum_value': 1.0,
+                                  'minimum_value': -1.0,
+                                  'name': 'value'}},
+         'title': 'Max Intensity Distance Relative'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", ge=-1.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class TopLeftIntensityMean(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Top Left Intensity Mean'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class TopLeftIntensityRatio(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Top Left Intensity Ratio'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class TopCenterIntensityMean(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Top Center Intensity Mean'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class TopCenterIntensityRatio(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Top Center Intensity Ratio'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class TopRightIntensityMean(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Top Right Intensity Mean'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class TopRightIntensityRatio(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Top Right Intensity Ratio'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class MiddleLeftIntensityMean(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Middle Left Intensity Mean'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class MiddleLeftIntensityRatio(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Middle Left Intensity Ratio'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class MiddleCenterIntensityMean(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Middle Center Intensity Mean'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class MiddleCenterIntensityRatio(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Middle Center Intensity Ratio'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class MiddleRightIntensityMean(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Middle Right Intensity Mean'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class MiddleRightIntensityRatio(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Middle Right Intensity Ratio'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class BottomLeftIntensityMean(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Bottom Left Intensity Mean'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class BottomLeftIntensityRatio(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Bottom Left Intensity Ratio'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class BottomCenterIntensityMean(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Bottom Center Intensity Mean'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class BottomCenterIntensityRatio(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Bottom Center Intensity Ratio'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class BottomRightIntensityMean(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Bottom Right Intensity Mean'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class BottomRightIntensityRatio(Measurement):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
+         'title': 'Bottom Right Intensity Ratio'})
+
+    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethod] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
 
 
 class FLuorescentBeads(Sample):
@@ -1240,7 +1852,7 @@ class PSFBeadsOutput(MetricsOutput):
     bead_profiles_y: Optional[Table] = Field(default=None, description="""The intensity profiles along the y axis of the analyzed beads as well as the fits.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsOutput']} })
     bead_profiles_x: Optional[Table] = Field(default=None, description="""The intensity profiles along the x axis of the analyzed beads as well as the fits.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsOutput']} })
     average_bead: Optional[Image] = Field(default=None, description="""The average bead image created from all the beads considered valid. The average bead is calculated after aligning the beads in all three axes. This one image contains all the channels. If the analysis does not detect at least two beads in a channel, the average bead for this channel is not calculated.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsOutput']} })
-    key_measurements: list[PSFBeadsKeyMeasurement] = Field(default=..., description="""A list of KeyMeasurement subclasses summarizing the most important measurements as a function of, for example, channels""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
+    key_measurements: list[PSFBeadsKeyMeasurement] = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     comment: Optional[Comment] = Field(default=None, description="""A human readable comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     processing_application: list[str] = Field(default=..., description="""The application used to process the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     processing_version: list[str] = Field(default=..., description="""The version of the application used to process the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
@@ -1253,28 +1865,10 @@ class PSFBeadsOutput(MetricsOutput):
     validation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime of the validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
 
 
-class PSFBeadsKeyMeasurement(KeyMeasurement):
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/psf_beads'})
+class PSFBeadsKeyMeasurement(HasChannel, MeasurementsSeries):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/psf_beads',
+         'mixins': ['HasChannel']})
 
-    channel_name: Optional[str] = Field(default=None, description="""The channel name to which the measurements apply""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement',
-                       'PSFBeadsKeyMeasurement',
-                       'CoRegistrationKeyMeasurement',
-                       'UserExperimentKeyMeasurement']} })
-    channel_nr: Optional[int] = Field(default=None, description="""The channel number to which the measurements apply""", ge=0, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement',
-                       'PSFBeadsKeyMeasurement',
-                       'CoRegistrationKeyMeasurement',
-                       'StageDriftInputParameters',
-                       'UserExperimentKeyMeasurement']} })
-    excitation_wavelength_nm: Optional[float] = Field(default=None, description="""The excitation wavelength in nm""", json_schema_extra = { "linkml_meta": {'domain_of': ['Channel',
-                       'FieldIlluminationKeyMeasurement',
-                       'PSFBeadsKeyMeasurement',
-                       'CoRegistrationKeyMeasurement',
-                       'UserExperimentKeyMeasurement']} })
-    emission_wavelength_nm: Optional[float] = Field(default=None, description="""The emission wavelength in nm""", json_schema_extra = { "linkml_meta": {'domain_of': ['Channel',
-                       'FieldIlluminationKeyMeasurement',
-                       'PSFBeadsKeyMeasurement',
-                       'CoRegistrationKeyMeasurement',
-                       'UserExperimentKeyMeasurement']} })
     total_bead_count: Optional[int] = Field(default=None, description="""Total number of beads detected in the image. One value per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsKeyMeasurement', 'CoRegistrationKeyMeasurement']} })
     considered_valid_count: Optional[int] = Field(default=None, description="""Number of beads analyzed. One value per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsKeyMeasurement', 'CoRegistrationKeyMeasurement']} })
     considered_self_proximity_count: Optional[int] = Field(default=None, description="""Number of beads considered for being too close to another bead. One value per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsKeyMeasurement', 'CoRegistrationKeyMeasurement']} })
@@ -1359,6 +1953,10 @@ class PSFBeadsKeyMeasurement(KeyMeasurement):
     average_bead_intensity_max: Optional[float] = Field(default=None, description="""Maximum intensity for the average bead. One value per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsKeyMeasurement']} })
     average_bead_intensity_min: Optional[float] = Field(default=None, description="""Minimum intensity for the average bead. One value per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsKeyMeasurement']} })
     average_bead_intensity_std: Optional[float] = Field(default=None, description="""Standard deviation of the intensity for the average bead. One value per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsKeyMeasurement']} })
+    channel_name: Optional[str] = Field(default=None, description="""The channel name to which the measurements apply""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasChannel']} })
+    channel_nr: Optional[int] = Field(default=None, description="""The channel number to which the measurements apply""", ge=0, json_schema_extra = { "linkml_meta": {'domain_of': ['HasChannel', 'StageDriftInputParameters']} })
+    ex_wavelength: Optional[int] = Field(default=None, description="""The excitation wavelength used during acquisition""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasChannel']} })
+    em_wavelength: Optional[int] = Field(default=None, description="""The emission wavelength used during acquisition""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasChannel']} })
 
 
 class CoRegistrationDataset(HasInputParametersMixin, HasSampleMixin, MetricsDataset):
@@ -1440,7 +2038,7 @@ class CoRegistrationOutput(MetricsOutput):
     considered_bead_centers_outlier: Optional[list[Roi]] = Field(default=None, description="""The centers of the beads detected but considered as being outliers. Intensity robust z-score over requested threshold. Measurements on these bead not considered for the dataset analysis. One point will be provided per bead. One ROI per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsOutput', 'CoRegistrationOutput']} })
     bead_properties: Optional[Table] = Field(default=None, description="""Properties associated with the analysis of the beads.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsOutput', 'CoRegistrationOutput']} })
     image_properties: Optional[Table] = Field(default=None, description="""Properties associated with the analysis of the image.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CoRegistrationOutput', 'StageDriftOutput']} })
-    key_measurements: list[CoRegistrationKeyMeasurement] = Field(default=..., description="""A list of KeyMeasurement subclasses summarizing the most important measurements as a function of, for example, channels""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
+    key_measurements: list[CoRegistrationKeyMeasurement] = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     comment: Optional[Comment] = Field(default=None, description="""A human readable comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     processing_application: list[str] = Field(default=..., description="""The application used to process the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     processing_version: list[str] = Field(default=..., description="""The version of the application used to process the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
@@ -1453,31 +2051,13 @@ class CoRegistrationOutput(MetricsOutput):
     validation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime of the validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
 
 
-class CoRegistrationKeyMeasurement(KeyMeasurement):
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/coregistration'})
+class CoRegistrationKeyMeasurement(HasChannel, MeasurementsSeries):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/coregistration',
+         'mixins': ['HasChannel']})
 
     reference_channel_name: Optional[str] = Field(default=None, description="""The name of the reference channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CoRegistrationKeyMeasurement']} })
     reference_channel_nr: int = Field(default=0, description="""The channel number of the reference channel. This channel will be used to detect the beads and to align the images to.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CoRegistrationInputParameters', 'CoRegistrationKeyMeasurement'],
          'ifabsent': 'integer(0)'} })
-    channel_name: Optional[str] = Field(default=None, description="""The channel name to which the measurements apply""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement',
-                       'PSFBeadsKeyMeasurement',
-                       'CoRegistrationKeyMeasurement',
-                       'UserExperimentKeyMeasurement']} })
-    channel_nr: Optional[int] = Field(default=None, description="""The channel number to which the measurements apply""", ge=0, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement',
-                       'PSFBeadsKeyMeasurement',
-                       'CoRegistrationKeyMeasurement',
-                       'StageDriftInputParameters',
-                       'UserExperimentKeyMeasurement']} })
-    excitation_wavelength_nm: Optional[float] = Field(default=None, description="""The excitation wavelength in nm""", json_schema_extra = { "linkml_meta": {'domain_of': ['Channel',
-                       'FieldIlluminationKeyMeasurement',
-                       'PSFBeadsKeyMeasurement',
-                       'CoRegistrationKeyMeasurement',
-                       'UserExperimentKeyMeasurement']} })
-    emission_wavelength_nm: Optional[float] = Field(default=None, description="""The emission wavelength in nm""", json_schema_extra = { "linkml_meta": {'domain_of': ['Channel',
-                       'FieldIlluminationKeyMeasurement',
-                       'PSFBeadsKeyMeasurement',
-                       'CoRegistrationKeyMeasurement',
-                       'UserExperimentKeyMeasurement']} })
     total_bead_count: Optional[int] = Field(default=None, description="""Total number of beads detected in the image. One value per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsKeyMeasurement', 'CoRegistrationKeyMeasurement']} })
     considered_valid_count: Optional[int] = Field(default=None, description="""Number of beads analyzed. One value per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsKeyMeasurement', 'CoRegistrationKeyMeasurement']} })
     considered_self_proximity_count: Optional[int] = Field(default=None, description="""Number of beads considered for being too close to another bead. One value per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsKeyMeasurement', 'CoRegistrationKeyMeasurement']} })
@@ -1506,6 +2086,10 @@ class CoRegistrationKeyMeasurement(KeyMeasurement):
     distance_median_micron_3d: Optional[float] = Field(default=None, description="""The median euclidean distance between the reference and moving channels in microns.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CoRegistrationKeyMeasurement']} })
     distance_std_micron_3d: Optional[float] = Field(default=None, description="""The standard deviation of the mean euclidean distance between the reference and moving channels in microns.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CoRegistrationKeyMeasurement']} })
     rotation_z_mean: Optional[float] = Field(default=None, description="""The mean rotation around the z axis in degrees.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CoRegistrationKeyMeasurement']} })
+    channel_name: Optional[str] = Field(default=None, description="""The channel name to which the measurements apply""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasChannel']} })
+    channel_nr: Optional[int] = Field(default=None, description="""The channel number to which the measurements apply""", ge=0, json_schema_extra = { "linkml_meta": {'domain_of': ['HasChannel', 'StageDriftInputParameters']} })
+    ex_wavelength: Optional[int] = Field(default=None, description="""The excitation wavelength used during acquisition""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasChannel']} })
+    em_wavelength: Optional[int] = Field(default=None, description="""The emission wavelength used during acquisition""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasChannel']} })
 
 
 class LightSourcePowerDataset(MetricsDataset):
@@ -1556,7 +2140,7 @@ class LightSourcePowerOutput(MetricsOutput):
          'slot_usage': {'key_measurements': {'name': 'key_measurements',
                                              'range': 'LightSourcePowerKeyMeasurement'}}})
 
-    key_measurements: list[LightSourcePowerKeyMeasurement] = Field(default=..., description="""A list of KeyMeasurement subclasses summarizing the most important measurements as a function of, for example, channels""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
+    key_measurements: list[LightSourcePowerKeyMeasurement] = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     comment: Optional[Comment] = Field(default=None, description="""A human readable comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     processing_application: list[str] = Field(default=..., description="""The application used to process the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     processing_version: list[str] = Field(default=..., description="""The version of the application used to process the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
@@ -1569,11 +2153,10 @@ class LightSourcePowerOutput(MetricsOutput):
     validation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime of the validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
 
 
-class LightSourcePowerKeyMeasurement(KeyMeasurement):
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/light_source_power'})
+class LightSourcePowerKeyMeasurement(HasMeasuredDevice, HasMeasurementDevice, MeasurementsSeries):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/light_source_power',
+         'mixins': ['HasMeasurementDevice', 'HasMeasuredDevice']})
 
-    light_source: Optional[LightSource] = Field(default=None, description="""The light source under investigation.""", json_schema_extra = { "linkml_meta": {'domain_of': ['LightSourcePowerKeyMeasurement', 'PowerMeasurement']} })
-    power_meter: Optional[PowerMeter] = Field(default=None, description="""The power meter used to measure the power.""", json_schema_extra = { "linkml_meta": {'domain_of': ['LightSourcePowerKeyMeasurement', 'PowerMeasurement']} })
     measuring_location: Optional[MeasuringLocationEnum] = Field(default=None, description="""The location at which the measurement was taken.""", json_schema_extra = { "linkml_meta": {'domain_of': ['LightSourcePowerKeyMeasurement', 'PowerMeasurement']} })
     nr_of_measurements: Optional[int] = Field(default=None, description="""The number of power measurements taken.""", json_schema_extra = { "linkml_meta": {'domain_of': ['LightSourcePowerKeyMeasurement']} })
     power_mean_mw: Optional[float] = Field(default=None, description="""The mean power measured in milliwatts.""", json_schema_extra = { "linkml_meta": {'domain_of': ['LightSourcePowerKeyMeasurement']} })
@@ -1594,6 +2177,8 @@ class LightSourcePowerKeyMeasurement(KeyMeasurement):
     long_term_power_stability_start_datetime: Optional[datetime ] = Field(default=None, title="Long term stability start datetime", description="""The datetime of the first measurement used to calculate long term power stability.""", json_schema_extra = { "linkml_meta": {'domain_of': ['LightSourcePowerKeyMeasurement']} })
     long_term_power_stability_end_datetime: Optional[datetime ] = Field(default=None, title="Long term stability end datetime", description="""The datetime of the last measurement used to calculate long term power stability.""", json_schema_extra = { "linkml_meta": {'domain_of': ['LightSourcePowerKeyMeasurement']} })
     long_term_power_stability: Optional[float] = Field(default=None, title="Long term stability", description="""The long term stability of the light source""", json_schema_extra = { "linkml_meta": {'domain_of': ['LightSourcePowerKeyMeasurement']} })
+    measurement_device: str = Field(default=..., description="""Device used for measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasMeasurementDevice']} })
+    measured_device: str = Field(default=..., description="""Device measured by measurement_device""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasMeasuredDevice']} })
 
 
 class PowerMeasurement(ConfiguredBaseModel):
@@ -1603,8 +2188,8 @@ class PowerMeasurement(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/light_source_power'})
 
     acquisition_datetime: Optional[datetime ] = Field(default=None, description="""The datetime of the acquisition""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset', 'Image', 'PowerMeasurement']} })
-    light_source: Optional[LightSource] = Field(default=None, description="""The light source under investigation.""", json_schema_extra = { "linkml_meta": {'domain_of': ['LightSourcePowerKeyMeasurement', 'PowerMeasurement']} })
-    power_meter: Optional[PowerMeter] = Field(default=None, description="""The power meter used to measure the power.""", json_schema_extra = { "linkml_meta": {'domain_of': ['LightSourcePowerKeyMeasurement', 'PowerMeasurement']} })
+    light_source: Optional[LightSource] = Field(default=None, description="""The light source under investigation.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PowerMeasurement']} })
+    power_meter: Optional[PowerMeter] = Field(default=None, description="""The power meter used to measure the power.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PowerMeasurement']} })
     measuring_location: Optional[MeasuringLocationEnum] = Field(default=None, description="""The location at which the measurement was taken.""", json_schema_extra = { "linkml_meta": {'domain_of': ['LightSourcePowerKeyMeasurement', 'PowerMeasurement']} })
     power_set_point: Optional[float] = Field(default=None, description="""The power set point as a fraction of the nominal power of the light source.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PowerMeasurement']} })
     power_mw: Optional[float] = Field(default=None, description="""The power measured in milliwatts.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PowerMeasurement']} })
@@ -1672,11 +2257,7 @@ class StageDriftInputParameters(MetricsInputParameters):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/stage_drift',
          'slot_usage': {'channel_nr': {'ifabsent': 'integer(0)', 'name': 'channel_nr'}}})
 
-    channel_nr: Optional[int] = Field(default=0, description="""The channel number to which the measurements apply""", ge=0, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement',
-                       'PSFBeadsKeyMeasurement',
-                       'CoRegistrationKeyMeasurement',
-                       'StageDriftInputParameters',
-                       'UserExperimentKeyMeasurement'],
+    channel_nr: Optional[int] = Field(default=0, description="""The channel number to which the measurements apply""", ge=0, json_schema_extra = { "linkml_meta": {'domain_of': ['HasChannel', 'StageDriftInputParameters'],
          'ifabsent': 'integer(0)'} })
     reference_frame_nr: int = Field(default=0, description="""The number of the reference timepoint. This timepoint will be used as reference for all the measurements.""", json_schema_extra = { "linkml_meta": {'domain_of': ['StageDriftInputParameters'], 'ifabsent': 'integer(0)'} })
     bit_depth: Optional[int] = Field(default=None, description="""Detector bit depth""", ge=1, le=64, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationInputParameters',
@@ -1703,7 +2284,7 @@ class StageDriftOutput(MetricsOutput):
 
     image_properties: Optional[Table] = Field(default=None, description="""Properties associated with the analysis of the image.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CoRegistrationOutput', 'StageDriftOutput']} })
     mean_square_displacements: Optional[Table] = Field(default=None, description="""Table containing mean square displacement measurements across the multiple images.""", json_schema_extra = { "linkml_meta": {'domain_of': ['StageDriftOutput']} })
-    key_measurements: list[StageDriftKeyMeasurement] = Field(default=..., description="""A list of KeyMeasurement subclasses summarizing the most important measurements as a function of, for example, channels""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
+    key_measurements: list[StageDriftKeyMeasurement] = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     comment: Optional[Comment] = Field(default=None, description="""A human readable comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     processing_application: list[str] = Field(default=..., description="""The application used to process the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     processing_version: list[str] = Field(default=..., description="""The version of the application used to process the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
@@ -1716,7 +2297,7 @@ class StageDriftOutput(MetricsOutput):
     validation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime of the validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
 
 
-class StageDriftKeyMeasurement(KeyMeasurement):
+class StageDriftKeyMeasurement(MeasurementsSeries):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/stage_drift'})
 
     stabilization_timepoint_x: Optional[int] = Field(default=None, description="""The timepoint at which the stage achieves relative stabilization in x.""", json_schema_extra = { "linkml_meta": {'domain_of': ['StageDriftKeyMeasurement']} })
@@ -1871,7 +2452,7 @@ class UserExperimentOutput(MetricsOutput):
     intensity_profiles: Optional[list[Table]] = Field(default=None, description="""Intensity profiles along the profile_rois provided as input.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationOutput', 'UserExperimentOutput']} })
     orthogonal_images: Optional[list[OrthogonalImage]] = Field(default=None, description="""Orthogonal images created from the provided orthogonal_rois.""", json_schema_extra = { "linkml_meta": {'domain_of': ['UserExperimentOutput']} })
     fft_images: Optional[list[Image]] = Field(default=None, description="""Fourier space transforms of the input images.""", json_schema_extra = { "linkml_meta": {'domain_of': ['UserExperimentOutput']} })
-    key_measurements: list[UserExperimentKeyMeasurement] = Field(default=..., description="""A list of KeyMeasurement subclasses summarizing the most important measurements as a function of, for example, channels""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
+    key_measurements: list[UserExperimentKeyMeasurement] = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     comment: Optional[Comment] = Field(default=None, description="""A human readable comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     processing_application: list[str] = Field(default=..., description="""The application used to process the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     processing_version: list[str] = Field(default=..., description="""The version of the application used to process the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
@@ -1884,30 +2465,16 @@ class UserExperimentOutput(MetricsOutput):
     validation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime of the validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
 
 
-class UserExperimentKeyMeasurement(KeyMeasurement):
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/user_experiment'})
+class UserExperimentKeyMeasurement(HasChannel, MeasurementsSeries):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/user_experiment',
+         'mixins': ['HasChannel']})
 
-    channel_name: Optional[str] = Field(default=None, description="""The channel name to which the measurements apply""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement',
-                       'PSFBeadsKeyMeasurement',
-                       'CoRegistrationKeyMeasurement',
-                       'UserExperimentKeyMeasurement']} })
-    channel_nr: Optional[int] = Field(default=None, description="""The channel number to which the measurements apply""", ge=0, json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationKeyMeasurement',
-                       'PSFBeadsKeyMeasurement',
-                       'CoRegistrationKeyMeasurement',
-                       'StageDriftInputParameters',
-                       'UserExperimentKeyMeasurement']} })
-    excitation_wavelength_nm: Optional[float] = Field(default=None, description="""The excitation wavelength in nm""", json_schema_extra = { "linkml_meta": {'domain_of': ['Channel',
-                       'FieldIlluminationKeyMeasurement',
-                       'PSFBeadsKeyMeasurement',
-                       'CoRegistrationKeyMeasurement',
-                       'UserExperimentKeyMeasurement']} })
-    emission_wavelength_nm: Optional[float] = Field(default=None, description="""The emission wavelength in nm""", json_schema_extra = { "linkml_meta": {'domain_of': ['Channel',
-                       'FieldIlluminationKeyMeasurement',
-                       'PSFBeadsKeyMeasurement',
-                       'CoRegistrationKeyMeasurement',
-                       'UserExperimentKeyMeasurement']} })
     variation_coefficient: Optional[float] = Field(default=None, description="""The variation coefficient of the signal of the image. One value per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['UserExperimentKeyMeasurement']} })
     saturated_channels: Optional[int] = Field(default=None, description="""The channels that are saturated in the image. One value per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['UserExperimentKeyMeasurement']} })
+    channel_name: Optional[str] = Field(default=None, description="""The channel name to which the measurements apply""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasChannel']} })
+    channel_nr: Optional[int] = Field(default=None, description="""The channel number to which the measurements apply""", ge=0, json_schema_extra = { "linkml_meta": {'domain_of': ['HasChannel', 'StageDriftInputParameters']} })
+    ex_wavelength: Optional[int] = Field(default=None, description="""The excitation wavelength used during acquisition""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasChannel']} })
+    em_wavelength: Optional[int] = Field(default=None, description="""The emission wavelength used during acquisition""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasChannel']} })
 
 
 class LightSourcePower(Sample):
@@ -1965,8 +2532,13 @@ CentersFitted.model_rebuild()
 CentersMaxIntensity.model_rebuild()
 ProfilesIntensity.model_rebuild()
 RoiMeasurements.model_rebuild()
-KeyMeasurement.model_rebuild()
 Table.model_rebuild()
+MeasurementsSeries.model_rebuild()
+Measurement.model_rebuild()
+HasImage.model_rebuild()
+HasChannel.model_rebuild()
+HasMeasurementDevice.model_rebuild()
+HasMeasuredDevice.model_rebuild()
 HomogeneousField.model_rebuild()
 FluorescentHomogeneousThickField.model_rebuild()
 FluorescentHomogeneousThinField.model_rebuild()
@@ -1975,6 +2547,50 @@ FieldIlluminationInputData.model_rebuild()
 FieldIlluminationInputParameters.model_rebuild()
 FieldIlluminationOutput.model_rebuild()
 FieldIlluminationKeyMeasurement.model_rebuild()
+CenterRegionIntensityFraction.model_rebuild()
+CenterRegionAreaFraction.model_rebuild()
+CenterOfMassY.model_rebuild()
+CenterOfMassYRelative.model_rebuild()
+CenterOfMassX.model_rebuild()
+CenterOfMassXRelative.model_rebuild()
+CenterOfMassDistanceRelative.model_rebuild()
+CenterGeometricY.model_rebuild()
+CenterGeometricYRelative.model_rebuild()
+CenterGeometricX.model_rebuild()
+CenterGeometricXRelative.model_rebuild()
+CenterGeometricDistanceRelative.model_rebuild()
+CenterFittedY.model_rebuild()
+CenterFittedYRelative.model_rebuild()
+CenterFittedX.model_rebuild()
+CenterFittedXRelative.model_rebuild()
+CenterFittedDistanceRelative.model_rebuild()
+MaxIntensity.model_rebuild()
+MaxMinIntensityRatio.model_rebuild()
+MeanCornerIntensityRatio.model_rebuild()
+MinCornerIntensityRatio.model_rebuild()
+MaxIntensityPosY.model_rebuild()
+MaxIntensityPosYRelative.model_rebuild()
+MaxIntensityPosX.model_rebuild()
+MaxIntensityPosXRelative.model_rebuild()
+MaxIntensityDistanceRelative.model_rebuild()
+TopLeftIntensityMean.model_rebuild()
+TopLeftIntensityRatio.model_rebuild()
+TopCenterIntensityMean.model_rebuild()
+TopCenterIntensityRatio.model_rebuild()
+TopRightIntensityMean.model_rebuild()
+TopRightIntensityRatio.model_rebuild()
+MiddleLeftIntensityMean.model_rebuild()
+MiddleLeftIntensityRatio.model_rebuild()
+MiddleCenterIntensityMean.model_rebuild()
+MiddleCenterIntensityRatio.model_rebuild()
+MiddleRightIntensityMean.model_rebuild()
+MiddleRightIntensityRatio.model_rebuild()
+BottomLeftIntensityMean.model_rebuild()
+BottomLeftIntensityRatio.model_rebuild()
+BottomCenterIntensityMean.model_rebuild()
+BottomCenterIntensityRatio.model_rebuild()
+BottomRightIntensityMean.model_rebuild()
+BottomRightIntensityRatio.model_rebuild()
 FLuorescentBeads.model_rebuild()
 MultiWavelengthBeads.model_rebuild()
 PSFBeads.model_rebuild()

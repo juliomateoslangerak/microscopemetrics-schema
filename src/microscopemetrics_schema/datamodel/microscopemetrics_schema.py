@@ -1,5 +1,5 @@
 # Auto generated from microscopemetrics_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-08-31T18:06:33
+# Generation date: 2026-09-16T09:37:21
 # Schema: microscopemetrics-schema
 #
 # id: https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema
@@ -523,7 +523,7 @@ class MetricsOutput(YAMLRoot):
     class_name: ClassVar[str] = "MetricsOutput"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.MetricsOutput
 
-    key_measurements: Union[Union[dict, "KeyMeasurement"], list[Union[dict, "KeyMeasurement"]]] = None
+    key_measurements: Union[Union[dict, "MeasurementsSeries"], list[Union[dict, "MeasurementsSeries"]]] = None
     processing_application: Union[str, list[str]] = None
     processing_version: Union[str, list[str]] = None
     processing_datetime: Union[str, XSDDateTime] = None
@@ -540,7 +540,7 @@ class MetricsOutput(YAMLRoot):
             self.MissingRequiredField("key_measurements")
         if not isinstance(self.key_measurements, list):
             self.key_measurements = [self.key_measurements] if self.key_measurements is not None else []
-        self.key_measurements = [v if isinstance(v, KeyMeasurement) else KeyMeasurement(**as_dict(v)) for v in self.key_measurements]
+        self.key_measurements = [v if isinstance(v, MeasurementsSeries) else MeasurementsSeries(**as_dict(v)) for v in self.key_measurements]
 
         if self._is_empty(self.processing_application):
             self.MissingRequiredField("processing_application")
@@ -1269,18 +1269,6 @@ class RoiMeasurements(YAMLRoot):
         super().__post_init__(**kwargs)
 
 
-class KeyMeasurement(YAMLRoot):
-    """
-    A dict-like of key measurements.
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["core/KeyMeasurement"]
-    class_class_curie: ClassVar[str] = "microscopemetrics_schema:core/KeyMeasurement"
-    class_name: ClassVar[str] = "KeyMeasurement"
-    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.KeyMeasurement
-
-
 @dataclass(repr=False)
 class Table(MetricsObject):
     """
@@ -1300,6 +1288,149 @@ class Table(MetricsObject):
         if self._is_empty(self.columns):
             self.MissingRequiredField("columns")
         self._normalize_inlined_as_list(slot_name="columns", slot_type=Column, key_name="data_type", keyed=False)
+
+        super().__post_init__(**kwargs)
+
+
+class MeasurementsSeries(YAMLRoot):
+    """
+    A series of Measurements sharing the same conditional origin
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["measurements/MeasurementsSeries"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:measurements/MeasurementsSeries"
+    class_name: ClassVar[str] = "MeasurementsSeries"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.MeasurementsSeries
+
+
+@dataclass(repr=False)
+class Measurement(YAMLRoot):
+    """
+    A derived measurement taken in a metrics dataset
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["measurements/Measurement"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:measurements/Measurement"
+    class_name: ClassVar[str] = "Measurement"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.Measurement
+
+    value: float = None
+    error: Optional[float] = None
+    domain: Optional[Union[str, "DomainEnum"]] = None
+    dimension: Optional[Union[str, "DimensionEnum"]] = None
+    aggregation_method: Optional[Union[str, "AggregationMethod"]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
+            self.value = float(self.value)
+
+        if self.error is not None and not isinstance(self.error, float):
+            self.error = float(self.error)
+
+        if self.domain is not None and not isinstance(self.domain, DomainEnum):
+            self.domain = DomainEnum(self.domain)
+
+        if self.dimension is not None and not isinstance(self.dimension, DimensionEnum):
+            self.dimension = DimensionEnum(self.dimension)
+
+        if self.aggregation_method is not None and not isinstance(self.aggregation_method, AggregationMethod):
+            self.aggregation_method = AggregationMethod(self.aggregation_method)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class HasImage(YAMLRoot):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["measurements/HasImage"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:measurements/HasImage"
+    class_name: ClassVar[str] = "HasImage"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.HasImage
+
+    image_name: Optional[str] = None
+    image_id: Optional[str] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self.image_name is not None and not isinstance(self.image_name, str):
+            self.image_name = str(self.image_name)
+
+        if self.image_id is not None and not isinstance(self.image_id, str):
+            self.image_id = str(self.image_id)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class HasChannel(YAMLRoot):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["measurements/HasChannel"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:measurements/HasChannel"
+    class_name: ClassVar[str] = "HasChannel"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.HasChannel
+
+    channel_name: Optional[str] = None
+    channel_nr: Optional[int] = None
+    ex_wavelength: Optional[int] = None
+    em_wavelength: Optional[int] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self.channel_name is not None and not isinstance(self.channel_name, str):
+            self.channel_name = str(self.channel_name)
+
+        if self.channel_nr is not None and not isinstance(self.channel_nr, int):
+            self.channel_nr = int(self.channel_nr)
+
+        if self.ex_wavelength is not None and not isinstance(self.ex_wavelength, int):
+            self.ex_wavelength = int(self.ex_wavelength)
+
+        if self.em_wavelength is not None and not isinstance(self.em_wavelength, int):
+            self.em_wavelength = int(self.em_wavelength)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class HasMeasurementDevice(YAMLRoot):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["measurements/HasMeasurementDevice"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:measurements/HasMeasurementDevice"
+    class_name: ClassVar[str] = "HasMeasurementDevice"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.HasMeasurementDevice
+
+    measurement_device: str = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.measurement_device):
+            self.MissingRequiredField("measurement_device")
+        if not isinstance(self.measurement_device, str):
+            self.measurement_device = str(self.measurement_device)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class HasMeasuredDevice(YAMLRoot):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["measurements/HasMeasuredDevice"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:measurements/HasMeasuredDevice"
+    class_name: ClassVar[str] = "HasMeasuredDevice"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.HasMeasuredDevice
+
+    measured_device: str = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.measured_device):
+            self.MissingRequiredField("measured_device")
+        if not isinstance(self.measured_device, str):
+            self.measured_device = str(self.measured_device)
 
         super().__post_init__(**kwargs)
 
@@ -1462,7 +1593,7 @@ class FieldIlluminationOutput(MetricsOutput):
 
 
 @dataclass(repr=False)
-class FieldIlluminationKeyMeasurement(KeyMeasurement):
+class FieldIlluminationKeyMeasurement(MeasurementsSeries):
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/FieldIlluminationKeyMeasurement"]
@@ -1470,58 +1601,190 @@ class FieldIlluminationKeyMeasurement(KeyMeasurement):
     class_name: ClassVar[str] = "FieldIlluminationKeyMeasurement"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.FieldIlluminationKeyMeasurement
 
+    center_region_intensity_fraction: Optional[Union[dict, "CenterRegionIntensityFraction"]] = None
+    center_region_area_fraction: Optional[Union[dict, "CenterRegionAreaFraction"]] = None
+    center_of_mass_y: Optional[Union[dict, "CenterOfMassY"]] = None
+    center_of_mass_y_relative: Optional[Union[dict, "CenterOfMassYRelative"]] = None
+    center_of_mass_x: Optional[Union[dict, "CenterOfMassX"]] = None
+    center_of_mass_x_relative: Optional[Union[dict, "CenterOfMassXRelative"]] = None
+    center_of_mass_distance_relative: Optional[Union[dict, "CenterOfMassDistanceRelative"]] = None
+    center_geometric_y: Optional[Union[dict, "CenterGeometricY"]] = None
+    center_geometric_y_relative: Optional[Union[dict, "CenterGeometricYRelative"]] = None
+    center_geometric_x: Optional[Union[dict, "CenterGeometricX"]] = None
+    center_geometric_x_relative: Optional[Union[dict, "CenterGeometricXRelative"]] = None
+    center_geometric_distance_relative: Optional[Union[dict, "CenterGeometricDistanceRelative"]] = None
+    center_fitted_y: Optional[Union[dict, "CenterFittedY"]] = None
+    center_fitted_y_relative: Optional[Union[dict, "CenterFittedYRelative"]] = None
+    center_fitted_x: Optional[Union[dict, "CenterFittedX"]] = None
+    center_fitted_x_relative: Optional[Union[dict, "CenterFittedXRelative"]] = None
+    center_fitted_distance_relative: Optional[Union[dict, "CenterFittedDistanceRelative"]] = None
+    max_intensity: Optional[Union[dict, "MaxIntensity"]] = None
+    max_min_intensity_ratio: Optional[Union[dict, "MaxMinIntensityRatio"]] = None
+    mean_corner_intensity_ratio: Optional[Union[dict, "MeanCornerIntensityRatio"]] = None
+    min_corner_intensity_ratio: Optional[Union[dict, "MinCornerIntensityRatio"]] = None
+    max_intensity_pos_y: Optional[Union[dict, "MaxIntensityPosY"]] = None
+    max_intensity_pos_y_relative: Optional[Union[dict, "MaxIntensityPosYRelative"]] = None
+    max_intensity_pos_x: Optional[Union[dict, "MaxIntensityPosX"]] = None
+    max_intensity_pos_x_relative: Optional[Union[dict, "MaxIntensityPosXRelative"]] = None
+    max_intensity_distance_relative: Optional[Union[dict, "MaxIntensityDistanceRelative"]] = None
+    top_left_intensity_mean: Optional[Union[dict, "TopLeftIntensityMean"]] = None
+    top_left_intensity_ratio: Optional[Union[dict, "TopLeftIntensityRatio"]] = None
+    top_center_intensity_mean: Optional[Union[dict, "TopCenterIntensityMean"]] = None
+    top_center_intensity_ratio: Optional[Union[dict, "TopCenterIntensityRatio"]] = None
+    top_right_intensity_mean: Optional[Union[dict, "TopRightIntensityMean"]] = None
+    top_right_intensity_ratio: Optional[Union[dict, "TopRightIntensityRatio"]] = None
+    middle_left_intensity_mean: Optional[Union[dict, "MiddleLeftIntensityMean"]] = None
+    middle_left_intensity_ratio: Optional[Union[dict, "MiddleLeftIntensityRatio"]] = None
+    middle_center_intensity_mean: Optional[Union[dict, "MiddleCenterIntensityMean"]] = None
+    middle_center_intensity_ratio: Optional[Union[dict, "MiddleCenterIntensityRatio"]] = None
+    middle_right_intensity_mean: Optional[Union[dict, "MiddleRightIntensityMean"]] = None
+    middle_right_intensity_ratio: Optional[Union[dict, "MiddleRightIntensityRatio"]] = None
+    bottom_left_intensity_mean: Optional[Union[dict, "BottomLeftIntensityMean"]] = None
+    bottom_left_intensity_ratio: Optional[Union[dict, "BottomLeftIntensityRatio"]] = None
+    bottom_center_intensity_mean: Optional[Union[dict, "BottomCenterIntensityMean"]] = None
+    bottom_center_intensity_ratio: Optional[Union[dict, "BottomCenterIntensityRatio"]] = None
+    bottom_right_intensity_mean: Optional[Union[dict, "BottomRightIntensityMean"]] = None
+    bottom_right_intensity_ratio: Optional[Union[dict, "BottomRightIntensityRatio"]] = None
     image_name: Optional[str] = None
     image_id: Optional[str] = None
     channel_name: Optional[str] = None
     channel_nr: Optional[int] = None
-    excitation_wavelength_nm: Optional[float] = None
-    emission_wavelength_nm: Optional[float] = None
-    center_region_intensity_fraction: Optional[float] = None
-    center_region_area_fraction: Optional[float] = None
-    center_of_mass_y: Optional[float] = None
-    center_of_mass_y_relative: Optional[float] = None
-    center_of_mass_x: Optional[float] = None
-    center_of_mass_x_relative: Optional[float] = None
-    center_of_mass_distance_relative: Optional[float] = None
-    center_geometric_y: Optional[float] = None
-    center_geometric_y_relative: Optional[float] = None
-    center_geometric_x: Optional[float] = None
-    center_geometric_x_relative: Optional[float] = None
-    center_geometric_distance_relative: Optional[float] = None
-    center_fitted_y: Optional[float] = None
-    center_fitted_y_relative: Optional[float] = None
-    center_fitted_x: Optional[float] = None
-    center_fitted_x_relative: Optional[float] = None
-    center_fitted_distance_relative: Optional[float] = None
-    max_intensity: Optional[float] = None
-    max_min_intensity_ratio: Optional[float] = None
-    mean_corner_intensity_ratio: Optional[float] = None
-    min_corner_intensity_ratio: Optional[float] = None
-    max_intensity_pos_y: Optional[float] = None
-    max_intensity_pos_y_relative: Optional[float] = None
-    max_intensity_pos_x: Optional[float] = None
-    max_intensity_pos_x_relative: Optional[float] = None
-    max_intensity_distance_relative: Optional[float] = None
-    top_left_intensity_mean: Optional[float] = None
-    top_left_intensity_ratio: Optional[float] = None
-    top_center_intensity_mean: Optional[float] = None
-    top_center_intensity_ratio: Optional[float] = None
-    top_right_intensity_mean: Optional[float] = None
-    top_right_intensity_ratio: Optional[float] = None
-    middle_left_intensity_mean: Optional[float] = None
-    middle_left_intensity_ratio: Optional[float] = None
-    middle_center_intensity_mean: Optional[float] = None
-    middle_center_intensity_ratio: Optional[float] = None
-    middle_right_intensity_mean: Optional[float] = None
-    middle_right_intensity_ratio: Optional[float] = None
-    bottom_left_intensity_mean: Optional[float] = None
-    bottom_left_intensity_ratio: Optional[float] = None
-    bottom_center_intensity_mean: Optional[float] = None
-    bottom_center_intensity_ratio: Optional[float] = None
-    bottom_right_intensity_mean: Optional[float] = None
-    bottom_right_intensity_ratio: Optional[float] = None
+    ex_wavelength: Optional[int] = None
+    em_wavelength: Optional[int] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self.center_region_intensity_fraction is not None and not isinstance(self.center_region_intensity_fraction, CenterRegionIntensityFraction):
+            self.center_region_intensity_fraction = CenterRegionIntensityFraction(**as_dict(self.center_region_intensity_fraction))
+
+        if self.center_region_area_fraction is not None and not isinstance(self.center_region_area_fraction, CenterRegionAreaFraction):
+            self.center_region_area_fraction = CenterRegionAreaFraction(**as_dict(self.center_region_area_fraction))
+
+        if self.center_of_mass_y is not None and not isinstance(self.center_of_mass_y, CenterOfMassY):
+            self.center_of_mass_y = CenterOfMassY(**as_dict(self.center_of_mass_y))
+
+        if self.center_of_mass_y_relative is not None and not isinstance(self.center_of_mass_y_relative, CenterOfMassYRelative):
+            self.center_of_mass_y_relative = CenterOfMassYRelative(**as_dict(self.center_of_mass_y_relative))
+
+        if self.center_of_mass_x is not None and not isinstance(self.center_of_mass_x, CenterOfMassX):
+            self.center_of_mass_x = CenterOfMassX(**as_dict(self.center_of_mass_x))
+
+        if self.center_of_mass_x_relative is not None and not isinstance(self.center_of_mass_x_relative, CenterOfMassXRelative):
+            self.center_of_mass_x_relative = CenterOfMassXRelative(**as_dict(self.center_of_mass_x_relative))
+
+        if self.center_of_mass_distance_relative is not None and not isinstance(self.center_of_mass_distance_relative, CenterOfMassDistanceRelative):
+            self.center_of_mass_distance_relative = CenterOfMassDistanceRelative(**as_dict(self.center_of_mass_distance_relative))
+
+        if self.center_geometric_y is not None and not isinstance(self.center_geometric_y, CenterGeometricY):
+            self.center_geometric_y = CenterGeometricY(**as_dict(self.center_geometric_y))
+
+        if self.center_geometric_y_relative is not None and not isinstance(self.center_geometric_y_relative, CenterGeometricYRelative):
+            self.center_geometric_y_relative = CenterGeometricYRelative(**as_dict(self.center_geometric_y_relative))
+
+        if self.center_geometric_x is not None and not isinstance(self.center_geometric_x, CenterGeometricX):
+            self.center_geometric_x = CenterGeometricX(**as_dict(self.center_geometric_x))
+
+        if self.center_geometric_x_relative is not None and not isinstance(self.center_geometric_x_relative, CenterGeometricXRelative):
+            self.center_geometric_x_relative = CenterGeometricXRelative(**as_dict(self.center_geometric_x_relative))
+
+        if self.center_geometric_distance_relative is not None and not isinstance(self.center_geometric_distance_relative, CenterGeometricDistanceRelative):
+            self.center_geometric_distance_relative = CenterGeometricDistanceRelative(**as_dict(self.center_geometric_distance_relative))
+
+        if self.center_fitted_y is not None and not isinstance(self.center_fitted_y, CenterFittedY):
+            self.center_fitted_y = CenterFittedY(**as_dict(self.center_fitted_y))
+
+        if self.center_fitted_y_relative is not None and not isinstance(self.center_fitted_y_relative, CenterFittedYRelative):
+            self.center_fitted_y_relative = CenterFittedYRelative(**as_dict(self.center_fitted_y_relative))
+
+        if self.center_fitted_x is not None and not isinstance(self.center_fitted_x, CenterFittedX):
+            self.center_fitted_x = CenterFittedX(**as_dict(self.center_fitted_x))
+
+        if self.center_fitted_x_relative is not None and not isinstance(self.center_fitted_x_relative, CenterFittedXRelative):
+            self.center_fitted_x_relative = CenterFittedXRelative(**as_dict(self.center_fitted_x_relative))
+
+        if self.center_fitted_distance_relative is not None and not isinstance(self.center_fitted_distance_relative, CenterFittedDistanceRelative):
+            self.center_fitted_distance_relative = CenterFittedDistanceRelative(**as_dict(self.center_fitted_distance_relative))
+
+        if self.max_intensity is not None and not isinstance(self.max_intensity, MaxIntensity):
+            self.max_intensity = MaxIntensity(**as_dict(self.max_intensity))
+
+        if self.max_min_intensity_ratio is not None and not isinstance(self.max_min_intensity_ratio, MaxMinIntensityRatio):
+            self.max_min_intensity_ratio = MaxMinIntensityRatio(**as_dict(self.max_min_intensity_ratio))
+
+        if self.mean_corner_intensity_ratio is not None and not isinstance(self.mean_corner_intensity_ratio, MeanCornerIntensityRatio):
+            self.mean_corner_intensity_ratio = MeanCornerIntensityRatio(**as_dict(self.mean_corner_intensity_ratio))
+
+        if self.min_corner_intensity_ratio is not None and not isinstance(self.min_corner_intensity_ratio, MinCornerIntensityRatio):
+            self.min_corner_intensity_ratio = MinCornerIntensityRatio(**as_dict(self.min_corner_intensity_ratio))
+
+        if self.max_intensity_pos_y is not None and not isinstance(self.max_intensity_pos_y, MaxIntensityPosY):
+            self.max_intensity_pos_y = MaxIntensityPosY(**as_dict(self.max_intensity_pos_y))
+
+        if self.max_intensity_pos_y_relative is not None and not isinstance(self.max_intensity_pos_y_relative, MaxIntensityPosYRelative):
+            self.max_intensity_pos_y_relative = MaxIntensityPosYRelative(**as_dict(self.max_intensity_pos_y_relative))
+
+        if self.max_intensity_pos_x is not None and not isinstance(self.max_intensity_pos_x, MaxIntensityPosX):
+            self.max_intensity_pos_x = MaxIntensityPosX(**as_dict(self.max_intensity_pos_x))
+
+        if self.max_intensity_pos_x_relative is not None and not isinstance(self.max_intensity_pos_x_relative, MaxIntensityPosXRelative):
+            self.max_intensity_pos_x_relative = MaxIntensityPosXRelative(**as_dict(self.max_intensity_pos_x_relative))
+
+        if self.max_intensity_distance_relative is not None and not isinstance(self.max_intensity_distance_relative, MaxIntensityDistanceRelative):
+            self.max_intensity_distance_relative = MaxIntensityDistanceRelative(**as_dict(self.max_intensity_distance_relative))
+
+        if self.top_left_intensity_mean is not None and not isinstance(self.top_left_intensity_mean, TopLeftIntensityMean):
+            self.top_left_intensity_mean = TopLeftIntensityMean(**as_dict(self.top_left_intensity_mean))
+
+        if self.top_left_intensity_ratio is not None and not isinstance(self.top_left_intensity_ratio, TopLeftIntensityRatio):
+            self.top_left_intensity_ratio = TopLeftIntensityRatio(**as_dict(self.top_left_intensity_ratio))
+
+        if self.top_center_intensity_mean is not None and not isinstance(self.top_center_intensity_mean, TopCenterIntensityMean):
+            self.top_center_intensity_mean = TopCenterIntensityMean(**as_dict(self.top_center_intensity_mean))
+
+        if self.top_center_intensity_ratio is not None and not isinstance(self.top_center_intensity_ratio, TopCenterIntensityRatio):
+            self.top_center_intensity_ratio = TopCenterIntensityRatio(**as_dict(self.top_center_intensity_ratio))
+
+        if self.top_right_intensity_mean is not None and not isinstance(self.top_right_intensity_mean, TopRightIntensityMean):
+            self.top_right_intensity_mean = TopRightIntensityMean(**as_dict(self.top_right_intensity_mean))
+
+        if self.top_right_intensity_ratio is not None and not isinstance(self.top_right_intensity_ratio, TopRightIntensityRatio):
+            self.top_right_intensity_ratio = TopRightIntensityRatio(**as_dict(self.top_right_intensity_ratio))
+
+        if self.middle_left_intensity_mean is not None and not isinstance(self.middle_left_intensity_mean, MiddleLeftIntensityMean):
+            self.middle_left_intensity_mean = MiddleLeftIntensityMean(**as_dict(self.middle_left_intensity_mean))
+
+        if self.middle_left_intensity_ratio is not None and not isinstance(self.middle_left_intensity_ratio, MiddleLeftIntensityRatio):
+            self.middle_left_intensity_ratio = MiddleLeftIntensityRatio(**as_dict(self.middle_left_intensity_ratio))
+
+        if self.middle_center_intensity_mean is not None and not isinstance(self.middle_center_intensity_mean, MiddleCenterIntensityMean):
+            self.middle_center_intensity_mean = MiddleCenterIntensityMean(**as_dict(self.middle_center_intensity_mean))
+
+        if self.middle_center_intensity_ratio is not None and not isinstance(self.middle_center_intensity_ratio, MiddleCenterIntensityRatio):
+            self.middle_center_intensity_ratio = MiddleCenterIntensityRatio(**as_dict(self.middle_center_intensity_ratio))
+
+        if self.middle_right_intensity_mean is not None and not isinstance(self.middle_right_intensity_mean, MiddleRightIntensityMean):
+            self.middle_right_intensity_mean = MiddleRightIntensityMean(**as_dict(self.middle_right_intensity_mean))
+
+        if self.middle_right_intensity_ratio is not None and not isinstance(self.middle_right_intensity_ratio, MiddleRightIntensityRatio):
+            self.middle_right_intensity_ratio = MiddleRightIntensityRatio(**as_dict(self.middle_right_intensity_ratio))
+
+        if self.bottom_left_intensity_mean is not None and not isinstance(self.bottom_left_intensity_mean, BottomLeftIntensityMean):
+            self.bottom_left_intensity_mean = BottomLeftIntensityMean(**as_dict(self.bottom_left_intensity_mean))
+
+        if self.bottom_left_intensity_ratio is not None and not isinstance(self.bottom_left_intensity_ratio, BottomLeftIntensityRatio):
+            self.bottom_left_intensity_ratio = BottomLeftIntensityRatio(**as_dict(self.bottom_left_intensity_ratio))
+
+        if self.bottom_center_intensity_mean is not None and not isinstance(self.bottom_center_intensity_mean, BottomCenterIntensityMean):
+            self.bottom_center_intensity_mean = BottomCenterIntensityMean(**as_dict(self.bottom_center_intensity_mean))
+
+        if self.bottom_center_intensity_ratio is not None and not isinstance(self.bottom_center_intensity_ratio, BottomCenterIntensityRatio):
+            self.bottom_center_intensity_ratio = BottomCenterIntensityRatio(**as_dict(self.bottom_center_intensity_ratio))
+
+        if self.bottom_right_intensity_mean is not None and not isinstance(self.bottom_right_intensity_mean, BottomRightIntensityMean):
+            self.bottom_right_intensity_mean = BottomRightIntensityMean(**as_dict(self.bottom_right_intensity_mean))
+
+        if self.bottom_right_intensity_ratio is not None and not isinstance(self.bottom_right_intensity_ratio, BottomRightIntensityRatio):
+            self.bottom_right_intensity_ratio = BottomRightIntensityRatio(**as_dict(self.bottom_right_intensity_ratio))
+
         if self.image_name is not None and not isinstance(self.image_name, str):
             self.image_name = str(self.image_name)
 
@@ -1534,146 +1797,651 @@ class FieldIlluminationKeyMeasurement(KeyMeasurement):
         if self.channel_nr is not None and not isinstance(self.channel_nr, int):
             self.channel_nr = int(self.channel_nr)
 
-        if self.excitation_wavelength_nm is not None and not isinstance(self.excitation_wavelength_nm, float):
-            self.excitation_wavelength_nm = float(self.excitation_wavelength_nm)
+        if self.ex_wavelength is not None and not isinstance(self.ex_wavelength, int):
+            self.ex_wavelength = int(self.ex_wavelength)
 
-        if self.emission_wavelength_nm is not None and not isinstance(self.emission_wavelength_nm, float):
-            self.emission_wavelength_nm = float(self.emission_wavelength_nm)
-
-        if self.center_region_intensity_fraction is not None and not isinstance(self.center_region_intensity_fraction, float):
-            self.center_region_intensity_fraction = float(self.center_region_intensity_fraction)
-
-        if self.center_region_area_fraction is not None and not isinstance(self.center_region_area_fraction, float):
-            self.center_region_area_fraction = float(self.center_region_area_fraction)
-
-        if self.center_of_mass_y is not None and not isinstance(self.center_of_mass_y, float):
-            self.center_of_mass_y = float(self.center_of_mass_y)
-
-        if self.center_of_mass_y_relative is not None and not isinstance(self.center_of_mass_y_relative, float):
-            self.center_of_mass_y_relative = float(self.center_of_mass_y_relative)
-
-        if self.center_of_mass_x is not None and not isinstance(self.center_of_mass_x, float):
-            self.center_of_mass_x = float(self.center_of_mass_x)
-
-        if self.center_of_mass_x_relative is not None and not isinstance(self.center_of_mass_x_relative, float):
-            self.center_of_mass_x_relative = float(self.center_of_mass_x_relative)
-
-        if self.center_of_mass_distance_relative is not None and not isinstance(self.center_of_mass_distance_relative, float):
-            self.center_of_mass_distance_relative = float(self.center_of_mass_distance_relative)
-
-        if self.center_geometric_y is not None and not isinstance(self.center_geometric_y, float):
-            self.center_geometric_y = float(self.center_geometric_y)
-
-        if self.center_geometric_y_relative is not None and not isinstance(self.center_geometric_y_relative, float):
-            self.center_geometric_y_relative = float(self.center_geometric_y_relative)
-
-        if self.center_geometric_x is not None and not isinstance(self.center_geometric_x, float):
-            self.center_geometric_x = float(self.center_geometric_x)
-
-        if self.center_geometric_x_relative is not None and not isinstance(self.center_geometric_x_relative, float):
-            self.center_geometric_x_relative = float(self.center_geometric_x_relative)
-
-        if self.center_geometric_distance_relative is not None and not isinstance(self.center_geometric_distance_relative, float):
-            self.center_geometric_distance_relative = float(self.center_geometric_distance_relative)
-
-        if self.center_fitted_y is not None and not isinstance(self.center_fitted_y, float):
-            self.center_fitted_y = float(self.center_fitted_y)
-
-        if self.center_fitted_y_relative is not None and not isinstance(self.center_fitted_y_relative, float):
-            self.center_fitted_y_relative = float(self.center_fitted_y_relative)
-
-        if self.center_fitted_x is not None and not isinstance(self.center_fitted_x, float):
-            self.center_fitted_x = float(self.center_fitted_x)
-
-        if self.center_fitted_x_relative is not None and not isinstance(self.center_fitted_x_relative, float):
-            self.center_fitted_x_relative = float(self.center_fitted_x_relative)
-
-        if self.center_fitted_distance_relative is not None and not isinstance(self.center_fitted_distance_relative, float):
-            self.center_fitted_distance_relative = float(self.center_fitted_distance_relative)
-
-        if self.max_intensity is not None and not isinstance(self.max_intensity, float):
-            self.max_intensity = float(self.max_intensity)
-
-        if self.max_min_intensity_ratio is not None and not isinstance(self.max_min_intensity_ratio, float):
-            self.max_min_intensity_ratio = float(self.max_min_intensity_ratio)
-
-        if self.mean_corner_intensity_ratio is not None and not isinstance(self.mean_corner_intensity_ratio, float):
-            self.mean_corner_intensity_ratio = float(self.mean_corner_intensity_ratio)
-
-        if self.min_corner_intensity_ratio is not None and not isinstance(self.min_corner_intensity_ratio, float):
-            self.min_corner_intensity_ratio = float(self.min_corner_intensity_ratio)
-
-        if self.max_intensity_pos_y is not None and not isinstance(self.max_intensity_pos_y, float):
-            self.max_intensity_pos_y = float(self.max_intensity_pos_y)
-
-        if self.max_intensity_pos_y_relative is not None and not isinstance(self.max_intensity_pos_y_relative, float):
-            self.max_intensity_pos_y_relative = float(self.max_intensity_pos_y_relative)
-
-        if self.max_intensity_pos_x is not None and not isinstance(self.max_intensity_pos_x, float):
-            self.max_intensity_pos_x = float(self.max_intensity_pos_x)
-
-        if self.max_intensity_pos_x_relative is not None and not isinstance(self.max_intensity_pos_x_relative, float):
-            self.max_intensity_pos_x_relative = float(self.max_intensity_pos_x_relative)
-
-        if self.max_intensity_distance_relative is not None and not isinstance(self.max_intensity_distance_relative, float):
-            self.max_intensity_distance_relative = float(self.max_intensity_distance_relative)
-
-        if self.top_left_intensity_mean is not None and not isinstance(self.top_left_intensity_mean, float):
-            self.top_left_intensity_mean = float(self.top_left_intensity_mean)
-
-        if self.top_left_intensity_ratio is not None and not isinstance(self.top_left_intensity_ratio, float):
-            self.top_left_intensity_ratio = float(self.top_left_intensity_ratio)
-
-        if self.top_center_intensity_mean is not None and not isinstance(self.top_center_intensity_mean, float):
-            self.top_center_intensity_mean = float(self.top_center_intensity_mean)
-
-        if self.top_center_intensity_ratio is not None and not isinstance(self.top_center_intensity_ratio, float):
-            self.top_center_intensity_ratio = float(self.top_center_intensity_ratio)
-
-        if self.top_right_intensity_mean is not None and not isinstance(self.top_right_intensity_mean, float):
-            self.top_right_intensity_mean = float(self.top_right_intensity_mean)
-
-        if self.top_right_intensity_ratio is not None and not isinstance(self.top_right_intensity_ratio, float):
-            self.top_right_intensity_ratio = float(self.top_right_intensity_ratio)
-
-        if self.middle_left_intensity_mean is not None and not isinstance(self.middle_left_intensity_mean, float):
-            self.middle_left_intensity_mean = float(self.middle_left_intensity_mean)
-
-        if self.middle_left_intensity_ratio is not None and not isinstance(self.middle_left_intensity_ratio, float):
-            self.middle_left_intensity_ratio = float(self.middle_left_intensity_ratio)
-
-        if self.middle_center_intensity_mean is not None and not isinstance(self.middle_center_intensity_mean, float):
-            self.middle_center_intensity_mean = float(self.middle_center_intensity_mean)
-
-        if self.middle_center_intensity_ratio is not None and not isinstance(self.middle_center_intensity_ratio, float):
-            self.middle_center_intensity_ratio = float(self.middle_center_intensity_ratio)
-
-        if self.middle_right_intensity_mean is not None and not isinstance(self.middle_right_intensity_mean, float):
-            self.middle_right_intensity_mean = float(self.middle_right_intensity_mean)
-
-        if self.middle_right_intensity_ratio is not None and not isinstance(self.middle_right_intensity_ratio, float):
-            self.middle_right_intensity_ratio = float(self.middle_right_intensity_ratio)
-
-        if self.bottom_left_intensity_mean is not None and not isinstance(self.bottom_left_intensity_mean, float):
-            self.bottom_left_intensity_mean = float(self.bottom_left_intensity_mean)
-
-        if self.bottom_left_intensity_ratio is not None and not isinstance(self.bottom_left_intensity_ratio, float):
-            self.bottom_left_intensity_ratio = float(self.bottom_left_intensity_ratio)
-
-        if self.bottom_center_intensity_mean is not None and not isinstance(self.bottom_center_intensity_mean, float):
-            self.bottom_center_intensity_mean = float(self.bottom_center_intensity_mean)
-
-        if self.bottom_center_intensity_ratio is not None and not isinstance(self.bottom_center_intensity_ratio, float):
-            self.bottom_center_intensity_ratio = float(self.bottom_center_intensity_ratio)
-
-        if self.bottom_right_intensity_mean is not None and not isinstance(self.bottom_right_intensity_mean, float):
-            self.bottom_right_intensity_mean = float(self.bottom_right_intensity_mean)
-
-        if self.bottom_right_intensity_ratio is not None and not isinstance(self.bottom_right_intensity_ratio, float):
-            self.bottom_right_intensity_ratio = float(self.bottom_right_intensity_ratio)
+        if self.em_wavelength is not None and not isinstance(self.em_wavelength, int):
+            self.em_wavelength = int(self.em_wavelength)
 
         super().__post_init__(**kwargs)
 
+
+@dataclass(repr=False)
+class CenterRegionIntensityFraction(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/CenterRegionIntensityFraction"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/CenterRegionIntensityFraction"
+    class_name: ClassVar[str] = "CenterRegionIntensityFraction"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.CenterRegionIntensityFraction
+
+    value: float = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
+            self.value = float(self.value)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class CenterRegionAreaFraction(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/CenterRegionAreaFraction"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/CenterRegionAreaFraction"
+    class_name: ClassVar[str] = "CenterRegionAreaFraction"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.CenterRegionAreaFraction
+
+    value: float = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
+            self.value = float(self.value)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class CenterOfMassY(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/CenterOfMassY"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/CenterOfMassY"
+    class_name: ClassVar[str] = "CenterOfMassY"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.CenterOfMassY
+
+    value: float = None
+
+@dataclass(repr=False)
+class CenterOfMassYRelative(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/CenterOfMassYRelative"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/CenterOfMassYRelative"
+    class_name: ClassVar[str] = "CenterOfMassYRelative"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.CenterOfMassYRelative
+
+    value: float = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
+            self.value = float(self.value)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class CenterOfMassX(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/CenterOfMassX"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/CenterOfMassX"
+    class_name: ClassVar[str] = "CenterOfMassX"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.CenterOfMassX
+
+    value: float = None
+
+@dataclass(repr=False)
+class CenterOfMassXRelative(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/CenterOfMassXRelative"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/CenterOfMassXRelative"
+    class_name: ClassVar[str] = "CenterOfMassXRelative"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.CenterOfMassXRelative
+
+    value: float = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
+            self.value = float(self.value)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class CenterOfMassDistanceRelative(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/CenterOfMassDistanceRelative"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/CenterOfMassDistanceRelative"
+    class_name: ClassVar[str] = "CenterOfMassDistanceRelative"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.CenterOfMassDistanceRelative
+
+    value: float = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
+            self.value = float(self.value)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class CenterGeometricY(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/CenterGeometricY"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/CenterGeometricY"
+    class_name: ClassVar[str] = "CenterGeometricY"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.CenterGeometricY
+
+    value: float = None
+
+@dataclass(repr=False)
+class CenterGeometricYRelative(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/CenterGeometricYRelative"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/CenterGeometricYRelative"
+    class_name: ClassVar[str] = "CenterGeometricYRelative"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.CenterGeometricYRelative
+
+    value: float = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
+            self.value = float(self.value)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class CenterGeometricX(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/CenterGeometricX"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/CenterGeometricX"
+    class_name: ClassVar[str] = "CenterGeometricX"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.CenterGeometricX
+
+    value: float = None
+
+@dataclass(repr=False)
+class CenterGeometricXRelative(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/CenterGeometricXRelative"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/CenterGeometricXRelative"
+    class_name: ClassVar[str] = "CenterGeometricXRelative"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.CenterGeometricXRelative
+
+    value: float = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
+            self.value = float(self.value)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class CenterGeometricDistanceRelative(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/CenterGeometricDistanceRelative"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/CenterGeometricDistanceRelative"
+    class_name: ClassVar[str] = "CenterGeometricDistanceRelative"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.CenterGeometricDistanceRelative
+
+    value: float = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
+            self.value = float(self.value)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class CenterFittedY(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/CenterFittedY"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/CenterFittedY"
+    class_name: ClassVar[str] = "CenterFittedY"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.CenterFittedY
+
+    value: float = None
+
+@dataclass(repr=False)
+class CenterFittedYRelative(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/CenterFittedYRelative"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/CenterFittedYRelative"
+    class_name: ClassVar[str] = "CenterFittedYRelative"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.CenterFittedYRelative
+
+    value: float = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
+            self.value = float(self.value)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class CenterFittedX(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/CenterFittedX"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/CenterFittedX"
+    class_name: ClassVar[str] = "CenterFittedX"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.CenterFittedX
+
+    value: float = None
+
+@dataclass(repr=False)
+class CenterFittedXRelative(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/CenterFittedXRelative"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/CenterFittedXRelative"
+    class_name: ClassVar[str] = "CenterFittedXRelative"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.CenterFittedXRelative
+
+    value: float = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
+            self.value = float(self.value)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class CenterFittedDistanceRelative(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/CenterFittedDistanceRelative"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/CenterFittedDistanceRelative"
+    class_name: ClassVar[str] = "CenterFittedDistanceRelative"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.CenterFittedDistanceRelative
+
+    value: float = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
+            self.value = float(self.value)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class MaxIntensity(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/MaxIntensity"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/MaxIntensity"
+    class_name: ClassVar[str] = "MaxIntensity"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.MaxIntensity
+
+    value: float = None
+
+@dataclass(repr=False)
+class MaxMinIntensityRatio(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/MaxMinIntensityRatio"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/MaxMinIntensityRatio"
+    class_name: ClassVar[str] = "MaxMinIntensityRatio"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.MaxMinIntensityRatio
+
+    value: float = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
+            self.value = float(self.value)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class MeanCornerIntensityRatio(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/MeanCornerIntensityRatio"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/MeanCornerIntensityRatio"
+    class_name: ClassVar[str] = "MeanCornerIntensityRatio"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.MeanCornerIntensityRatio
+
+    value: float = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
+            self.value = float(self.value)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class MinCornerIntensityRatio(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/MinCornerIntensityRatio"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/MinCornerIntensityRatio"
+    class_name: ClassVar[str] = "MinCornerIntensityRatio"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.MinCornerIntensityRatio
+
+    value: float = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
+            self.value = float(self.value)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class MaxIntensityPosY(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/MaxIntensityPosY"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/MaxIntensityPosY"
+    class_name: ClassVar[str] = "MaxIntensityPosY"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.MaxIntensityPosY
+
+    value: float = None
+
+@dataclass(repr=False)
+class MaxIntensityPosYRelative(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/MaxIntensityPosYRelative"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/MaxIntensityPosYRelative"
+    class_name: ClassVar[str] = "MaxIntensityPosYRelative"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.MaxIntensityPosYRelative
+
+    value: float = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
+            self.value = float(self.value)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class MaxIntensityPosX(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/MaxIntensityPosX"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/MaxIntensityPosX"
+    class_name: ClassVar[str] = "MaxIntensityPosX"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.MaxIntensityPosX
+
+    value: float = None
+
+@dataclass(repr=False)
+class MaxIntensityPosXRelative(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/MaxIntensityPosXRelative"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/MaxIntensityPosXRelative"
+    class_name: ClassVar[str] = "MaxIntensityPosXRelative"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.MaxIntensityPosXRelative
+
+    value: float = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
+            self.value = float(self.value)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class MaxIntensityDistanceRelative(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/MaxIntensityDistanceRelative"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/MaxIntensityDistanceRelative"
+    class_name: ClassVar[str] = "MaxIntensityDistanceRelative"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.MaxIntensityDistanceRelative
+
+    value: float = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
+            self.value = float(self.value)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class TopLeftIntensityMean(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/TopLeftIntensityMean"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/TopLeftIntensityMean"
+    class_name: ClassVar[str] = "TopLeftIntensityMean"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TopLeftIntensityMean
+
+    value: float = None
+
+@dataclass(repr=False)
+class TopLeftIntensityRatio(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/TopLeftIntensityRatio"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/TopLeftIntensityRatio"
+    class_name: ClassVar[str] = "TopLeftIntensityRatio"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TopLeftIntensityRatio
+
+    value: float = None
+
+@dataclass(repr=False)
+class TopCenterIntensityMean(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/TopCenterIntensityMean"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/TopCenterIntensityMean"
+    class_name: ClassVar[str] = "TopCenterIntensityMean"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TopCenterIntensityMean
+
+    value: float = None
+
+@dataclass(repr=False)
+class TopCenterIntensityRatio(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/TopCenterIntensityRatio"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/TopCenterIntensityRatio"
+    class_name: ClassVar[str] = "TopCenterIntensityRatio"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TopCenterIntensityRatio
+
+    value: float = None
+
+@dataclass(repr=False)
+class TopRightIntensityMean(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/TopRightIntensityMean"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/TopRightIntensityMean"
+    class_name: ClassVar[str] = "TopRightIntensityMean"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TopRightIntensityMean
+
+    value: float = None
+
+@dataclass(repr=False)
+class TopRightIntensityRatio(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/TopRightIntensityRatio"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/TopRightIntensityRatio"
+    class_name: ClassVar[str] = "TopRightIntensityRatio"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TopRightIntensityRatio
+
+    value: float = None
+
+@dataclass(repr=False)
+class MiddleLeftIntensityMean(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/MiddleLeftIntensityMean"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/MiddleLeftIntensityMean"
+    class_name: ClassVar[str] = "MiddleLeftIntensityMean"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.MiddleLeftIntensityMean
+
+    value: float = None
+
+@dataclass(repr=False)
+class MiddleLeftIntensityRatio(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/MiddleLeftIntensityRatio"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/MiddleLeftIntensityRatio"
+    class_name: ClassVar[str] = "MiddleLeftIntensityRatio"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.MiddleLeftIntensityRatio
+
+    value: float = None
+
+@dataclass(repr=False)
+class MiddleCenterIntensityMean(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/MiddleCenterIntensityMean"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/MiddleCenterIntensityMean"
+    class_name: ClassVar[str] = "MiddleCenterIntensityMean"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.MiddleCenterIntensityMean
+
+    value: float = None
+
+@dataclass(repr=False)
+class MiddleCenterIntensityRatio(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/MiddleCenterIntensityRatio"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/MiddleCenterIntensityRatio"
+    class_name: ClassVar[str] = "MiddleCenterIntensityRatio"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.MiddleCenterIntensityRatio
+
+    value: float = None
+
+@dataclass(repr=False)
+class MiddleRightIntensityMean(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/MiddleRightIntensityMean"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/MiddleRightIntensityMean"
+    class_name: ClassVar[str] = "MiddleRightIntensityMean"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.MiddleRightIntensityMean
+
+    value: float = None
+
+@dataclass(repr=False)
+class MiddleRightIntensityRatio(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/MiddleRightIntensityRatio"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/MiddleRightIntensityRatio"
+    class_name: ClassVar[str] = "MiddleRightIntensityRatio"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.MiddleRightIntensityRatio
+
+    value: float = None
+
+@dataclass(repr=False)
+class BottomLeftIntensityMean(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/BottomLeftIntensityMean"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/BottomLeftIntensityMean"
+    class_name: ClassVar[str] = "BottomLeftIntensityMean"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.BottomLeftIntensityMean
+
+    value: float = None
+
+@dataclass(repr=False)
+class BottomLeftIntensityRatio(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/BottomLeftIntensityRatio"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/BottomLeftIntensityRatio"
+    class_name: ClassVar[str] = "BottomLeftIntensityRatio"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.BottomLeftIntensityRatio
+
+    value: float = None
+
+@dataclass(repr=False)
+class BottomCenterIntensityMean(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/BottomCenterIntensityMean"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/BottomCenterIntensityMean"
+    class_name: ClassVar[str] = "BottomCenterIntensityMean"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.BottomCenterIntensityMean
+
+    value: float = None
+
+@dataclass(repr=False)
+class BottomCenterIntensityRatio(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/BottomCenterIntensityRatio"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/BottomCenterIntensityRatio"
+    class_name: ClassVar[str] = "BottomCenterIntensityRatio"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.BottomCenterIntensityRatio
+
+    value: float = None
+
+@dataclass(repr=False)
+class BottomRightIntensityMean(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/BottomRightIntensityMean"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/BottomRightIntensityMean"
+    class_name: ClassVar[str] = "BottomRightIntensityMean"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.BottomRightIntensityMean
+
+    value: float = None
+
+@dataclass(repr=False)
+class BottomRightIntensityRatio(Measurement):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/field_illumination/BottomRightIntensityRatio"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/field_illumination/BottomRightIntensityRatio"
+    class_name: ClassVar[str] = "BottomRightIntensityRatio"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.BottomRightIntensityRatio
+
+    value: float = None
 
 @dataclass(repr=False)
 class PSFBeadsDataset(MetricsDataset):
@@ -1902,7 +2670,7 @@ class PSFBeadsOutput(MetricsOutput):
 
 
 @dataclass(repr=False)
-class PSFBeadsKeyMeasurement(KeyMeasurement):
+class PSFBeadsKeyMeasurement(MeasurementsSeries):
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/psf_beads/PSFBeadsKeyMeasurement"]
@@ -1910,10 +2678,6 @@ class PSFBeadsKeyMeasurement(KeyMeasurement):
     class_name: ClassVar[str] = "PSFBeadsKeyMeasurement"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.PSFBeadsKeyMeasurement
 
-    channel_name: Optional[str] = None
-    channel_nr: Optional[int] = None
-    excitation_wavelength_nm: Optional[float] = None
-    emission_wavelength_nm: Optional[float] = None
     total_bead_count: Optional[int] = None
     considered_valid_count: Optional[int] = None
     considered_self_proximity_count: Optional[int] = None
@@ -1998,20 +2762,12 @@ class PSFBeadsKeyMeasurement(KeyMeasurement):
     average_bead_intensity_max: Optional[float] = None
     average_bead_intensity_min: Optional[float] = None
     average_bead_intensity_std: Optional[float] = None
+    channel_name: Optional[str] = None
+    channel_nr: Optional[int] = None
+    ex_wavelength: Optional[int] = None
+    em_wavelength: Optional[int] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.channel_name is not None and not isinstance(self.channel_name, str):
-            self.channel_name = str(self.channel_name)
-
-        if self.channel_nr is not None and not isinstance(self.channel_nr, int):
-            self.channel_nr = int(self.channel_nr)
-
-        if self.excitation_wavelength_nm is not None and not isinstance(self.excitation_wavelength_nm, float):
-            self.excitation_wavelength_nm = float(self.excitation_wavelength_nm)
-
-        if self.emission_wavelength_nm is not None and not isinstance(self.emission_wavelength_nm, float):
-            self.emission_wavelength_nm = float(self.emission_wavelength_nm)
-
         if self.total_bead_count is not None and not isinstance(self.total_bead_count, int):
             self.total_bead_count = int(self.total_bead_count)
 
@@ -2264,6 +3020,18 @@ class PSFBeadsKeyMeasurement(KeyMeasurement):
         if self.average_bead_intensity_std is not None and not isinstance(self.average_bead_intensity_std, float):
             self.average_bead_intensity_std = float(self.average_bead_intensity_std)
 
+        if self.channel_name is not None and not isinstance(self.channel_name, str):
+            self.channel_name = str(self.channel_name)
+
+        if self.channel_nr is not None and not isinstance(self.channel_nr, int):
+            self.channel_nr = int(self.channel_nr)
+
+        if self.ex_wavelength is not None and not isinstance(self.ex_wavelength, int):
+            self.ex_wavelength = int(self.ex_wavelength)
+
+        if self.em_wavelength is not None and not isinstance(self.em_wavelength, int):
+            self.em_wavelength = int(self.em_wavelength)
+
         super().__post_init__(**kwargs)
 
 
@@ -2450,7 +3218,7 @@ class CoRegistrationOutput(MetricsOutput):
 
 
 @dataclass(repr=False)
-class CoRegistrationKeyMeasurement(KeyMeasurement):
+class CoRegistrationKeyMeasurement(MeasurementsSeries):
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/CoRegistrationKeyMeasurement"]
@@ -2460,10 +3228,6 @@ class CoRegistrationKeyMeasurement(KeyMeasurement):
 
     reference_channel_nr: int = 0
     reference_channel_name: Optional[str] = None
-    channel_name: Optional[str] = None
-    channel_nr: Optional[int] = None
-    excitation_wavelength_nm: Optional[float] = None
-    emission_wavelength_nm: Optional[float] = None
     total_bead_count: Optional[int] = None
     considered_valid_count: Optional[int] = None
     considered_self_proximity_count: Optional[int] = None
@@ -2492,6 +3256,10 @@ class CoRegistrationKeyMeasurement(KeyMeasurement):
     distance_median_micron_3d: Optional[float] = None
     distance_std_micron_3d: Optional[float] = None
     rotation_z_mean: Optional[float] = None
+    channel_name: Optional[str] = None
+    channel_nr: Optional[int] = None
+    ex_wavelength: Optional[int] = None
+    em_wavelength: Optional[int] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.reference_channel_nr):
@@ -2501,18 +3269,6 @@ class CoRegistrationKeyMeasurement(KeyMeasurement):
 
         if self.reference_channel_name is not None and not isinstance(self.reference_channel_name, str):
             self.reference_channel_name = str(self.reference_channel_name)
-
-        if self.channel_name is not None and not isinstance(self.channel_name, str):
-            self.channel_name = str(self.channel_name)
-
-        if self.channel_nr is not None and not isinstance(self.channel_nr, int):
-            self.channel_nr = int(self.channel_nr)
-
-        if self.excitation_wavelength_nm is not None and not isinstance(self.excitation_wavelength_nm, float):
-            self.excitation_wavelength_nm = float(self.excitation_wavelength_nm)
-
-        if self.emission_wavelength_nm is not None and not isinstance(self.emission_wavelength_nm, float):
-            self.emission_wavelength_nm = float(self.emission_wavelength_nm)
 
         if self.total_bead_count is not None and not isinstance(self.total_bead_count, int):
             self.total_bead_count = int(self.total_bead_count)
@@ -2597,6 +3353,18 @@ class CoRegistrationKeyMeasurement(KeyMeasurement):
 
         if self.rotation_z_mean is not None and not isinstance(self.rotation_z_mean, float):
             self.rotation_z_mean = float(self.rotation_z_mean)
+
+        if self.channel_name is not None and not isinstance(self.channel_name, str):
+            self.channel_name = str(self.channel_name)
+
+        if self.channel_nr is not None and not isinstance(self.channel_nr, int):
+            self.channel_nr = int(self.channel_nr)
+
+        if self.ex_wavelength is not None and not isinstance(self.ex_wavelength, int):
+            self.ex_wavelength = int(self.ex_wavelength)
+
+        if self.em_wavelength is not None and not isinstance(self.em_wavelength, int):
+            self.em_wavelength = int(self.em_wavelength)
 
         super().__post_init__(**kwargs)
 
@@ -2715,15 +3483,13 @@ class LightSourcePowerOutput(MetricsOutput):
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.key_measurements):
             self.MissingRequiredField("key_measurements")
-        if not isinstance(self.key_measurements, list):
-            self.key_measurements = [self.key_measurements] if self.key_measurements is not None else []
-        self.key_measurements = [v if isinstance(v, LightSourcePowerKeyMeasurement) else LightSourcePowerKeyMeasurement(**as_dict(v)) for v in self.key_measurements]
+        self._normalize_inlined_as_list(slot_name="key_measurements", slot_type=LightSourcePowerKeyMeasurement, key_name="measurement_device", keyed=False)
 
         super().__post_init__(**kwargs)
 
 
 @dataclass(repr=False)
-class LightSourcePowerKeyMeasurement(KeyMeasurement):
+class LightSourcePowerKeyMeasurement(MeasurementsSeries):
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/light_source_power/LightSourcePowerKeyMeasurement"]
@@ -2731,8 +3497,8 @@ class LightSourcePowerKeyMeasurement(KeyMeasurement):
     class_name: ClassVar[str] = "LightSourcePowerKeyMeasurement"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.LightSourcePowerKeyMeasurement
 
-    light_source: Optional[Union[dict, "LightSource"]] = None
-    power_meter: Optional[Union[dict, "PowerMeter"]] = None
+    measurement_device: str = None
+    measured_device: str = None
     measuring_location: Optional[Union[str, "MeasuringLocationEnum"]] = None
     nr_of_measurements: Optional[int] = None
     power_mean_mw: Optional[float] = None
@@ -2755,11 +3521,15 @@ class LightSourcePowerKeyMeasurement(KeyMeasurement):
     long_term_power_stability: Optional[float] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.light_source is not None and not isinstance(self.light_source, LightSource):
-            self.light_source = LightSource(**as_dict(self.light_source))
+        if self._is_empty(self.measurement_device):
+            self.MissingRequiredField("measurement_device")
+        if not isinstance(self.measurement_device, str):
+            self.measurement_device = str(self.measurement_device)
 
-        if self.power_meter is not None and not isinstance(self.power_meter, PowerMeter):
-            self.power_meter = PowerMeter(**as_dict(self.power_meter))
+        if self._is_empty(self.measured_device):
+            self.MissingRequiredField("measured_device")
+        if not isinstance(self.measured_device, str):
+            self.measured_device = str(self.measured_device)
 
         if self.measuring_location is not None and not isinstance(self.measuring_location, MeasuringLocationEnum):
             self.measuring_location = MeasuringLocationEnum(self.measuring_location)
@@ -3057,7 +3827,7 @@ class StageDriftOutput(MetricsOutput):
 
 
 @dataclass(repr=False)
-class StageDriftKeyMeasurement(KeyMeasurement):
+class StageDriftKeyMeasurement(MeasurementsSeries):
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/stage_drift/StageDriftKeyMeasurement"]
@@ -3487,7 +4257,7 @@ class UserExperimentOutput(MetricsOutput):
 
 
 @dataclass(repr=False)
-class UserExperimentKeyMeasurement(KeyMeasurement):
+class UserExperimentKeyMeasurement(MeasurementsSeries):
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/user_experiment/UserExperimentKeyMeasurement"]
@@ -3495,31 +4265,31 @@ class UserExperimentKeyMeasurement(KeyMeasurement):
     class_name: ClassVar[str] = "UserExperimentKeyMeasurement"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.UserExperimentKeyMeasurement
 
-    channel_name: Optional[str] = None
-    channel_nr: Optional[int] = None
-    excitation_wavelength_nm: Optional[float] = None
-    emission_wavelength_nm: Optional[float] = None
     variation_coefficient: Optional[float] = None
     saturated_channels: Optional[int] = None
+    channel_name: Optional[str] = None
+    channel_nr: Optional[int] = None
+    ex_wavelength: Optional[int] = None
+    em_wavelength: Optional[int] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self.variation_coefficient is not None and not isinstance(self.variation_coefficient, float):
+            self.variation_coefficient = float(self.variation_coefficient)
+
+        if self.saturated_channels is not None and not isinstance(self.saturated_channels, int):
+            self.saturated_channels = int(self.saturated_channels)
+
         if self.channel_name is not None and not isinstance(self.channel_name, str):
             self.channel_name = str(self.channel_name)
 
         if self.channel_nr is not None and not isinstance(self.channel_nr, int):
             self.channel_nr = int(self.channel_nr)
 
-        if self.excitation_wavelength_nm is not None and not isinstance(self.excitation_wavelength_nm, float):
-            self.excitation_wavelength_nm = float(self.excitation_wavelength_nm)
+        if self.ex_wavelength is not None and not isinstance(self.ex_wavelength, int):
+            self.ex_wavelength = int(self.ex_wavelength)
 
-        if self.emission_wavelength_nm is not None and not isinstance(self.emission_wavelength_nm, float):
-            self.emission_wavelength_nm = float(self.emission_wavelength_nm)
-
-        if self.variation_coefficient is not None and not isinstance(self.variation_coefficient, float):
-            self.variation_coefficient = float(self.variation_coefficient)
-
-        if self.saturated_channels is not None and not isinstance(self.saturated_channels, int):
-            self.saturated_channels = int(self.saturated_channels)
+        if self.em_wavelength is not None and not isinstance(self.em_wavelength, int):
+            self.em_wavelength = int(self.em_wavelength)
 
         super().__post_init__(**kwargs)
 
@@ -3703,31 +4473,6 @@ class PlaneAxisEnum(EnumDefinitionImpl):
         description="The axis of the plane",
     )
 
-class AxisEnum(EnumDefinitionImpl):
-    """
-    The axis of the image
-    """
-    X = PermissibleValue(
-        text="X",
-        description="The X axis")
-    Y = PermissibleValue(
-        text="Y",
-        description="The Y axis")
-    Z = PermissibleValue(
-        text="Z",
-        description="The Z axis")
-    C = PermissibleValue(
-        text="C",
-        description="The C axis")
-    T = PermissibleValue(
-        text="T",
-        description="The T axis")
-
-    _defn = EnumDefinition(
-        name="AxisEnum",
-        description="The axis of the image",
-    )
-
 class CommentTypesEnum(EnumDefinitionImpl):
     """
     The type of the comment
@@ -3818,6 +4563,81 @@ class OMEROObjectTypeEnum(EnumDefinitionImpl):
         description="The type of the OMERO object",
     )
 
+class DomainEnum(EnumDefinitionImpl):
+    """
+    Enum describing the physical domain of the measurement
+    """
+    SPACE = PermissibleValue(
+        text="SPACE",
+        description="The physical space")
+    TIME = PermissibleValue(
+        text="TIME",
+        description="The temporal domain")
+
+    _defn = EnumDefinition(
+        name="DomainEnum",
+        description="Enum describing the physical domain of the measurement",
+    )
+
+class DimensionEnum(EnumDefinitionImpl):
+    """
+    Possible axis of measurement
+    """
+    X = PermissibleValue(
+        text="X",
+        description="The X axis")
+    Y = PermissibleValue(
+        text="Y",
+        description="The Y axis")
+    Z = PermissibleValue(
+        text="Z",
+        description="The Z axis")
+    C = PermissibleValue(
+        text="C",
+        description="The C axis")
+    T = PermissibleValue(
+        text="T",
+        description="The T axis")
+    XY = PermissibleValue(
+        text="XY",
+        description="The XY plane")
+    XZ = PermissibleValue(
+        text="XZ",
+        description="The XZ plane")
+    YZ = PermissibleValue(
+        text="YZ",
+        description="The YZ plane")
+
+    _defn = EnumDefinition(
+        name="DimensionEnum",
+        description="Possible axis of measurement",
+    )
+
+class AggregationMethod(EnumDefinitionImpl):
+    """
+    Methods for data aggregation
+    """
+    MEAN = PermissibleValue(
+        text="MEAN",
+        description="The mean value")
+    MEDIAN = PermissibleValue(
+        text="MEDIAN",
+        description="The median value")
+    MAX = PermissibleValue(
+        text="MAX",
+        description="The maximum value")
+    MIN = PermissibleValue(
+        text="MIN",
+        description="The minimum value")
+    STD = PermissibleValue(
+        text="STD",
+        description="The standard deviation of the mean")
+
+    _defn = EnumDefinition(
+        name="AggregationMethod",
+        description="Methods for data aggregation",
+    )
+
 class MeasuringLocationEnum(EnumDefinitionImpl):
     """
     The location at which the measurement was taken.
@@ -3887,7 +4707,7 @@ slots.output = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/output'], name="output", 
                    model_uri=MICROSCOPEMETRICS_SCHEMA.output, domain=None, range=Optional[Union[dict, MetricsOutput]])
 
 slots.key_measurements = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/key_measurements'], name="key_measurements", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/key_measurements'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.key_measurements, domain=None, range=Union[Union[dict, KeyMeasurement], list[Union[dict, KeyMeasurement]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.key_measurements, domain=None, range=Union[Union[dict, MeasurementsSeries], list[Union[dict, MeasurementsSeries]]])
 
 slots.intensity_profiles = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/intensity_profiles'], name="intensity_profiles", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/intensity_profiles'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.intensity_profiles, domain=None, range=Optional[Union[Union[dict, Table], list[Union[dict, Table]]]])
@@ -4075,6 +4895,33 @@ slots.sigma_y = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/sigma_y'], name="sigma_y
 slots.sigma_x = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/sigma_x'], name="sigma_x", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/sigma_x'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.sigma_x, domain=None, range=Optional[float])
 
+slots.ex_wavelength = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/ex_wavelength'], name="ex_wavelength", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/ex_wavelength'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.ex_wavelength, domain=None, range=Optional[int])
+
+slots.em_wavelength = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/em_wavelength'], name="em_wavelength", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/em_wavelength'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.em_wavelength, domain=None, range=Optional[int])
+
+slots.measurement_device = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/measurement_device'], name="measurement_device", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/measurement_device'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.measurement_device, domain=None, range=str)
+
+slots.measured_device = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/measured_device'], name="measured_device", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/measured_device'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.measured_device, domain=None, range=str)
+
+slots.value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.value, domain=None, range=float)
+
+slots.error = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/error'], name="error", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/error'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.error, domain=None, range=Optional[float])
+
+slots.domain = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/domain'], name="domain", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/domain'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.domain, domain=None, range=Optional[Union[str, "DomainEnum"]])
+
+slots.dimension = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/dimension'], name="dimension", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/dimension'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.dimension, domain=None, range=Optional[Union[str, "DimensionEnum"]])
+
+slots.aggregation_method = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/aggregation_method'], name="aggregation_method", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/aggregation_method'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.aggregation_method, domain=None, range=Optional[Union[str, "AggregationMethod"]])
+
 slots.field_illumination_images = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/field_illumination_images'], name="field_illumination_images", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/field_illumination_images'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.field_illumination_images, domain=None, range=Union[Union[dict, Image], list[Union[dict, Image]]])
 
@@ -4085,136 +4932,136 @@ slots.sigma = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/sig
                    model_uri=MICROSCOPEMETRICS_SCHEMA.sigma, domain=None, range=float)
 
 slots.center_region_intensity_fraction = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/center_region_intensity_fraction'], name="center_region_intensity_fraction", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/center_region_intensity_fraction'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_region_intensity_fraction, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_region_intensity_fraction, domain=None, range=Optional[Union[dict, CenterRegionIntensityFraction]])
 
 slots.center_region_area_fraction = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/center_region_area_fraction'], name="center_region_area_fraction", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/center_region_area_fraction'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_region_area_fraction, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_region_area_fraction, domain=None, range=Optional[Union[dict, CenterRegionAreaFraction]])
 
 slots.center_of_mass_y = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/center_of_mass_y'], name="center_of_mass_y", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/center_of_mass_y'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_of_mass_y, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_of_mass_y, domain=None, range=Optional[Union[dict, CenterOfMassY]])
 
 slots.center_of_mass_y_relative = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/center_of_mass_y_relative'], name="center_of_mass_y_relative", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/center_of_mass_y_relative'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_of_mass_y_relative, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_of_mass_y_relative, domain=None, range=Optional[Union[dict, CenterOfMassYRelative]])
 
 slots.center_of_mass_x = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/center_of_mass_x'], name="center_of_mass_x", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/center_of_mass_x'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_of_mass_x, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_of_mass_x, domain=None, range=Optional[Union[dict, CenterOfMassX]])
 
 slots.center_of_mass_x_relative = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/center_of_mass_x_relative'], name="center_of_mass_x_relative", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/center_of_mass_x_relative'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_of_mass_x_relative, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_of_mass_x_relative, domain=None, range=Optional[Union[dict, CenterOfMassXRelative]])
 
 slots.center_of_mass_distance_relative = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/center_of_mass_distance_relative'], name="center_of_mass_distance_relative", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/center_of_mass_distance_relative'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_of_mass_distance_relative, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_of_mass_distance_relative, domain=None, range=Optional[Union[dict, CenterOfMassDistanceRelative]])
 
 slots.center_geometric_y = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/center_geometric_y'], name="center_geometric_y", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/center_geometric_y'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_geometric_y, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_geometric_y, domain=None, range=Optional[Union[dict, CenterGeometricY]])
 
 slots.center_geometric_y_relative = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/center_geometric_y_relative'], name="center_geometric_y_relative", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/center_geometric_y_relative'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_geometric_y_relative, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_geometric_y_relative, domain=None, range=Optional[Union[dict, CenterGeometricYRelative]])
 
 slots.center_geometric_x = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/center_geometric_x'], name="center_geometric_x", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/center_geometric_x'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_geometric_x, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_geometric_x, domain=None, range=Optional[Union[dict, CenterGeometricX]])
 
 slots.center_geometric_x_relative = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/center_geometric_x_relative'], name="center_geometric_x_relative", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/center_geometric_x_relative'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_geometric_x_relative, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_geometric_x_relative, domain=None, range=Optional[Union[dict, CenterGeometricXRelative]])
 
 slots.center_geometric_distance_relative = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/center_geometric_distance_relative'], name="center_geometric_distance_relative", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/center_geometric_distance_relative'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_geometric_distance_relative, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_geometric_distance_relative, domain=None, range=Optional[Union[dict, CenterGeometricDistanceRelative]])
 
 slots.center_fitted_y = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/center_fitted_y'], name="center_fitted_y", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/center_fitted_y'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_fitted_y, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_fitted_y, domain=None, range=Optional[Union[dict, CenterFittedY]])
 
 slots.center_fitted_y_relative = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/center_fitted_y_relative'], name="center_fitted_y_relative", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/center_fitted_y_relative'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_fitted_y_relative, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_fitted_y_relative, domain=None, range=Optional[Union[dict, CenterFittedYRelative]])
 
 slots.center_fitted_x = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/center_fitted_x'], name="center_fitted_x", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/center_fitted_x'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_fitted_x, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_fitted_x, domain=None, range=Optional[Union[dict, CenterFittedX]])
 
 slots.center_fitted_x_relative = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/center_fitted_x_relative'], name="center_fitted_x_relative", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/center_fitted_x_relative'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_fitted_x_relative, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_fitted_x_relative, domain=None, range=Optional[Union[dict, CenterFittedXRelative]])
 
 slots.center_fitted_distance_relative = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/center_fitted_distance_relative'], name="center_fitted_distance_relative", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/center_fitted_distance_relative'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_fitted_distance_relative, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.center_fitted_distance_relative, domain=None, range=Optional[Union[dict, CenterFittedDistanceRelative]])
 
 slots.max_intensity = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/max_intensity'], name="max_intensity", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/max_intensity'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.max_intensity, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.max_intensity, domain=None, range=Optional[Union[dict, MaxIntensity]])
 
 slots.max_min_intensity_ratio = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/max_min_intensity_ratio'], name="max_min_intensity_ratio", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/max_min_intensity_ratio'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.max_min_intensity_ratio, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.max_min_intensity_ratio, domain=None, range=Optional[Union[dict, MaxMinIntensityRatio]])
 
 slots.mean_corner_intensity_ratio = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/mean_corner_intensity_ratio'], name="mean_corner_intensity_ratio", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/mean_corner_intensity_ratio'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.mean_corner_intensity_ratio, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.mean_corner_intensity_ratio, domain=None, range=Optional[Union[dict, MeanCornerIntensityRatio]])
 
 slots.min_corner_intensity_ratio = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/min_corner_intensity_ratio'], name="min_corner_intensity_ratio", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/min_corner_intensity_ratio'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.min_corner_intensity_ratio, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.min_corner_intensity_ratio, domain=None, range=Optional[Union[dict, MinCornerIntensityRatio]])
 
 slots.max_intensity_pos_y = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/max_intensity_pos_y'], name="max_intensity_pos_y", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/max_intensity_pos_y'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.max_intensity_pos_y, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.max_intensity_pos_y, domain=None, range=Optional[Union[dict, MaxIntensityPosY]])
 
 slots.max_intensity_pos_y_relative = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/max_intensity_pos_y_relative'], name="max_intensity_pos_y_relative", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/max_intensity_pos_y_relative'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.max_intensity_pos_y_relative, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.max_intensity_pos_y_relative, domain=None, range=Optional[Union[dict, MaxIntensityPosYRelative]])
 
 slots.max_intensity_pos_x = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/max_intensity_pos_x'], name="max_intensity_pos_x", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/max_intensity_pos_x'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.max_intensity_pos_x, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.max_intensity_pos_x, domain=None, range=Optional[Union[dict, MaxIntensityPosX]])
 
 slots.max_intensity_pos_x_relative = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/max_intensity_pos_x_relative'], name="max_intensity_pos_x_relative", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/max_intensity_pos_x_relative'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.max_intensity_pos_x_relative, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.max_intensity_pos_x_relative, domain=None, range=Optional[Union[dict, MaxIntensityPosXRelative]])
 
 slots.max_intensity_distance_relative = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/max_intensity_distance_relative'], name="max_intensity_distance_relative", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/max_intensity_distance_relative'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.max_intensity_distance_relative, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.max_intensity_distance_relative, domain=None, range=Optional[Union[dict, MaxIntensityDistanceRelative]])
 
 slots.top_left_intensity_mean = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/top_left_intensity_mean'], name="top_left_intensity_mean", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/top_left_intensity_mean'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.top_left_intensity_mean, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.top_left_intensity_mean, domain=None, range=Optional[Union[dict, TopLeftIntensityMean]])
 
 slots.top_left_intensity_ratio = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/top_left_intensity_ratio'], name="top_left_intensity_ratio", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/top_left_intensity_ratio'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.top_left_intensity_ratio, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.top_left_intensity_ratio, domain=None, range=Optional[Union[dict, TopLeftIntensityRatio]])
 
 slots.top_center_intensity_mean = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/top_center_intensity_mean'], name="top_center_intensity_mean", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/top_center_intensity_mean'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.top_center_intensity_mean, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.top_center_intensity_mean, domain=None, range=Optional[Union[dict, TopCenterIntensityMean]])
 
 slots.top_center_intensity_ratio = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/top_center_intensity_ratio'], name="top_center_intensity_ratio", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/top_center_intensity_ratio'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.top_center_intensity_ratio, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.top_center_intensity_ratio, domain=None, range=Optional[Union[dict, TopCenterIntensityRatio]])
 
 slots.top_right_intensity_mean = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/top_right_intensity_mean'], name="top_right_intensity_mean", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/top_right_intensity_mean'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.top_right_intensity_mean, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.top_right_intensity_mean, domain=None, range=Optional[Union[dict, TopRightIntensityMean]])
 
 slots.top_right_intensity_ratio = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/top_right_intensity_ratio'], name="top_right_intensity_ratio", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/top_right_intensity_ratio'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.top_right_intensity_ratio, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.top_right_intensity_ratio, domain=None, range=Optional[Union[dict, TopRightIntensityRatio]])
 
 slots.middle_left_intensity_mean = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/middle_left_intensity_mean'], name="middle_left_intensity_mean", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/middle_left_intensity_mean'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.middle_left_intensity_mean, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.middle_left_intensity_mean, domain=None, range=Optional[Union[dict, MiddleLeftIntensityMean]])
 
 slots.middle_left_intensity_ratio = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/middle_left_intensity_ratio'], name="middle_left_intensity_ratio", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/middle_left_intensity_ratio'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.middle_left_intensity_ratio, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.middle_left_intensity_ratio, domain=None, range=Optional[Union[dict, MiddleLeftIntensityRatio]])
 
 slots.middle_center_intensity_mean = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/middle_center_intensity_mean'], name="middle_center_intensity_mean", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/middle_center_intensity_mean'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.middle_center_intensity_mean, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.middle_center_intensity_mean, domain=None, range=Optional[Union[dict, MiddleCenterIntensityMean]])
 
 slots.middle_center_intensity_ratio = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/middle_center_intensity_ratio'], name="middle_center_intensity_ratio", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/middle_center_intensity_ratio'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.middle_center_intensity_ratio, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.middle_center_intensity_ratio, domain=None, range=Optional[Union[dict, MiddleCenterIntensityRatio]])
 
 slots.middle_right_intensity_mean = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/middle_right_intensity_mean'], name="middle_right_intensity_mean", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/middle_right_intensity_mean'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.middle_right_intensity_mean, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.middle_right_intensity_mean, domain=None, range=Optional[Union[dict, MiddleRightIntensityMean]])
 
 slots.middle_right_intensity_ratio = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/middle_right_intensity_ratio'], name="middle_right_intensity_ratio", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/middle_right_intensity_ratio'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.middle_right_intensity_ratio, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.middle_right_intensity_ratio, domain=None, range=Optional[Union[dict, MiddleRightIntensityRatio]])
 
 slots.bottom_left_intensity_mean = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/bottom_left_intensity_mean'], name="bottom_left_intensity_mean", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/bottom_left_intensity_mean'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.bottom_left_intensity_mean, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.bottom_left_intensity_mean, domain=None, range=Optional[Union[dict, BottomLeftIntensityMean]])
 
 slots.bottom_left_intensity_ratio = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/bottom_left_intensity_ratio'], name="bottom_left_intensity_ratio", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/bottom_left_intensity_ratio'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.bottom_left_intensity_ratio, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.bottom_left_intensity_ratio, domain=None, range=Optional[Union[dict, BottomLeftIntensityRatio]])
 
 slots.bottom_center_intensity_mean = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/bottom_center_intensity_mean'], name="bottom_center_intensity_mean", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/bottom_center_intensity_mean'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.bottom_center_intensity_mean, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.bottom_center_intensity_mean, domain=None, range=Optional[Union[dict, BottomCenterIntensityMean]])
 
 slots.bottom_center_intensity_ratio = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/bottom_center_intensity_ratio'], name="bottom_center_intensity_ratio", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/bottom_center_intensity_ratio'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.bottom_center_intensity_ratio, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.bottom_center_intensity_ratio, domain=None, range=Optional[Union[dict, BottomCenterIntensityRatio]])
 
 slots.bottom_right_intensity_mean = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/bottom_right_intensity_mean'], name="bottom_right_intensity_mean", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/bottom_right_intensity_mean'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.bottom_right_intensity_mean, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.bottom_right_intensity_mean, domain=None, range=Optional[Union[dict, BottomRightIntensityMean]])
 
 slots.bottom_right_intensity_ratio = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/bottom_right_intensity_ratio'], name="bottom_right_intensity_ratio", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/bottom_right_intensity_ratio'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.bottom_right_intensity_ratio, domain=None, range=Optional[float])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.bottom_right_intensity_ratio, domain=None, range=Optional[Union[dict, BottomRightIntensityRatio]])
 
 slots.psf_beads_images = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/psf_beads/psf_beads_images'], name="psf_beads_images", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/psf_beads/psf_beads_images'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.psf_beads_images, domain=None, range=Union[Union[dict, Image], list[Union[dict, Image]]])
@@ -5142,6 +5989,57 @@ slots.FieldIlluminationOutput_intensity_profiles = Slot(uri=MICROSCOPEMETRICS_SC
 
 slots.FieldIlluminationOutput_key_measurements = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/key_measurements'], name="FieldIlluminationOutput_key_measurements", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/key_measurements'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.FieldIlluminationOutput_key_measurements, domain=FieldIlluminationOutput, range=Union[Union[dict, "FieldIlluminationKeyMeasurement"], list[Union[dict, "FieldIlluminationKeyMeasurement"]]])
+
+slots.CenterRegionIntensityFraction_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="CenterRegionIntensityFraction_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.CenterRegionIntensityFraction_value, domain=CenterRegionIntensityFraction, range=float)
+
+slots.CenterRegionAreaFraction_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="CenterRegionAreaFraction_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.CenterRegionAreaFraction_value, domain=CenterRegionAreaFraction, range=float)
+
+slots.CenterOfMassYRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="CenterOfMassYRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.CenterOfMassYRelative_value, domain=CenterOfMassYRelative, range=float)
+
+slots.CenterOfMassXRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="CenterOfMassXRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.CenterOfMassXRelative_value, domain=CenterOfMassXRelative, range=float)
+
+slots.CenterOfMassDistanceRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="CenterOfMassDistanceRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.CenterOfMassDistanceRelative_value, domain=CenterOfMassDistanceRelative, range=float)
+
+slots.CenterGeometricYRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="CenterGeometricYRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.CenterGeometricYRelative_value, domain=CenterGeometricYRelative, range=float)
+
+slots.CenterGeometricXRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="CenterGeometricXRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.CenterGeometricXRelative_value, domain=CenterGeometricXRelative, range=float)
+
+slots.CenterGeometricDistanceRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="CenterGeometricDistanceRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.CenterGeometricDistanceRelative_value, domain=CenterGeometricDistanceRelative, range=float)
+
+slots.CenterFittedYRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="CenterFittedYRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.CenterFittedYRelative_value, domain=CenterFittedYRelative, range=float)
+
+slots.CenterFittedXRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="CenterFittedXRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.CenterFittedXRelative_value, domain=CenterFittedXRelative, range=float)
+
+slots.CenterFittedDistanceRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="CenterFittedDistanceRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.CenterFittedDistanceRelative_value, domain=CenterFittedDistanceRelative, range=float)
+
+slots.MaxMinIntensityRatio_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="MaxMinIntensityRatio_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.MaxMinIntensityRatio_value, domain=MaxMinIntensityRatio, range=float)
+
+slots.MeanCornerIntensityRatio_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="MeanCornerIntensityRatio_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.MeanCornerIntensityRatio_value, domain=MeanCornerIntensityRatio, range=float)
+
+slots.MinCornerIntensityRatio_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="MinCornerIntensityRatio_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.MinCornerIntensityRatio_value, domain=MinCornerIntensityRatio, range=float)
+
+slots.MaxIntensityPosYRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="MaxIntensityPosYRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.MaxIntensityPosYRelative_value, domain=MaxIntensityPosYRelative, range=float)
+
+slots.MaxIntensityPosXRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="MaxIntensityPosXRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.MaxIntensityPosXRelative_value, domain=MaxIntensityPosXRelative, range=float)
+
+slots.MaxIntensityDistanceRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="MaxIntensityDistanceRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.MaxIntensityDistanceRelative_value, domain=MaxIntensityDistanceRelative, range=float)
 
 slots.PSFBeadsDataset_input_data = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/input_data'], name="PSFBeadsDataset_input_data", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/input_data'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.PSFBeadsDataset_input_data, domain=PSFBeadsDataset, range=Union[dict, "PSFBeadsInputData"])
