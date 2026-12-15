@@ -25,12 +25,34 @@ classes:
     description: >-
       A derived measurement taken in a metrics dataset
     abstract: true
-    slots:
-      - value
-      - error
-      - domain
-      - dimension
-      - aggregation_method
+    attributes:
+      value:
+        range: float
+        multivalued: false
+        description: >-
+          The literal value of the measurement
+        required: true
+      error:
+        range: float
+        multivalued: false
+        description: >-
+          The literal indicating the systematic error measured
+        required: false
+      domain:
+        range: DomainEnum
+        description: >-
+          Enum describing the domain of the measurement
+        required: false
+      dimension:
+        range: DimensionEnum
+        description: >-
+          Enum describing in which dimension the measurement is taken
+        required: false
+      aggregation_method:
+        range: AggregationMethodEnum
+        description: >-
+          Method used to aggregate the measurements
+        required: false
 
   HasImage:
     mixin: true
@@ -40,70 +62,49 @@ classes:
 
   HasChannel:
     mixin: true
-    slots:
-      - channel_name
-      - channel_nr
-      - ex_wavelength
-      - em_wavelength
+    attributes:
+      channel_name:
+        range: string
+        description: >-
+          Name of the channel
+        required: true
+      channel_nr:
+        range: integer
+        description: >-
+          Number of the channel. The position it occupies in the data
+        required: true
+      ex_wavelength:
+        range: integer
+        description: >-
+          The excitation wavelength used during acquisition
+        required: false
+      em_wavelength:
+        range: integer
+        description: >-
+          The emission wavelength used during acquisition
+        required: false
 
-  HasMeasurementDevice:
+  HasMeasuringDevice:
     mixin: true
-    slots:
-      - measurement_device
+    attributes:
+      measuring_device:
+        range: Device
+        description: Device used to take the measurement
+        required: true
 
   HasMeasuredDevice:
     mixin: true
-    slots:
-      - measured_device
+    attributes:
+      measured_device:
+        range: Device
+        description: Device measured by measurement_device
+        required: true
 
+  Device:
+    abstract: true
+    attributes:
+      manufacturer
 
-slots:
-  ex_wavelength:
-    range: integer
-    description: >-
-      The excitation wavelength used during acquisition
-    required: false
-  em_wavelength:
-    range: integer
-    description: >-
-      The emission wavelength used during acquisition
-    required: false
-  measurement_device:
-    range: string
-    description: Device used for measurement
-    required: true
-  measured_device:
-    range: string
-    description: Device measured by measurement_device
-    required: true
-
-  value:
-    range: float
-    multivalued: false
-    description: >-
-      The literal value of the measurement
-    required: true
-  error:
-    range: float
-    multivalued: false
-    description: >-
-      The literal indicating the systematic error measured
-    required: false
-  domain:
-    range: DomainEnum
-    description: >-
-      Enum describing the domain of the measurement
-    required: false
-  dimension:
-    range: DimensionEnum
-    description: >-
-      Enum describing in which dimension the measurement is taken
-    required: false
-  aggregation_method:
-    range: AggregationMethodEnum
-    description: >-
-      Method used to aggregate the measurements
-    required: false
 
 enums:
   DomainEnum:

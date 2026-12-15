@@ -14,103 +14,19 @@ prefixes:
 
 imports:
   - linkml:types
+  - limi
   - measurements
 
 default_range: string
 
 
 classes:
-  MetaObject:
-    class_uri: linkml:Any
-
-  NamedObject:
-    description: An object with a name and a description
-    abstract: true
-    attributes:
-      name:
-        range: string
-        description: The human readable name of an entity
-        required: false
-        multivalued: false
-      description:
-        range: string
-        description: A human readable description of an entity
-        required: false
-        multivalued: false
-
-  DataReference:
-    description: A reference to a data resource
-    slots:
-      - data_uri
-      - omero_host
-      - omero_port
-      - omero_object_type
-      - omero_object_id
-    unique_keys:
-      omero_reference:
-        description: A metrics object is uniquely identified by a combination of its OMERO attributes
-        unique_key_slots:
-          - omero_host
-          - omero_object_type
-          - omero_object_id
-
   MetricsObject:
     is_a: NamedObject
+    mixins:
+      - HasDataReference
     abstract: true
     description: A base object for all microscope-metrics objects.
-    slots:
-      - data_reference
-      - linked_references
-
-  MicroscopeCollection:
-    description: A collection of microscopes
-    slots:
-      - microscope_collection
-
-  Microscope:
-    is_a: MetricsObject
-    description: A microscope
-    slots:
-      - microscope_type
-      - manufacturer
-      - model
-      - serial_number
-      - comment_collection
-
-  Sample:
-    is_a: NamedObject
-    description: A sample is a standard physical object that is imaged by a microscope
-    abstract: true
-    slots:
-      - preparation_protocol
-      - preparation_datetime
-      - manufacturer
-
-  Protocol:
-    is_a: NamedObject
-    description: Set of instructions for preparing a sample or acquiring data
-    attributes:
-      version:
-        range: string
-        description: The version of the protocol
-        required: true
-      authors:
-        range: Experimenter
-        description: The authors of the protocol
-        multivalued: true
-        inlined: false
-      url:
-        range: string
-        description: The URL where the protocol can be found
-        required: true
-
-  Experimenter:
-    is_a: MetricsObject
-    description: The person that performed the experiment or developed the protocol
-    attributes:
-      orcid:
-        range: string
-        description: The ORCID of the experimenter
 
   Comment:
     is_a: MetricsObject
@@ -187,24 +103,42 @@ classes:
         required: true
         ifabsent: false
         multivalued: false
+      input_data:
+        range: MetricsInputData
+        description: The input data for the analysis
+        required: true
+        multivalued: false
+      output:
+        abstract: true
+        range: MetricsOutput
+        description: The output of the analysis
+        required: false
+        multivalued: false
+
     slots:
       - acquisition_datetime
-      - input_data
-      - output
 
   HasSampleMixin:
     mixin: true
     description: >-
       A mixin for objects that have a sample.
-    slots:
-      - sample
+    attributes:
+      sample:
+        range: Sample
+        description: The physical sample that was imaged
+        required: false
+        multivalued: false
 
   HasInputParametersMixin:
     mixin: true
     description: >-
       A mixin for objects that have input parameters.
-    slots:
-      - input_parameters
+    attributes:
+      input_parameters:
+        range: MetricsInputParameters
+        description: The input parameters for the analysis
+        required: false
+        multivalued: false
 
   MetricsInputData:
     description: An abstract class for analysis input data
@@ -268,292 +202,6 @@ classes:
       - key_measurements
       - comment
 
-  Image:
-    is_a: MetricsObject
-    description: A microscope-metrics image
-    slots:
-      - acquisition_datetime
-      - voxel_size_x_micron
-      - voxel_size_y_micron
-      - voxel_size_z_micron
-      - shape_x
-      - shape_y
-      - shape_z
-      - shape_c
-      - shape_t
-      - time_series
-      - channel_series
-      - source_images
-      - array_data
-
-  ImageMask:
-    is_a: Image
-    description: A mask image. Either a binary image or a label image
-
-  OrthogonalImage:
-    is_a: Image
-    description: An image that is orthogonal to the main image
-    attributes:
-      source_roi:
-        range: Roi
-        description: >-
-          The source ROI of the orthogonal image. The ROI has to contain a single point shape.
-        required: true
-        multivalued: false
-      axis:
-        range: PlaneAxisEnum
-        description: The axis of the orthogonal image
-        required: true
-        multivalued: false
-
-  ChannelSeries:
-    description: A series representing channels
-    implements:
-      - linkml:OneDimensionalSeries
-    attributes:
-      channels:
-        range: Channel
-        description: The channels of the ChannelSeries
-        multivalued: true
-        implements:
-          - linkml:elements
-        required: true
-
-  Channel:
-    is_a: MetricsObject
-    description: A image channel
-    slots:
-      - excitation_wavelength_nm
-      - emission_wavelength_nm
-
-  TimeSeries:
-    description: A series whose values represent time
-    implements:
-      - linkml:OneDimensionalSeries
-    attributes:
-      time_points_sec:
-        range: float
-        description: The relative times at which the time series were acquired in seconds
-        multivalued: true
-        implements:
-          - linkml:elements
-        required: true
-#        unit:
-#          ucum_code: s
-
-  Column:
-    is_a: NamedObject
-    description: Attributes of a column
-    attributes:
-      source_reference:
-        range: DataReference
-        description: The source object of the column
-        required: false
-        multivalued: false
-      data_type:
-        # TODO: make an enum
-        range: string
-        description: The data type of the column
-        required: true
-        multivalued: false
-        ifabsent: string(str)
-      values:
-        range: string
-        description: An optional container for the values of the column
-        required: false
-        multivalued: true
-
-  Roi:
-    is_a: MetricsObject
-    description: A ROI (Region Of Interest). Collection of shapes and an image to which they are applied
-    attributes:
-      points:
-        range: Point
-        description: A list of points included in the ROI
-        required: false
-        multivalued: true
-        inlined: true
-        inlined_as_list: true
-      lines:
-        range: Line
-        description: A list of lines included in the ROI
-        required: false
-        multivalued: true
-        inlined: true
-        inlined_as_list: true
-      rectangles:
-        range: Rectangle
-        description: A list of rectangles included in the ROI
-        required: false
-        multivalued: true
-        inlined: true
-        inlined_as_list: true
-      ellipses:
-        range: Ellipse
-        description: A list of ellipses included in the ROI
-        required: false
-        multivalued: true
-        inlined: true
-        inlined_as_list: true
-      polygons:
-        range: Polygon
-        description: A list of polygons included in the ROI
-        required: false
-        multivalued: true
-        inlined: true
-        inlined_as_list: true
-      masks:
-        range: Mask
-        description: A list of masks included in the ROI
-        required: false
-        multivalued: true
-        inlined: true
-        inlined_as_list: true
-
-  Shape:
-    is_a: NamedObject
-    description: A shape
-    abstract: true
-    slots:
-      - z
-      - c
-      - t
-    attributes:
-      fill_color:
-        range: Color
-        description: The fill color of the shape
-        required: false
-      stroke_color:
-        range: Color
-        description: The stroke color of the shape
-        required: false
-      stroke_width:
-        range: integer
-        description: The stroke width of the shape
-        required: false
-        ifabsent: int(1)
-
-  Point:
-    is_a: Shape
-    description: A point as defined by x and y coordinates
-    slots:
-      - x
-      - y
-
-  Line:
-    is_a: Shape
-    description: A line as defined by x1, y1, x2, y2 coordinates
-    attributes:
-      x1:
-        range: float
-        description: The x coordinate of the first point of the line
-        multivalued: false
-        required: true
-      y1:
-        range: float
-        description: The y coordinate of the first point of the line
-        multivalued: false
-        required: true
-      x2:
-        range: float
-        description: The x coordinate of the second point of the line
-        multivalued: false
-        required: true
-      y2:
-        range: float
-        description: The y coordinate of the second point of the line
-        multivalued: false
-        required: true
-
-  Rectangle:
-    is_a: Shape
-    description: A rectangle as defined by x, y coordinates and width, height
-    slots:
-      - x
-      - y
-      - w
-      - h
-
-  Ellipse:
-    is_a: Shape
-    description: An ellipse as defined by x, y coordinates and x and y radii
-    slots:
-      - x
-      - y
-      - w
-      - h
-
-  Polygon:
-    is_a: Shape
-    description: >-
-      A polygon as defined by a series of vertexes and a boolean to indicate if closed or not
-    attributes:
-      vertexes:
-        range: Vertex
-        description: A list of vertexes defining the polygon
-        multivalued: true
-        required: true
-      is_open:
-        range: boolean
-        description: Is the polygon open. By default, it is closed (false)
-        multivalued: false
-        required: true
-        ifabsent: false
-
-  Vertex:
-    description: A vertex as defined by x and y coordinates
-    slots:
-      - x
-      - y
-
-  Mask: # review for arrays
-    is_a: Shape
-    description: A mask as defined by a boolean image
-    slots:
-      - x
-      - y
-    attributes:
-      mask:
-        range: ImageMask
-        description: The mask image
-        multivalued: false
-
-  Color:
-    description: A color as defined by RGB values and an optional alpha value
-    attributes:
-      r:
-        range: integer
-        description: The red value of the color
-        required: true
-        ifabsent: int(128)
-        multivalued: false
-        minimum_value: 0
-        maximum_value: 255
-      g:
-        range: integer
-        description: The green value of the color
-        required: true
-        ifabsent: int(128)
-        multivalued: false
-        minimum_value: 0
-        maximum_value: 255
-      b:
-        range: integer
-        description: The blue value of the color
-        required: true
-        ifabsent: int(128)
-        multivalued: false
-        minimum_value: 0
-        maximum_value: 255
-      alpha:
-        range: integer
-        description: The alpha value of the color (optional)
-        required: false
-        ifabsent: int(255)
-        multivalued: false
-        minimum_value: 0
-        maximum_value: 255
-
   CentersOfMass:
     mixin: true
     description: >-
@@ -606,8 +254,6 @@ classes:
     is_a: MetricsObject
     description: A microscope-metrics table
     abstract: true
-    slots:
-      - table_data
     attributes:
       columns:
         range: Column
@@ -618,38 +264,15 @@ classes:
         inlined_as_list: true
         implements:
           - linkml:elements
+      table_data:
+        range: MetaObject
+        description: A non-required slot for non-serializable table data object
+        required: false
+        multivalued: false
 
 
 slots:
-  acquisition_datetime:
-    range: datetime
-    description: The datetime of the acquisition
-    multivalued: false
-
-  # DataReference slots
-  data_uri:
-    # TODO: make required and compose the URI from OMERO attributes if absent
-    range: string
-    description: The URI of the object data
-  omero_host:
-    range: string
-    description: The host of the OMERO server
-  omero_port:
-    range: integer
-    description: The port of the OMERO server
-  omero_object_type:
-    range: OMEROObjectTypeEnum
-    description: The type of the OMERO object
-  omero_object_id:
-    range: integer
-    description: The ID of the OMERO object
-
   # Microscope slots
-  microscope_type:
-    range: MicroscopeTypeEnum
-    description: The type of the microscope
-    required: false
-    multivalued: false
   comments:
     range: Comment
     description: A list of comments linked to the microscope
@@ -657,27 +280,6 @@ slots:
     multivalued: true
 
   # MetricsDataset slots
-  sample:
-    range: Sample
-    description: The physical sample that was imaged
-    required: false
-    multivalued: false
-  input_data:
-    range: MetricsInputData
-    description: The input data for the analysis
-    required: true
-    multivalued: false
-  input_parameters:
-    range: MetricsInputParameters
-    description: The input parameters for the analysis
-    required: false
-    multivalued: false
-  output:
-    abstract: true
-    range: MetricsOutput
-    description: The output of the analysis
-    required: false
-    multivalued: false
 
   # MetricsOutput slots
   key_measurements:
@@ -787,146 +389,7 @@ slots:
       Number of beads considered as outliers. One value per channel.
     multivalued: false
 
-  # Sample slots
-  preparation_protocol:
-    range: Protocol
-    description: The protocol used to prepare a sample
-    required: true
-    multivalued: false
-    inlined: true
-  preparation_datetime:
-    range: datetime
-    description: The datetime when the sample was prepared
-    required: false
-    multivalued: false
-    inlined: true
-
-  # MetricsObject slots
-  data_reference:
-    range: DataReference
-    description: A reference to the data
-    required: false
-    multivalued: false
-  linked_references:
-    range: DataReference
-    description: A list of linked references
-    required: false
-    multivalued: true
-    inlined: true
-    inlined_as_list: true
-
-  # Image slots
-  voxel_size_x_micron:
-    range: float
-    description: The physical size in the voxel in the x dimension in microns
-    required: false
-    multivalued: false
-  voxel_size_y_micron:
-    range: float
-    description: The physical size in the voxel in the y dimension in microns
-    required: false
-    multivalued: false
-  voxel_size_z_micron:
-    range: float
-    description: The physical size in the voxel in the z dimension in microns
-    required: false
-    multivalued: false
-  shape_x:
-    range: integer
-    description: The shape of an image in the x dimension
-    required: true
-    multivalued: false
-  shape_y:
-    range: integer
-    description: The shape of an image in the y dimension
-    required: true
-    multivalued: false
-  shape_z:
-    range: integer
-    description: The shape of an image in the z dimension
-    required: true
-    multivalued: false
-    ifabsent: int(1)
-  shape_c:
-    range: integer
-    description: The shape of an image in the c dimension
-    required: true
-    multivalued: false
-    ifabsent: int(1)
-  shape_t:
-    range: integer
-    description: The shape of an image in the t dimension
-    required: true
-    multivalued: false
-    ifabsent: int(1)
-  time_series:
-    range: TimeSeries
-    description: A series representing time for time-lapse images.
-    implements:
-      - linkml:axis0
-    required: false
-  channel_series:
-    range: ChannelSeries
-    description: A series representing channels for multi-channel images.
-    implements:
-      - linkml:axis4
-    required: false
-  source_images:
-    range: DataReference
-    description: A list of references linking to the images that were used as a source
-    required: false
-    multivalued: true
-    inlined: true
-    inlined_as_list: true
-  array_data:
-    range: MetaObject
-    description: A non-required slot for non-serializable array data object
-    required: false
-    multivalued: false
-
-  # Table slots
-  table_data:
-    range: MetaObject
-    description: A non-required slot for non-serializable table data object
-    required: false
-    multivalued: false
-
-  # ROI slots
-  x:
-    range: float
-    description: The x coordinate
-    required: true
-  y:
-    range: float
-    description: The y coordinate
-    required: true
-  z:
-    range: float
-    description: The z coordinate
-    required: false
-  c:
-    range: integer
-    description: The c coordinate
-    required: false
-  t:
-    range: integer
-    description: The t coordinate
-    required: false
-  w:
-    range: float
-    description: The width
-    required: true
-  h:
-    range: float
-    description: The height
-    required: true
-
   # Various slots
-  microscope_collection:
-    range: Microscope
-    description: The microscopes of the collection
-    required: true
-    multivalued: true
   comment:
     range: Comment
     description: A human readable comment
@@ -937,18 +400,6 @@ slots:
     description: A collection of comments
     required: false
     multivalued: true
-  manufacturer:
-    range: string
-    description: A manufacturer
-    required: false
-  model:
-    range: string
-    description: The model of a device
-    required: false
-  serial_number:
-    range: string
-    description: The serial number of a device
-    required: false
   excitation_wavelength_nm:
     range: float
     description: The excitation wavelength in nm
@@ -1087,44 +538,3 @@ enums:
       OTHER:
         description: The comment is referring to something else
 
-  MicroscopeTypeEnum:
-    description: The type of the microscope
-    permissible_values:
-      WIDEFIELD:
-        description: A wide-field microscope
-      CONFOCAL:
-        description: A confocal microscope
-      STED:
-        description: A STED microscope
-      SIM3D:
-        description: A 3D-SIM microscope
-      OTHER:
-        description: Another type of microscope
-
-  OMEROObjectTypeEnum:
-    description: The type of the OMERO object
-    permissible_values:
-      IMAGE:
-        description: An image
-      CHANNEL:
-        description: A channel
-      DATASET:
-        description: A dataset
-      PROJECT:
-        description: A project
-      EXPERIMENTERGROUP:
-        description: A group
-      EXPERIMENTER:
-        description: An experimenter
-      TABLE:
-        description: A table
-      KEY_VALUES:
-        description: A set of key-value pairs
-      TAG:
-        description: A tag
-      COMMENT:
-        description: A comment
-      ROI:
-        description: A region of interest
-      FILEANNOTATION:
-        description: A file
