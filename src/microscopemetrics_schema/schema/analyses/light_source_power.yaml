@@ -15,6 +15,8 @@ default_range: string
 classes:
   LightSourcePowerDataset:
     is_a: MetricsDataset
+    mixins:
+      - HasInputParametersMixin
     description: >-
       Power measurements dataset. A collection of power measurements.
     slot_usage:
