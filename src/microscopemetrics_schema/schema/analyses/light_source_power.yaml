@@ -53,7 +53,7 @@ classes:
   LightSourcePowerKeyMeasurement:
     is_a: MeasurementsSeries
     mixins:
-      - HasMeasurementDevice
+      - HasMeasuringDevice
       - HasMeasuredDevice
     slots:
       - measuring_location
