@@ -581,13 +581,6 @@ classes:
         maximum_value: 255
 
 
-slots:
-  acquisition_datetime:
-    range: datetime
-    description: The datetime of the acquisition
-    multivalued: false
-
-
 enums:
   MicroscopeTypeEnum:
     description: The type of the microscope

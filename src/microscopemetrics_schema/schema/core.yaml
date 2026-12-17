@@ -97,6 +97,16 @@ classes:
         required: false
         multivalued: false
         inlined: false
+      acquisition_start_datetime:
+        range: datetime
+        description: The datetime of the acquisition start
+        required: true
+        multivalued: false
+      acquisition_end_datetime:
+        range: datetime
+        description: The datetime of the acquisition end
+        required: true
+        multivalued: false
       processed:
         range: boolean
         description: Has the dataset been processed by microscope-metrics
@@ -114,9 +124,6 @@ classes:
         description: The output of the analysis
         required: false
         multivalued: false
-
-    slots:
-      - acquisition_datetime
 
   HasSampleMixin:
     mixin: true

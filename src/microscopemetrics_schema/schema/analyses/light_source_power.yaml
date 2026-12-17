@@ -81,7 +81,7 @@ classes:
     description: >-
       A single power measurement for a light source.
     slots:
-      - acquisition_datetime
+      - measurement_datetime
       - light_source
       - power_meter
       - measuring_location
@@ -122,6 +122,12 @@ slots:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  measurement_datetime:
+    range: datetime
+    description: >-
+      The datetime of the measurement.
+    required: true
+    multivalued: false
 
   # TODO: We have to redefine which slots are required. Change KeyMeasurement to a list ot KeyMeasurement more than a collection of lists
   light_source:
