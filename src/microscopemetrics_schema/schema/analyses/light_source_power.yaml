@@ -34,6 +34,8 @@ classes:
 
   LightSourcePowerInputParameters:
     is_a: MetricsInputParameters
+    description: >-
+      Input parameters for light source power measurements.
     slots:
       - linearity_required_measurements
       - short_term_stability_measurement_interval_seconds
@@ -45,6 +47,8 @@ classes:
 
   LightSourcePowerOutput:
     is_a: MetricsOutput
+    description: >-
+      Output data for light source power measurements.
     slot_usage:
       key_measurements:
         range: LightSourcePowerKeyMeasurement
@@ -53,8 +57,10 @@ classes:
   LightSourcePowerKeyMeasurement:
     is_a: MeasurementsSeries
     mixins:
-      - HasMeasuringDevice
+      - HasMeasuringInstrument
       - HasMeasuredDevice
+    description: >-
+      Key measurements for light source power measurements.
     slots:
       - measuring_location
       - nr_of_measurements
@@ -104,6 +110,8 @@ classes:
     attributes:
       manufacturer:
         range: string
+        description: >-
+          The manufacturer of the power meter.
         multivalued: false
       model:
         range: string

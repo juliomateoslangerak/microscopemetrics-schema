@@ -49,6 +49,8 @@ classes:
 
   CoRegistrationOutput:
     is_a: MetricsOutput
+    description: >-
+      Output data for coregistration measurements.
     attributes:
     slots:
       - analyzed_bead_centers
@@ -66,6 +68,8 @@ classes:
     is_a: MeasurementsSeries
     mixins:
       - HasChannel
+    description: >-
+      Key measurements for coregistration measurements.
     slots:
       - reference_channel_name
       - reference_channel_nr

@@ -62,6 +62,8 @@ classes:
 
   HasChannel:
     mixin: true
+    description: >-
+      Mixin for measurements that are associated with a channel
     attributes:
       channel_name:
         range: string
@@ -84,26 +86,25 @@ classes:
           The emission wavelength used during acquisition
         required: false
 
-  HasMeasuringDevice:
+  HasMeasuringInstrument:
     mixin: true
+    description: >-
+      Mixin for measurements that are associated with a measuring instrument
     attributes:
-      measuring_device:
-        range: Device
-        description: Device used to take the measurement
+      measuring_instrument:
+        range: Instrument
+        description: Instrument used to take the measurement
         required: true
 
   HasMeasuredDevice:
     mixin: true
+    description: >-
+      Mixin for measurements that are associated with a measured device
     attributes:
       measured_device:
         range: Device
         description: Device measured by measurement_device
         required: true
-
-  Device:
-    abstract: true
-    attributes:
-      manufacturer
 
 
 enums:
