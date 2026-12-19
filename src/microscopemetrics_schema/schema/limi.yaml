@@ -513,7 +513,7 @@ classes:
         description: Is the polygon open. By default, it is closed (false)
         multivalued: false
         required: true
-        ifabsent: false
+        ifabsent: bool(false)
 
   Vertex:
     description: A vertex as defined by x and y coordinates

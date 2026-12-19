@@ -111,7 +111,7 @@ classes:
         range: boolean
         description: Has the dataset been processed by microscope-metrics
         required: true
-        ifabsent: false
+        ifabsent: bool(false)
         multivalued: false
       input_data:
         range: MetricsInputData
@@ -198,7 +198,7 @@ classes:
         range: boolean
         description: Has the dataset been validated by a human
         required: true
-        ifabsent: false
+        ifabsent: bool(false)
         multivalued: false
       validation_datetime:
         range: datetime
