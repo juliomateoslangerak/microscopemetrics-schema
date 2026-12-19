@@ -15,6 +15,7 @@ prefixes:
 #  schema: http://schema.org/
   example: http://www.example.org/rdf#
 default_prefix: microscopemetrics_schema
+
 default_range: string
 
 imports:

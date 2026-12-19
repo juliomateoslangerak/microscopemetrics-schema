@@ -229,7 +229,7 @@ slots:
   lower_threshold_correction_factors:
     range: float
     description: >-
-      Correction factor for the lower thresholds. 
+      Correction factor for the lower thresholds.
       Must be a list with length equal to the number of channels or a single float if all equal
     required: false
     multivalued: true
@@ -378,7 +378,7 @@ slots:
   prominence_threshold:
     range: float
     description: >-
-      Peak prominence used as a threshold to distinguish two peaks. 
+      Peak prominence used as a threshold to distinguish two peaks.
       Defaults to the value defined by the Rayleigh criteria
     required: true
     multivalued: false
