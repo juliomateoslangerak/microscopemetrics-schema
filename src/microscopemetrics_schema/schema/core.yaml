@@ -525,23 +525,13 @@ subsets:
 
 
 enums:
-  PlaneAxisEnum:
-    description: The axis of the plane
-    permissible_values:
-      XY:
-        description: The XY plane
-      XZ:
-        description: The XZ plane
-      YZ:
-        description: The YZ plane
-
   CommentTypesEnum:
     description: The type of the comment
     permissible_values:
-      ACQUISITION:
+      acuisition:
         description: The comment is referring to the acquisition
-      PROCESSING:
+      processing:
         description: The comment is referring to the processing
-      OTHER:
+      other:
         description: The comment is referring to something else
 

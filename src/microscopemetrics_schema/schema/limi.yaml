@@ -585,42 +585,42 @@ enums:
   MicroscopeTypeEnum:
     description: The type of the microscope
     permissible_values:
-      WIDEFIELD:
+      widefield:
         description: A wide-field microscope
-      CONFOCAL:
+      confocal:
         description: A confocal microscope
-      STED:
+      sted:
         description: A STED microscope
-      SIM3D:
+      sim_3d:
         description: A 3D-SIM microscope
-      OTHER:
+      other:
         description: Another type of microscope
 
 
   OMEROObjectTypeEnum:
     description: The type of the OMERO object
     permissible_values:
-      IMAGE:
+      image:
         description: An image
-      CHANNEL:
+      channel:
         description: A channel
-      DATASET:
+      dataset:
         description: A dataset
-      PROJECT:
+      project:
         description: A project
-      EXPERIMENTERGROUP:
+      experimentergroup:
         description: A group
-      EXPERIMENTER:
+      experimenter:
         description: An experimenter
-      TABLE:
+      table:
         description: A table
-      KEY_VALUES:
+      key_values:
         description: A set of key-value pairs
-      TAG:
+      tag:
         description: A tag
-      COMMENT:
+      comment:
         description: A comment
-      ROI:
+      roi:
         description: A region of interest
-      FILEANNOTATION:
+      fileannotation:
         description: A file

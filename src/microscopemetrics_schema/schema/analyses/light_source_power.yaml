@@ -333,15 +333,15 @@ enums:
     description: >-
       The location at which the measurement was taken.
     permissible_values:
-      SOURCE_EXIT:
+      source_exit:
         description: Power at the exit of the light source
-      FIBER_EXIT:
+      fiber_exit:
         description: Power at the exit of the fiber
-      OBJECTIVE_BACKFOCAL:
+      objective_backfocal:
         description: Power at the back focal plane of the objective
-      OBJECTIVE_EXIT:
+      objective_exit:
         description: Power at the exit of the objective
-      OBJECTIVE_FOCAL:
+      objective_focal:
         description: Power at the focal plane of the objective
-      OTHER:
+      other:
         description: Other location

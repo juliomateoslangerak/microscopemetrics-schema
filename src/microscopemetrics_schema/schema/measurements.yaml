@@ -110,44 +110,46 @@ enums:
   DomainEnum:
     description: Enum describing the physical domain of the measurement
     permissible_values:
-      SPACE:
+      space:
         description: The physical space
-      TIME:
+      time:
         description: The temporal domain
-      INTENSITY:
+      intensity:
         description: The light intensity domain
   DimensionEnum:
     description: Possible axis of measurement
     permissible_values:
-      X:
+      x_axis:
         description: The X axis
-      Y:
+      y_axis:
         description: The Y axis
-      Z:
+      z_axis:
         description: The Z axis
-      C:
+      channel:
         description: The C axis
-      T:
+      time:
         description: The T axis
-      XY:
+      xy_plane:
         description: The XY plane
-      XZ:
+      xz_plane:
         description: The XZ plane
-      YZ:
+      yz_plane:
         description: The YZ plane
 
   AggregationMethodEnum:
     description: Methods for data aggregation
     permissible_values:
-      MEAN:
+      mean:
         description: The mean value
-      MEDIAN:
+      median:
         description: The median value
-      RATIO:
+      ratio:
         description: The ratio value
-      MAX:
+      sum:
+        description: The sum value
+      max:
         description: The maximum value
-      MIN:
+      min:
         description: The minimum value
-      STD:
+      std:
         description: The standard deviation of the mean
