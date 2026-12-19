@@ -275,9 +275,17 @@ classes:
   Channel:
     is_a: MetricsObject
     description: A image channel
-    slots:
-      - excitation_wavelength_nm
-      - emission_wavelength_nm
+    attributes:
+      excitation_wavelength_nm:
+        range: float
+        description: The excitation wavelength in nm
+        required: false
+        multivalued: false
+      emission_wavelength_nm:
+        range: float
+        description: The emission wavelength in nm
+        required: false
+        multivalued: false
 
   TimeSeries:
     description: A series whose values represent time
