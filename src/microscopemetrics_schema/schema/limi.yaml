@@ -604,6 +604,16 @@ classes:
 
 
 enums:
+  PlaneAxisEnum:
+    description: The axis of the plane
+    permissible_values:
+      xy_plane:
+        description: The XY plane
+      xz_plane:
+        description: The XZ plane
+      yz_plane:
+        description: The YZ plane
+
   MicroscopeTypeEnum:
     description: The type of the microscope
     permissible_values:
