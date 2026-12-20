@@ -59,6 +59,8 @@ classes:
     slots:
       - image_name
       - image_id
+    description: >-
+      Mixin for measurements that are associated with an image
 
   HasChannel:
     mixin: true

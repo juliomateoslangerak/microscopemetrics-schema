@@ -168,16 +168,18 @@ classes:
         required: true
 
   Experimenter:
-    is_a: MetricsObject
-    description: The person that performed the experiment or developed the protocol
+    is_a: NamedObject
+    description: >-
+      The person that performed the experiment or developed the protocol
     attributes:
       orcid:
         range: string
         description: The ORCID of the experimenter
 
   Image:
-    is_a: MetricsObject
-    description: A microscope-metrics image
+    is_a: NamedObject
+    description: >-
+      A microscope-metrics image
     attributes:
       acquisition_datetime:
         range: datetime

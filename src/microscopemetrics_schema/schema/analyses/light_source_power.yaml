@@ -31,6 +31,8 @@ classes:
     is_a: MetricsInputData
     slots:
       - power_measurements
+    description: >-
+      Input data for light source power measurements.
 
   LightSourcePowerInputParameters:
     is_a: MetricsInputParameters
