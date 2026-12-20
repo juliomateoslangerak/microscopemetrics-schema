@@ -287,7 +287,7 @@ classes:
         required: true
 
   Channel:
-    is_a: MetricsObject
+    is_a: NamedObject
     description: A image channel
     attributes:
       excitation_wavelength_nm:
@@ -363,7 +363,7 @@ classes:
         multivalued: false
 
   Roi:
-    is_a: MetricsObject
+    is_a: NamedObject
     description: A ROI (Region Of Interest). Collection of shapes and an image to which they are applied
     attributes:
       points:
