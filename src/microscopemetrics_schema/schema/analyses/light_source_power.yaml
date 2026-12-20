@@ -29,10 +29,18 @@ classes:
 
   LightSourcePowerInputData:
     is_a: MetricsInputData
-    slots:
-      - power_measurements
     description: >-
       Input data for light source power measurements.
+    attributes:
+      power_measurements:
+        range: PowerMeasurement
+        description: >-
+          This is a collection of power measurements for different light sources.
+        required: true
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+
 
   LightSourcePowerInputParameters:
     is_a: MetricsInputParameters
@@ -101,8 +109,12 @@ classes:
     is_a: NamedObject
     description: >-
       A light source.
-    slots:
-      - wavelength_nm
+    attributes:
+      wavelength_nm:
+        range: float
+        description: >-
+          The wavelength of the light source in nanometers.
+        multivalued: false
     slot_usage:
       name:
         required: true
@@ -124,14 +136,6 @@ classes:
 
 slots:
   # Input data
-  power_measurements:
-    range: PowerMeasurement
-    description: >-
-      This is a collection of power measurements for different light sources.
-    required: true
-    multivalued: true
-    inlined: true
-    inlined_as_list: true
   measurement_datetime:
     range: datetime
     description: >-
@@ -150,11 +154,6 @@ slots:
     description: >-
       The location at which the measurement was taken.
     required: false
-    multivalued: false
-  wavelength_nm:
-    range: float
-    description: >-
-      The wavelength of the light source in nanometers.
     multivalued: false
   power_meter:
     range: PowerMeter

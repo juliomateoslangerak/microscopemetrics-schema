@@ -30,10 +30,19 @@ classes:
 
   CoRegistrationInputData:
     is_a: MetricsInputData
-    slots:
-      - multiwavelength_beads_images
     description: >-
       Input data for coregistration measurements.
+    attributes:
+      multiwavelength_beads_images:
+        range: Image
+        description: >-
+          The image containing the beads Images. At least two channels are required.
+          More than one image can be provided if the image conditions are the same.
+        required: true
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+
 
   CoRegistrationInputParameters:
     is_a: MetricsInputParameters
@@ -106,32 +115,6 @@ classes:
 
 
 slots:
-  # Inputs
-  multiwavelength_beads_images:
-    range: Image
-    description: >-
-      The image containing the beads Images. At least two channels are required.
-      More than one image can be provided if the image conditions are the same.
-    required: true
-    multivalued: true
-    inlined: true
-    inlined_as_list: true
-  reference_channel_nr:
-    range: integer
-    description: >-
-      The channel number of the reference channel. This channel will be used to
-      detect the beads and to align the images to.
-    required: true
-    multivalued: false
-    ifabsent: integer(0)
-  robust_z_score_threshold:
-    range: float
-    description: >-
-      Threshold for the robust z-score of the 3d distance between beads to be considered good.
-    required: true
-    ifabsent: float(2.0)
-
-
   # Outputs
   reference_channel_name:
     range: string

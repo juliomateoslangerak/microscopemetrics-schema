@@ -56,11 +56,19 @@ classes:
 
   HasImage:
     mixin: true
-    slots:
-      - image_name
-      - image_id
     description: >-
       Mixin for measurements that are associated with an image
+    attributes:
+      image_name:
+        range: string
+        description: >-
+          The name of the image where the measurement was taken
+        multivalued: false
+      image_id:
+        range: string
+        description: >-
+          The id of the image where the measurement was taken. If images are originary in OMERO this is the image_id.
+        multivalued: false
 
   HasChannel:
     mixin: true
