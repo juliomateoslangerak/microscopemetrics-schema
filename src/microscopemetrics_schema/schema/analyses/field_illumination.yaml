@@ -122,11 +122,9 @@ classes:
       intensity_profiles:
         description: >-
           Intensity profiles for the field illumination analysis in the different directions
-      key_measurements:
-        range: FieldIlluminationKeyMeasurement
 
 
-  FieldIlluminationKeyMeasurement:
+  FieldIlluminationMeasurements:
     is_a: MeasurementsSeries
     mixins:
       - HasChannel
