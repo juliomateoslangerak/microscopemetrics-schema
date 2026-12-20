@@ -48,8 +48,22 @@ classes:
     is_a: MetricsInputParameters
     description: >-
       Input parameters for coregistration measurements.
+        attributes:
+      reference_channel_nr:
+        range: integer
+        description: >-
+          The channel number of the reference channel. This channel will be used to
+          detect the beads and to align the images to.
+        required: true
+        multivalued: false
+        ifabsent: integer(0)
+      robust_z_score_threshold:
+        range: float
+        description: >-
+          Threshold for the robust z-score of the 3d distance between beads to be considered good.
+        required: true
+        ifabsent: float(2.0)
     slots:
-      - reference_channel_nr
       - bit_depth
       - saturation_threshold
       - min_lateral_distance_px
@@ -58,7 +72,6 @@ classes:
       - sigma_max
       - snr_threshold
       - fitting_gaussian_r2_threshold
-      - robust_z_score_threshold
 
   CoRegistrationOutput:
     is_a: MetricsOutput
