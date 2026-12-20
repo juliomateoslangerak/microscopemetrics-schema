@@ -102,7 +102,7 @@ classes:
       A power meter used to measure the power of a light source.
     slot_usage:
       name:
-        required: true
+        identifier: true
 
   NrOfMeasurements:
     is_a: Measurement
