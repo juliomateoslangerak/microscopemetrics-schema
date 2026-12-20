@@ -34,16 +34,41 @@ classes:
 
   FieldIlluminationInputData:
     is_a: MetricsInputData
-    slots:
-      - field_illumination_images
+    attributes:
+      field_illumination_images:
+        range: Image
+        description: >-
+          Input parameter: homogeneity image provided in the order TZYXC. While the analysis accepts
+          multiple channels, the T and Z dimensions are expected to be 1.
+        required: true
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
 
   FieldIlluminationInputParameters:
     is_a: MetricsInputParameters
+    attributes:
+      corner_fraction:
+        range: float
+        description: >-
+          Input parameter: the proportion of the image to be considered as corner or center
+        required: true
+        multivalued: false
+        ifabsent: float(0.1)
+        minimum_value: 0.01
+        maximum_value: 0.49
+      sigma:
+        range: float
+        description: >-
+          Input parameter: the sigma for the smoothing gaussian filter to be applied prior to analysis
+        required: true
+        multivalued: false
+        ifabsent: float(5.0)
+        minimum_value: 2.0
+        maximum_value: 8.0
     slots:
       - bit_depth
       - saturation_threshold
-      - corner_fraction
-      - sigma
     slot_usage:
       saturation_threshold:
         required: true
@@ -397,35 +422,6 @@ classes:
 
 
 slots:
-  # Inputs
-  field_illumination_images:
-    range: Image
-    description: >-
-      Input parameter: homogeneity image provided in the order TZYXC. While the analysis accepts
-      multiple channels, the T and Z dimensions are expected to be 1.
-    required: true
-    multivalued: true
-    inlined: true
-    inlined_as_list: true
-  corner_fraction:
-    range: float
-    description: >-
-      Input parameter: the proportion of the image to be considered as corner or center
-    required: true
-    multivalued: false
-    ifabsent: float(0.1)
-    minimum_value: 0.01
-    maximum_value: 0.49
-  sigma:
-    range: float
-    description: >-
-      Input parameter: the sigma for the smoothing gaussian filter to be applied prior to analysis
-    required: true
-    multivalued: false
-    ifabsent: float(5.0)
-    minimum_value: 2.0
-    maximum_value: 8.0
-
   # Outputs
   center_region_intensity_fraction:
     range: CenterRegionIntensityFraction
