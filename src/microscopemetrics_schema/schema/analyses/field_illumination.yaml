@@ -135,55 +135,15 @@ classes:
       Measurement results for field illumination analysis related to the channel
     mixins:
       - HasChannel
-    slots:
-      - center_region_intensity_fraction
-      - center_region_area_fraction
-      - center_of_mass_y
-      - center_of_mass_y_relative
-      - center_of_mass_x
-      - center_of_mass_x_relative
-      - center_of_mass_distance_relative
-      - center_geometric_y
-      - center_geometric_y_relative
-      - center_geometric_x
-      - center_geometric_x_relative
-      - center_geometric_distance_relative
-      - center_fitted_y
-      - center_fitted_y_relative
-      - center_fitted_x
-      - center_fitted_x_relative
-      - center_fitted_distance_relative
-      - max_intensity
-      - max_min_intensity_ratio
-      - mean_corner_intensity_ratio
-      - min_corner_intensity_ratio
-      - max_intensity_pos_y
-      - max_intensity_pos_y_relative
-      - max_intensity_pos_x
-      - max_intensity_pos_x_relative
-      - max_intensity_distance_relative
-      - top_left_intensity_mean
-      - top_left_intensity_ratio
-      - top_center_intensity_mean
-      - top_center_intensity_ratio
-      - top_right_intensity_mean
-      - top_right_intensity_ratio
-      - middle_left_intensity_mean
-      - middle_left_intensity_ratio
-      - middle_center_intensity_mean
-      - middle_center_intensity_ratio
-      - middle_right_intensity_mean
-      - middle_right_intensity_ratio
-      - bottom_left_intensity_mean
-      - bottom_left_intensity_ratio
-      - bottom_center_intensity_mean
-      - bottom_center_intensity_ratio
-      - bottom_right_intensity_mean
-      - bottom_right_intensity_ratio
 
   CenterRegionIntensityFraction:
     is_a: Measurement
     title: Center Region Intensity Fraction
+    description: >-
+      The fraction of the upper intensity range occupied by the center of illumination region.
+      That is, a value of 0.1 means that the center of illumination occupies the top 10% of the intensity range.
+      microscope-metrics tries to adapt the threshold of this intensity so that the area occupied is not too large.
+      One value per channel.
     slot_usage:
       value:
         minimum_value: 0.0
@@ -192,6 +152,10 @@ classes:
   CenterRegionAreaFraction:
     is_a: Measurement
     title: Center Region Area Fraction
+    description: >-
+      The fraction of the area occupied by the center of illumination region. If the centre upper intensity
+      fraction is 0.1, that means that the center of illumination occupies 10% of the area of the image.
+      One value per channel.
     slot_usage:
       value:
         minimum_value: 0.0
@@ -200,10 +164,16 @@ classes:
   CenterOfMassY:
     is_a: Measurement
     title: Center of Mass Y
+    description: >-
+      The y coordinate of the center of mass of the center of illumination region. In pixels. One value per channel.
 
   CenterOfMassYRelative:
     is_a: Measurement
     title: Center of Mass Y Relative
+    description: >-
+      The relative y position of the center of mass of the center of illumination region.
+      Relative to the image size along that axis. -1.0 is upper edge, 0.0 is center and 1.0 is lower edge.
+      One value per channel.
     slot_usage:
       value:
         minimum_value: -1.0
@@ -212,10 +182,16 @@ classes:
   CenterOfMassX:
     is_a: Measurement
     title: Center of Mass X
+    description: >-
+      The x coordinate of the center of mass of the center of illumination region. In pixels. One value per channel.
 
   CenterOfMassXRelative:
     is_a: Measurement
     title: Center of Mass X Relative
+    description: >-
+      The relative x position of the center of mass of the center of illumination region.
+      Relative to the image size along that axis. -1.0 is left edge, 0.0 is center and 1.0 is right edge.
+      One value per channel.
     slot_usage:
       value:
         minimum_value: -1.0
@@ -224,6 +200,10 @@ classes:
   CenterOfMassDistanceRelative:
     is_a: Measurement
     title: Center of Mass Distance Relative
+    description: >-
+      The relative distance of the centers of mass to the center of the image. Relative to the distance to
+      an image edge. 1.0 is centered, 0.0 is at the lateral edge. Negative values when center is towards the corner
+      of the image.
     slot_usage:
       value:
         minimum_value: -1.0
@@ -232,10 +212,16 @@ classes:
   CenterGeometricY:
     is_a: Measurement
     title: Center Geometric Y
+    description: >-
+      The y coordinate of the geometric center of the center of illumination region. In pixels. One value per channel.
 
   CenterGeometricYRelative:
     is_a: Measurement
     title: Center Geometric Y Relative
+    description: >-
+      The relative y position of the geometric center of the center of illumination region.
+      Relative to the image size along that axis. -1.0 is upper edge, 0.0 is center and 1.0 is lower edge.
+      One value per channel.
     slot_usage:
       value:
         minimum_value: -1.0
@@ -244,10 +230,15 @@ classes:
   CenterGeometricX:
     is_a: Measurement
     title: Center Geometric X
+    description: >-
+      The x coordinate of the geometric center of the center of illumination region. In pixels
 
   CenterGeometricXRelative:
     is_a: Measurement
     title: Center Geometric X Relative
+    description: >-
+      The relative x position of the geometric center of the center of illumination region.
+      Relative to the image size along that axis. -1.0 is left edge, 0.0 is center and 1.0 is right edge.
     slot_usage:
       value:
         minimum_value: -1.0
@@ -256,6 +247,10 @@ classes:
   CenterGeometricDistanceRelative:
     is_a: Measurement
     title: Center Geometric Distance Relative
+    description: >-
+      The relative distance of the geometric center to the center of the image. Relative to the distance to
+      an image edge. 1.0 is centered, 0.0 is at the lateral edge. Negative values when center is towards the corner
+      of the image.
     slot_usage:
       value:
         minimum_value: -1.0
@@ -264,10 +259,15 @@ classes:
   CenterFittedY:
     is_a: Measurement
     title: Center Fitted Y
+    description: >-
+      The y coordinate of the fitted center of illumination. In pixels
 
   CenterFittedYRelative:
     is_a: Measurement
     title: Center Fitted Y Relative
+    description: >-
+      The relative y position of the fitted center of illumination.
+      Relative to the image size along that axis. -1.0 is upper edge, 0.0 is center and 1.0 is lower edge.
     slot_usage:
       value:
         minimum_value: -1.0
@@ -276,10 +276,15 @@ classes:
   CenterFittedX:
     is_a: Measurement
     title: Center Fitted X
+    description: >-
+      The x coordinate of the fitted center of illumination. In pixels
 
   CenterFittedXRelative:
     is_a: Measurement
     title: Center Fitted X Relative
+    description: >-
+      The relative x position of the fitted center of illumination.
+      Relative to the image size along that axis. -1.0 is left edge, 0.0 is center and 1.0 is right edge.
     slot_usage:
       value:
         minimum_value: -1.0
@@ -288,6 +293,10 @@ classes:
   CenterFittedDistanceRelative:
     is_a: Measurement
     title: Center Fitted Distance Relative
+    description: >-
+      The relative distance of the fitted center of illumination to the center of the image. Relative to the distance to
+      an image edge. 1.0 is centered, 0.0 is at the lateral edge. Negative values when center is towards the corner
+      of the image.
     slot_usage:
       value:
         minimum_value: -1.0
@@ -296,10 +305,14 @@ classes:
   MaxIntensity:
     is_a: Measurement
     title: Max Intensity
+    description: >-
+      The maximum intensity of the center of illumination
 
   MaxMinIntensityRatio:
     is_a: Measurement
     title: Max Min Intensity Ratio
+    description: >-
+      The intensity ratio between the maximum and minimum intensity (min_int/max_int).
     slot_usage:
       value:
         minimum_value: 0.0
@@ -308,6 +321,8 @@ classes:
   MeanCornerIntensityRatio:
     is_a: Measurement
     title: Mean Corner Intensity Ratio
+    description: >-
+      The intensity ratio between the center of illumination and the mean of all four corners.
     slot_usage:
       value:
         minimum_value: 0.0
@@ -316,6 +331,8 @@ classes:
   MinCornerIntensityRatio:
     is_a: Measurement
     title: Min Corner Intensity Ratio
+    description: >-
+      The intensity ratio between the center of illumination and the lowest intensity corner.
     slot_usage:
       value:
         minimum_value: 0.0
@@ -324,10 +341,15 @@ classes:
   MaxIntensityPosY:
     is_a: Measurement
     title: Max Intensity Pos Y
+    description: >-
+      The y coordinate of the maximum intensity of the center of illumination. In pixels
 
   MaxIntensityPosYRelative:
     is_a: Measurement
     title: Max Intensity Pos Y Relative
+    description: >-
+      The relative y position of the maximum intensity of the center of illumination.
+      Relative to the image size along that axis. -1.0 is upper edge, 0.0 is center and 1.0 is lower edge.
     slot_usage:
       value:
         minimum_value: -1.0
@@ -336,10 +358,15 @@ classes:
   MaxIntensityPosX:
     is_a: Measurement
     title: Max Intensity Pos X
+    description: >-
+      The x coordinate of the maximum intensity of the center of illumination. In pixels
 
   MaxIntensityPosXRelative:
     is_a: Measurement
     title: Max Intensity Pos X Relative
+    description: >-
+      The relative x position of the maximum intensity of the center of illumination.
+      Relative to the image size along that axis. -1.0 is left edge, 0.0 is center and 1.0 is right edge.
     slot_usage:
       value:
         minimum_value: -1.0
@@ -348,6 +375,10 @@ classes:
   MaxIntensityDistanceRelative:
     is_a: Measurement
     title: Max Intensity Distance Relative
+    description: >-
+      The relative distance of the maximum intensity to the center of the image. Relative to the distance to
+      an image edge. 1.0 is centered, 0.0 is at the lateral edge. Negative values when center is towards the corner
+      of the image.
     slot_usage:
       value:
         minimum_value: -1.0
@@ -356,328 +387,107 @@ classes:
   TopLeftIntensityMean:
     is_a: Measurement
     title: Top Left Intensity Mean
+    description: The mean intensity of the top-left corner of the image
 
   TopLeftIntensityRatio:
     is_a: Measurement
     title: Top Left Intensity Ratio
+    description: >-
+      The mean intensity of the top-left corner of the image
+      divided by the maximum intensity of the center of illumination
 
   TopCenterIntensityMean:
     is_a: Measurement
     title: Top Center Intensity Mean
+    description: The mean intensity of the top-center of the image
 
   TopCenterIntensityRatio:
     is_a: Measurement
     title: Top Center Intensity Ratio
+    description: >-
+      The mean intensity of the top-center of the image
+      divided by the maximum intensity of the center of illumination
 
   TopRightIntensityMean:
     is_a: Measurement
     title: Top Right Intensity Mean
+    description: The mean intensity of the top-right corner of the image
 
   TopRightIntensityRatio:
     is_a: Measurement
     title: Top Right Intensity Ratio
+    description: >-
+      The mean intensity of the top-right corner of the image
+      divided by the maximum intensity of the center of illumination
 
   MiddleLeftIntensityMean:
     is_a: Measurement
     title: Middle Left Intensity Mean
+    description: The mean intensity of the middle-left of the image
 
   MiddleLeftIntensityRatio:
     is_a: Measurement
     title: Middle Left Intensity Ratio
+    description: >-
+      The mean intensity of the middle-left of the image
+      divided by the maximum intensity of the center of illumination
 
   MiddleCenterIntensityMean:
     is_a: Measurement
     title: Middle Center Intensity Mean
+    description: The mean intensity of the middle-center of the image
 
   MiddleCenterIntensityRatio:
     is_a: Measurement
     title: Middle Center Intensity Ratio
+    description: >-
+      The mean intensity of the middle-center of the image
+      divided by the maximum intensity of the center of illumination
 
   MiddleRightIntensityMean:
     is_a: Measurement
     title: Middle Right Intensity Mean
+    description: The mean intensity of the middle-right of the image
 
   MiddleRightIntensityRatio:
     is_a: Measurement
     title: Middle Right Intensity Ratio
+    description: >-
+      The mean intensity of the middle-right of the image
+      divided by the maximum intensity of the center of illumination
 
   BottomLeftIntensityMean:
     is_a: Measurement
     title: Bottom Left Intensity Mean
+    description: The mean intensity of the bottom-left of the image
 
   BottomLeftIntensityRatio:
     is_a: Measurement
     title: Bottom Left Intensity Ratio
+    description: >-
+      The mean intensity of the bottom-left of the image
+      divided by the maximum intensity of the center of illumination
 
   BottomCenterIntensityMean:
     is_a: Measurement
     title: Bottom Center Intensity Mean
+    description: The mean intensity of the bottom-center of the image
 
   BottomCenterIntensityRatio:
     is_a: Measurement
     title: Bottom Center Intensity Ratio
+    description: >-
+      The mean intensity of the bottom-center of the image
+      divided by the maximum intensity of the center of illumination
 
   BottomRightIntensityMean:
     is_a: Measurement
     title: Bottom Right Intensity Mean
+    description: The mean intensity of the bottom-right of the image
 
   BottomRightIntensityRatio:
     is_a: Measurement
     title: Bottom Right Intensity Ratio
-
-
-slots:
-  # Outputs
-  center_region_intensity_fraction:
-    range: CenterRegionIntensityFraction
-    title: Center Region Intensity Fraction
-    description: >-
-      The fraction of the upper intensity range occupied by the center of illumination region.
-      That is, a value of 0.1 means that the center of illumination occupies the top 10% of the intensity range.
-      microscope-metrics tries to adapt the threshold of this intensity so that the area occupied is not too large.
-      One value per channel.
-
-  center_region_area_fraction:
-    range: CenterRegionAreaFraction
-    description: >-
-      The fraction of the area occupied by the center of illumination region. If the centre upper intensity
-      fraction is 0.1, that means that the center of illumination occupies 10% of the area of the image.
-      One value per channel.
-
-  center_of_mass_y:
-    range: CenterOfMassY
-    description: >-
-      The y coordinate of the center of mass of the center of illumination region. In pixels. One value per channel.
-
-  center_of_mass_y_relative:
-    range: CenterOfMassYRelative
-    description: >-
-      The relative y position of the center of mass of the center of illumination region.
-      Relative to the image size along that axis. -1.0 is upper edge, 0.0 is center and 1.0 is lower edge.
-      One value per channel.
-
-  center_of_mass_x:
-    range: CenterOfMassX
-    description: >-
-      The x coordinate of the center of mass of the center of illumination region. In pixels. One value per channel.
-
-  center_of_mass_x_relative:
-    range: CenterOfMassXRelative
-    description: >-
-      The relative x position of the center of mass of the center of illumination region.
-      Relative to the image size along that axis. -1.0 is left edge, 0.0 is center and 1.0 is right edge.
-      One value per channel.
-
-  center_of_mass_distance_relative:
-    range: CenterOfMassDistanceRelative
-    description: >-
-      The relative distance of the centers of mass to the center of the image. Relative to the distance to
-      an image edge. 1.0 is centered, 0.0 is at the lateral edge. Negative values when center is towards the corner
-      of the image.
-
-  center_geometric_y:
-    range: CenterGeometricY
-    description: >-
-      The y coordinate of the geometric center of the center of illumination region. In pixels. One value per channel.
-
-  center_geometric_y_relative:
-    range: CenterGeometricYRelative
-    description: >-
-      The relative y position of the geometric center of the center of illumination region.
-      Relative to the image size along that axis. -1.0 is upper edge, 0.0 is center and 1.0 is lower edge.
-      One value per channel.
-
-  center_geometric_x:
-    range: CenterGeometricX
-    description: >-
-      The x coordinate of the geometric center of the center of illumination region. In pixels
-
-  center_geometric_x_relative:
-    range: CenterGeometricXRelative
-    description: >-
-      The relative x position of the geometric center of the center of illumination region.
-      Relative to the image size along that axis. -1.0 is left edge, 0.0 is center and 1.0 is right edge.
-
-  center_geometric_distance_relative:
-    range: CenterGeometricDistanceRelative
-    description: >-
-      The relative distance of the geometric center to the center of the image. Relative to the distance to
-      an image edge. 1.0 is centered, 0.0 is at the lateral edge. Negative values when center is towards the corner
-      of the image.
-
-  center_fitted_y:
-    range: CenterFittedY
-    description: >-
-      The y coordinate of the fitted center of illumination. In pixels
-
-  center_fitted_y_relative:
-    range: CenterFittedYRelative
-    description: >-
-      The relative y position of the fitted center of illumination.
-      Relative to the image size along that axis. -1.0 is upper edge, 0.0 is center and 1.0 is lower edge.
-
-  center_fitted_x:
-    range: CenterFittedX
-    description: >-
-      The x coordinate of the fitted center of illumination. In pixels
-
-  center_fitted_x_relative:
-    range: CenterFittedXRelative
-    description: >-
-      The relative x position of the fitted center of illumination.
-      Relative to the image size along that axis. -1.0 is left edge, 0.0 is center and 1.0 is right edge.
-
-  center_fitted_distance_relative:
-    range: CenterFittedDistanceRelative
-    description: >-
-      The relative distance of the fitted center of illumination to the center of the image. Relative to the distance to
-      an image edge. 1.0 is centered, 0.0 is at the lateral edge. Negative values when center is towards the corner
-      of the image.
-
-  max_intensity:
-    range: MaxIntensity
-    description: >-
-      The maximum intensity of the center of illumination
-
-  max_min_intensity_ratio:
-    range: MaxMinIntensityRatio
-    description: >-
-      The intensity ratio between the maximum and minimum intensity (min_int/max_int).
-
-  mean_corner_intensity_ratio:
-    range: MeanCornerIntensityRatio
-    description: >-
-      The intensity ratio between the center of illumination and the mean of all four corners.
-
-  min_corner_intensity_ratio:
-    range: MinCornerIntensityRatio
-    description: >-
-      The intensity ratio between the center of illumination and the lowest intensity corner.
-
-  max_intensity_pos_y:
-    range: MaxIntensityPosY
-    description: >-
-      The y coordinate of the maximum intensity of the center of illumination. In pixels
-
-  max_intensity_pos_y_relative:
-    range: MaxIntensityPosYRelative
-    description: >-
-      The relative y position of the maximum intensity of the center of illumination.
-      Relative to the image size along that axis. -1.0 is upper edge, 0.0 is center and 1.0 is lower edge.
-
-  max_intensity_pos_x:
-    range: MaxIntensityPosX
-    description: >-
-      The x coordinate of the maximum intensity of the center of illumination. In pixels
-
-  max_intensity_pos_x_relative:
-    range: MaxIntensityPosXRelative
-    description: >-
-      The relative x position of the maximum intensity of the center of illumination.
-      Relative to the image size along that axis. -1.0 is left edge, 0.0 is center and 1.0 is right edge.
-
-  max_intensity_distance_relative:
-    range: MaxIntensityDistanceRelative
-    description: >-
-      The relative distance of the maximum intensity to the center of the image. Relative to the distance to
-      an image edge. 1.0 is centered, 0.0 is at the lateral edge. Negative values when center is towards the corner
-      of the image.
-
-  top_left_intensity_mean:
-    range: TopLeftIntensityMean
-    description: >-
-      The mean intensity of the top-left corner of the image
-
-  top_left_intensity_ratio:
-    range: TopLeftIntensityRatio
-    description: >-
-      The mean intensity of the top-left corner of the image
-      divided by the maximum intensity of the center of illumination
-
-  top_center_intensity_mean:
-    range: TopCenterIntensityMean
-    description: >-
-      The mean intensity of the top-center of the image
-
-  top_center_intensity_ratio:
-    range: TopCenterIntensityRatio
-    description: >-
-      The mean intensity of the top-center of the image
-      divided by the maximum intensity of the center of illumination
-
-  top_right_intensity_mean:
-    range: TopRightIntensityMean
-    description: >-
-      The mean intensity of the top-right corner of the image
-
-  top_right_intensity_ratio:
-    range: TopRightIntensityRatio
-    description: >-
-      The mean intensity of the top-right corner of the image
-      divided by the maximum intensity of the center of illumination
-
-  middle_left_intensity_mean:
-    range: MiddleLeftIntensityMean
-    description: >-
-      The mean intensity of the middle-left of the image
-
-  middle_left_intensity_ratio:
-    range: MiddleLeftIntensityRatio
-    description: >-
-      The mean intensity of the middle-left of the image
-      divided by the maximum intensity of the center of illumination
-
-  middle_center_intensity_mean:
-    range: MiddleCenterIntensityMean
-    description: >-
-      The mean intensity of the middle-center of the image
-
-  middle_center_intensity_ratio:
-    range: MiddleCenterIntensityRatio
-    description: >-
-      The mean intensity of the middle-center of the image
-      divided by the maximum intensity of the center of illumination
-
-  middle_right_intensity_mean:
-    range: MiddleRightIntensityMean
-    description: >-
-      The mean intensity of the middle-right of the image
-
-  middle_right_intensity_ratio:
-    range: MiddleRightIntensityRatio
-    description: >-
-      The mean intensity of the middle-right of the image
-      divided by the maximum intensity of the center of illumination
-
-  bottom_left_intensity_mean:
-    range: BottomLeftIntensityMean
-    description: >-
-      The mean intensity of the bottom-left of the image
-
-  bottom_left_intensity_ratio:
-    range: BottomLeftIntensityRatio
-    description: >-
-      The mean intensity of the bottom-left of the image
-      divided by the maximum intensity of the center of illumination
-
-  bottom_center_intensity_mean:
-    range: BottomCenterIntensityMean
-    description: >-
-      The mean intensity of the bottom-center of the image
-
-  bottom_center_intensity_ratio:
-    range: BottomCenterIntensityRatio
-    description: >-
-      The mean intensity of the bottom-center of the image
-      divided by the maximum intensity of the center of illumination
-
-  bottom_right_intensity_mean:
-    range: BottomRightIntensityMean
-    description: >-
-      The mean intensity of the bottom-right of the image
-
-  bottom_right_intensity_ratio:
-    range: BottomRightIntensityRatio
     description: >-
       The mean intensity of the bottom-right of the image
       divided by the maximum intensity of the center of illumination

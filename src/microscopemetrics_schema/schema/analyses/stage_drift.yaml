@@ -83,450 +83,356 @@ classes:
 
   StageDriftMeasurement:
     is_a: MeasurementsSeries
-    slots:
-      - stabilization_timepoint_x
-      - stabilization_timepoint_y
-      - stabilization_timepoint_z
-      - stabilization_timepoint_3d
-      - relative_position_pixel_x_mean
-      - relative_position_pixel_x_median
-      - relative_position_pixel_x_std
-      - relative_position_pixel_y_mean
-      - relative_position_pixel_y_median
-      - relative_position_pixel_y_std
-      - relative_position_pixel_z_mean
-      - relative_position_pixel_z_median
-      - relative_position_pixel_z_std
-      - relative_position_micron_x_mean
-      - relative_position_micron_x_median
-      - relative_position_micron_x_std
-      - relative_position_micron_y_mean
-      - relative_position_micron_y_median
-      - relative_position_micron_y_std
-      - relative_position_micron_z_mean
-      - relative_position_micron_z_median
-      - relative_position_micron_z_std
-      - displacement_pixel_x_mean
-      - displacement_pixel_x_median
-      - displacement_pixel_x_std
-      - displacement_pixel_y_mean
-      - displacement_pixel_y_median
-      - displacement_pixel_y_std
-      - displacement_pixel_z_mean
-      - displacement_pixel_z_median
-      - displacement_pixel_z_std
-      - displacement_micron_x_mean
-      - displacement_micron_x_median
-      - displacement_micron_x_std
-      - displacement_micron_y_mean
-      - displacement_micron_y_median
-      - displacement_micron_y_std
-      - displacement_micron_z_mean
-      - displacement_micron_z_median
-      - displacement_micron_z_std
-      - displacement_micron_3d_mean
-      - displacement_micron_3d_median
-      - displacement_micron_3d_std
-      - velocity_micron_per_sec_x_mean
-      - velocity_micron_per_sec_x_median
-      - velocity_micron_per_sec_x_std
-      - velocity_micron_per_sec_y_mean
-      - velocity_micron_per_sec_y_median
-      - velocity_micron_per_sec_y_std
-      - velocity_micron_per_sec_z_mean
-      - velocity_micron_per_sec_z_median
-      - velocity_micron_per_sec_z_std
-      - velocity_micron_per_sec_3d_mean
-      - velocity_micron_per_sec_3d_median
-      - velocity_micron_per_sec_3d_std
-      - msd_slope_pixel_x
-      - msd_slope_pixel_y
-      - msd_slope_pixel_z
-      - msd_slope_micron_x
-      - msd_slope_micron_y
-      - msd_slope_micron_z
-      - msd_slope_micron_3d
-      - msd_intercept_pixel_x
-      - msd_intercept_pixel_y
-      - msd_intercept_pixel_z
-      - msd_intercept_micron_x
-      - msd_intercept_micron_y
-      - msd_intercept_micron_z
-      - msd_intercept_micron_3d
-      - msd_r2_x
-      - msd_r2_y
-      - msd_r2_z
-      - msd_r2_3d
-
-slots:
-  # Outputs
-  mean_square_displacements:
-    range: Table
     description: >-
-      Table containing mean square displacement measurements across the multiple images.
-    multivalued: false
-  stabilization_timepoint_x:
-    range: integer
+      Measurement results for the Stage Drift analysis.
+
+  StabilizationTimePointX:
+    is_a: Measurement
     description: >-
       The timepoint at which the stage achieves relative stabilization in x.
-    multivalued: false
-  stabilization_timepoint_y:
-    range: integer
+    slot_usage:
+      value:
+        range: integer
+        minimum_value: 0
+
+  StabilizationTimePointY:
+    is_a: Measurement
+    title: Stabilization time point Y
     description: >-
       The timepoint at which the stage achieves relative stabilization in y.
-    multivalued: false
-  stabilization_timepoint_z:
-    range: integer
+    slot_usage:
+      value:
+        range: integer
+        minimum_value: 0
+
+  StabilizationTimePointZ:
+    is_a: Measurement
+    title: Stabilization time point Z
     description: >-
       The timepoint at which the stage achieves relative stabilization in z.
-    multivalued: false
-  stabilization_timepoint_3d:
-    range: integer
+    slot_usage:
+      value:
+        range: integer
+        minimum_value: 0
+
+  StabilizationTimePoint3D:
+    is_a: Measurement
+    title: Stabilization time point 3D
     description: >-
       The timepoint at which the stage achieves relative stabilization in 3d.
-    multivalued: false
-  relative_position_pixel_x_mean:
-    range: float
+    slot_usage:
+      value:
+        range: integer
+        minimum_value: 0
+
+  RelativePositionPixelXMean:
+    is_a: Measurement
+    title: Relative position pixel X mean
     description: >-
       The mean relative position of the stage in x in pixels.
-    multivalued: false
-  relative_position_pixel_x_median:
-    range: float
+
+  RelativePositionPixelXMedian:
+    is_a: Measurement
+    title: Relative position pixel X median
     description: >-
       The median relative position of the stage in x in pixels.
-    multivalued: false
-  relative_position_pixel_x_std:
-    range: float
-    description: >-
-      The standard deviation of the relative position of the stage in x in pixels.
-    multivalued: false
-  relative_position_pixel_y_mean:
-    range: float
+
+  RelativePositionPixelYMean:
+    is_a: Measurement
+    title: Relative position pixel Y mean
     description: >-
       The mean relative position of the stage in y in pixels.
-    multivalued: false
-  relative_position_pixel_y_median:
-    range: float
+
+  RelativePositionPixelYMedian:
+    is_a: Measurement
+    title: Relative position pixel Y median
     description: >-
       The median relative position of the stage in y in pixels.
-    multivalued: false
-  relative_position_pixel_y_std:
-    range: float
-    description: >-
-      The standard deviation of the relative position of the stage in y in pixels.
-    multivalued: false
-  relative_position_pixel_z_mean:
-    range: float
+
+  RelativePositionPixelZMean:
+    is_a: Measurement
+    title: Relative position pixel Z mean
     description: >-
       The mean relative position of the stage in z in pixels.
-    multivalued: false
-  relative_position_pixel_z_median:
-    range: float
+
+  RelativePositionPixelZMedian:
+    is_a: Measurement
+    title: Relative position pixel Z median
     description: >-
       The median relative position of the stage in z in pixels.
-    multivalued: false
-  relative_position_pixel_z_std:
-    range: float
-    description: >-
-      The standard deviation of the relative position of the stage in z in pixels.
-    multivalued: false
-  relative_position_micron_x_mean:
-    range: float
+
+  RelativePositionMicronXMean:
+    is_a: Measurement
+    title: Relative position micron X mean
     description: >-
       The mean relative position of the stage in x in microns.
-    multivalued: false
-  relative_position_micron_x_median:
-    range: float
+
+  RelativePositionMicronXMedian:
+    is_a: Measurement
+    title: Relative position micron X median
     description: >-
       The median relative position of the stage in x in microns.
-    multivalued: false
-  relative_position_micron_x_std:
-    range: float
-    description: >-
-      The standard deviation of the relative position of the stage in x in microns.
-    multivalued: false
-  relative_position_micron_y_mean:
-    range: float
+
+  RelativePositionMicronYMean:
+    is_a: Measurement
+    title: Relative position micron Y mean
     description: >-
       The mean relative position of the stage in y in microns.
-    multivalued: false
-  relative_position_micron_y_median:
-    range: float
+
+  RelativePositionMicronYMedian:
+    is_a: Measurement
+    title: Relative position micron Y median
     description: >-
       The median relative position of the stage in y in microns.
-    multivalued: false
-  relative_position_micron_y_std:
-    range: float
-    description: >-
-      The standard deviation of the relative position of the stage in y in microns.
-    multivalued: false
-  relative_position_micron_z_mean:
-    range: float
+
+  RelativePositionMicronZMean:
+    is_a: Measurement
+    title: Relative position micron Z mean
     description: >-
       The mean relative position of the stage in z in microns.
-    multivalued: false
-  relative_position_micron_z_median:
-    range: float
+
+  RelativePositionMicronZMedian:
+    is_a: Measurement
+    title: Relative position micron Z median
     description: >-
       The median relative position of the stage in z in microns.
-    multivalued: false
-  relative_position_micron_z_std:
-    range: float
-    description: >-
-      The standard deviation of the relative position of the stage in z in microns.
-    multivalued: false
-  displacement_pixel_x_mean:
-    range: float
+
+  DisplacementPixelXMean:
+    is_a: Measurement
+    title: Displacement pixel X mean
     description: >-
       The mean absolute displacement of the stage in x in pixels.
-    multivalued: false
-  displacement_pixel_x_median:
-    range: float
+
+  DisplacementPixelXMedian:
+    is_a: Measurement
+    title: Displacement pixel X median
     description: >-
       The median absolute displacement of the stage in x in pixels.
-    multivalued: false
-  displacement_pixel_x_std:
-    range: float
-    description: >-
-      The standard deviation of the absolute displacement of the stage in x in pixels.
-    multivalued: false
-  displacement_pixel_y_mean:
-    range: float
+
+  DisplacementPixelYMean:
+    is_a: Measurement
+    title: Displacement pixel Y mean
     description: >-
       The mean absolute displacement of the stage in y in pixels.
-    multivalued: false
-  displacement_pixel_y_median:
-    range: float
+
+  DisplacementPixelYMedian:
+    is_a: Measurement
+    title: Displacement pixel Y median
     description: >-
       The median absolute displacement of the stage in y in pixels.
-    multivalued: false
-  displacement_pixel_y_std:
-    range: float
-    description: >-
-      The standard deviation of the absolute displacement of the stage in y in pixels.
-    multivalued: false
-  displacement_pixel_z_mean:
-    range: float
+
+  DisplacementPixelZMean:
+    is_a: Measurement
+    title: Displacement pixel Z mean
     description: >-
       The mean absolute displacement of the stage in z in pixels.
-    multivalued: false
-  displacement_pixel_z_median:
-    range: float
+
+  DisplacementPixelZMedian:
+    is_a: Measurement
+    title: Displacement pixel Z median
     description: >-
       The median absolute displacement of the stage in z in pixels.
-    multivalued: false
-  displacement_pixel_z_std:
-    range: float
-    description: >-
-      The standard deviation of the absolute displacement of the stage in z in pixels.
-    multivalued: false
-  displacement_micron_x_mean:
-    range: float
+
+  DisplacementMicronXMean:
+    is_a: Measurement
+    title: Displacement micron X mean
     description: >-
       The mean absolute displacement of the stage in x in microns.
-    multivalued: false
-  displacement_micron_x_median:
-    range: float
+
+  DisplacementMicronXMedian:
+    is_a: Measurement
+    title: Displacement micron X median
     description: >-
       The median absolute displacement of the stage in x in microns.
-    multivalued: false
-  displacement_micron_x_std:
-    range: float
-    description: >-
-      The standard deviation of the absolute displacement of the stage in x in microns.
-    multivalued: false
-  displacement_micron_y_mean:
-    range: float
+
+  DisplacementMicronYMean:
+    is_a: Measurement
+    title: Displacement micron Y mean
     description: >-
       The mean absolute displacement of the stage in y in microns.
-    multivalued: false
-  displacement_micron_y_median:
-    range: float
+
+  DisplacementMicronYMedian:
+    is_a: Measurement
+    title: Displacement micron Y median
     description: >-
       The median absolute displacement of the stage in y in microns.
-    multivalued: false
-  displacement_micron_y_std:
-    range: float
-    description: >-
-      The standard deviation of the absolute displacement of the stage in y in microns.
-    multivalued: false
-  displacement_micron_z_mean:
-    range: float
+
+  DisplacementMicronZMean:
+    is_a: Measurement
+    title: Displacement micron Z mean
     description: >-
       The mean absolute displacement of the stage in z in microns.
-    multivalued: false
-  displacement_micron_z_median:
-    range: float
+
+  DisplacementMicronZMedian:
+    is_a: Measurement
+    title: Displacement micron Z median
     description: >-
       The median absolute displacement of the stage in z in microns.
-    multivalued: false
-  displacement_micron_z_std:
-    range: float
-    description: >-
-      The standard deviation of the absolute displacement of the stage in z in microns.
-    multivalued: false
-  displacement_micron_3d_mean:
-    range: float
+
+  DisplacementMicron3DMean:
+    is_a: Measurement
+    title: Displacement micron 3D mean
     description: >-
       The mean absolute displacement of the stage in 3d in microns.
-    multivalued: false
-  displacement_micron_3d_median:
-    range: float
+
+  DisplacementMicron3DMedian:
+    is_a: Measurement
+    title: Displacement micron 3D median
     description: >-
       The median absolute displacement of the stage in 3d in microns.
-    multivalued: false
-  displacement_micron_3d_std:
-    range: float
-    description: >-
-      The standard deviation of the absolute displacement of the stage in 3d in microns.
-    multivalued: false
-  velocity_micron_per_sec_x_mean:
-    range: float
+
+  VelocityMicronPerSecXMean:
+    is_a: Measurement
+    title: Velocity micron per sec X mean
     description: >-
       The mean velocity at which the stage moves in x in microns per second.
-    multivalued: false
-  velocity_micron_per_sec_x_median:
-    range: float
+
+  VelocityMicronPerSecXMedian:
+    is_a: Measurement
+    title: Velocity micron per sec X median
     description: >-
       The median velocity at which the stage moves in x in microns per second.
-    multivalued: false
-  velocity_micron_per_sec_x_std:
-    range: float
-    description: >-
-      The standard deviation of the velocity at which the stage moves in x in microns per second.
-    multivalued: false
-  velocity_micron_per_sec_y_mean:
-    range: float
+
+  VelocityMicronPerSecYMean:
+    is_a: Measurement
+    title: Velocity micron per sec Y mean
     description: >-
       The mean velocity at which the stage moves in y in microns per second.
-    multivalued: false
-  velocity_micron_per_sec_y_median:
-    range: float
+
+  VelocityMicronPerSecYMedian:
+    is_a: Measurement
+    title: Velocity micron per sec Y median
     description: >-
       The median velocity at which the stage moves in y in microns per second.
-    multivalued: false
-  velocity_micron_per_sec_y_std:
-    range: float
-    description: >-
-      The standard deviation of the velocity at which the stage moves in y in microns per second.
-    multivalued: false
-  velocity_micron_per_sec_z_mean:
-    range: float
+
+  VelocityMicronPerSecZMean:
+    is_a: Measurement
+    title: Velocity micron per sec Z mean
     description: >-
       The mean velocity at which the stage moves in z in microns per second.
-    multivalued: false
-  velocity_micron_per_sec_z_median:
-    range: float
+
+  VelocityMicronPerSecZMedian:
+    is_a: Measurement
+    title: Velocity micron per sec Z median
     description: >-
       The median velocity at which the stage moves in z in microns per second.
-    multivalued: false
-  velocity_micron_per_sec_z_std:
-    range: float
-    description: >-
-      The standard deviation of the velocity at which the stage moves in z in microns per second.
-    multivalued: false
-  velocity_micron_per_sec_3d_mean:
-    range: float
+
+  VelocityMicronPerSec3DMean:
+    is_a: Measurement
+    title: Velocity micron per sec 3D mean
     description: >-
       The mean velocity at which the stage moves in 3d in microns per second.
-    multivalued: false
-  velocity_micron_per_sec_3d_median:
-    range: float
+
+  VelocityMicronPerSec3DMedian:
+    is_a: Measurement
+    title: Velocity micron per sec 3D median
     description: >-
       The median velocity at which the stage moves in 3d in microns per second.
-    multivalued: false
-  velocity_micron_per_sec_3d_std:
-    range: float
-    description: >-
-      The standard deviation of the velocity at which the stage moves in 3d in microns per second.
-    multivalued: false
-  msd_slope_pixel_x:
-    range: float
+
+  MsdSlopePixelX:
+    is_a: Measurement
+    title: MSD slope pixel X
     description: >-
       The slope of the MSD in x in pixels^2.
-    multivalued: false
-  msd_slope_pixel_y:
-    range: float
+
+  MsdSlopePixelY:
+    is_a: Measurement
+    title: MSD slope pixel Y
     description: >-
       The slope of the MSD in y in pixels^2.
-    multivalued: false
-  msd_slope_pixel_z:
-    range: float
+
+  MsdSlopePixelZ:
+    is_a: Measurement
+    title: MSD slope pixel Z
     description: >-
       The slope of the MSD in z in pixels^2.
-    multivalued: false
-  msd_slope_micron_x:
-    range: float
+
+  MsdSlopeMicronX:
+    is_a: Measurement
+    title: MSD slope micron X
     description: >-
       The slope of the MSD in x in microns^2.
-    multivalued: false
-  msd_slope_micron_y:
-    range: float
+
+  MsdSlopeMicronY:
+    is_a: Measurement
+    title: MSD slope micron Y
     description: >-
       The slope of the MSD in y in microns^2.
-    multivalued: false
-  msd_slope_micron_z:
-    range: float
+
+  MsdSlopeMicronZ:
+    is_a: Measurement
+    title: MSD slope micron Z
     description: >-
       The slope of the MSD in z in microns^2.
-    multivalued: false
-  msd_slope_micron_3d:
-    range: float
+
+  MsdSlopeMicron3D:
+    is_a: Measurement
+    title: MSD slope micron 3D
     description: >-
       The slope of the MSD in 3d in microns^2.
-    multivalued: false
-  msd_intercept_pixel_x:
-    range: float
+
+  MsdInterceptPixelX:
+    is_a: Measurement
+    title: MSD intercept pixel X
     description: >-
       The intercept of the MSD in x in pixels^2.
-    multivalued: false
-  msd_intercept_pixel_y:
-    range: float
+
+  MsdInterceptPixelY:
+    is_a: Measurement
+    title: MSD intercept pixel Y
     description: >-
       The intercept of the MSD in y in pixels^2.
-    multivalued: false
-  msd_intercept_pixel_z:
-    range: float
+
+  MsdInterceptPixelZ:
+    is_a: Measurement
+    title: MSD intercept pixel Z
     description: >-
       The intercept of the MSD in z in pixels^2.
-    multivalued: false
-  msd_intercept_micron_x:
-    range: float
+
+  MsdInterceptMicronX:
+    is_a: Measurement
+    title: MSD intercept micron X
     description: >-
       The intercept of the MSD in x in microns^2.
-    multivalued: false
-  msd_intercept_micron_y:
-    range: float
+
+  MsdInterceptMicronY:
+    is_a: Measurement
+    title: MSD intercept micron Y
     description: >-
       The intercept of the MSD in y in microns^2.
-    multivalued: false
-  msd_intercept_micron_z:
-    range: float
+
+  MsdInterceptMicronZ:
+    is_a: Measurement
+    title: MSD intercept micron Z
     description: >-
       The intercept of the MSD in z in microns^2.
-    multivalued: false
-  msd_intercept_micron_3d:
-    range: float
+
+  MsdInterceptMicron3D:
+    is_a: Measurement
+    title: MSD intercept micron 3D
     description: >-
       The intercept of the MSD in 3d in microns^2.
-    multivalued: false
-  msd_r2_x:
-    range: float
+
+  MsdR2X:
+    is_a: Measurement
+    title: MSD R2 X
     description: >-
       The R^2 of the MSD in x.
-    multivalued: false
-  msd_r2_y:
-    range: float
+
+  MsdR2Y:
+    is_a: Measurement
+    title: MSD R2 Y
     description: >-
       The R^2 of the MSD in y.
-    multivalued: false
-  msd_r2_z:
-    range: float
+
+  MsdR2Z:
+    is_a: Measurement
+    title: MSD R2 Z
     description: >-
       The R^2 of the MSD in z.
-    multivalued: false
-  msd_r2_3d:
-    range: float
+
+  MsdR23D:
+    is_a: Measurement
+    title: MSD R2 3D
     description: >-
-      The R^2 of the MSD in 3d.
-    multivalued: false
+      The R^2 of the MSD in 3d.# slots:

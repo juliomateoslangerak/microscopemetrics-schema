@@ -186,515 +186,463 @@ classes:
       PSF beads measurement results related to teh channel
     mixins:
       - HasChannel
-    slots:
-      - total_bead_count
-      - considered_valid_count
-      - considered_self_proximity_count
-      - considered_lateral_edge_count
-      - considered_axial_edge_count
-      - considered_intensity_std_outlier_count
-      - considered_bad_fit_airy_z_count
-      - considered_bad_fit_airy_y_count
-      - considered_bad_fit_airy_x_count
-      - considered_bad_fit_gaussian_z_count
-      - considered_bad_fit_gaussian_y_count
-      - considered_bad_fit_gaussian_x_count
-      - intensity_integrated_mean
-      - intensity_integrated_median
-      - intensity_integrated_std
-      - intensity_max_mean
-      - intensity_max_median
-      - intensity_max_std
-      - intensity_min_mean
-      - intensity_min_median
-      - intensity_min_std
-      - intensity_std_mean
-      - intensity_std_median
-      - intensity_std_std
-      - fit_airy_r2_z_mean
-      - fit_airy_r2_z_median
-      - fit_airy_r2_z_std
-      - fit_airy_r2_y_mean
-      - fit_airy_r2_y_median
-      - fit_airy_r2_y_std
-      - fit_airy_r2_x_mean
-      - fit_airy_r2_x_median
-      - fit_airy_r2_x_std
-      - fit_gaussian_r2_z_mean
-      - fit_gaussian_r2_z_median
-      - fit_gaussian_r2_z_std
-      - fit_gaussian_r2_y_mean
-      - fit_gaussian_r2_y_median
-      - fit_gaussian_r2_y_std
-      - fit_gaussian_r2_x_mean
-      - fit_gaussian_r2_x_median
-      - fit_gaussian_r2_x_std
-      - fwhm_pixel_z_mean
-      - fwhm_pixel_z_median
-      - fwhm_pixel_z_std
-      - fwhm_pixel_y_mean
-      - fwhm_pixel_y_median
-      - fwhm_pixel_y_std
-      - fwhm_pixel_x_mean
-      - fwhm_pixel_x_median
-      - fwhm_pixel_x_std
-      - fwhm_micron_z_mean
-      - fwhm_micron_z_median
-      - fwhm_micron_z_std
-      - fwhm_micron_y_mean
-      - fwhm_micron_y_median
-      - fwhm_micron_y_std
-      - fwhm_micron_x_mean
-      - fwhm_micron_x_median
-      - fwhm_micron_x_std
-      - fwhm_lateral_asymmetry_ratio_mean
-      - fwhm_lateral_asymmetry_ratio_median
-      - fwhm_lateral_asymmetry_ratio_std
-      - fwhm_axial_asymmetry_ratio_mean
-      - fwhm_axial_asymmetry_ratio_median
-      - fwhm_axial_asymmetry_ratio_std
-      - average_bead_fit_airy_r2_z
-      - average_bead_fit_airy_r2_y
-      - average_bead_fit_airy_r2_x
-      - average_bead_fit_gaussian_r2_z
-      - average_bead_fit_gaussian_r2_y
-      - average_bead_fit_gaussian_r2_x
-      - average_bead_fwhm_pixel_z
-      - average_bead_fwhm_pixel_y
-      - average_bead_fwhm_pixel_x
-      - average_bead_fwhm_micron_z
-      - average_bead_fwhm_micron_y
-      - average_bead_fwhm_micron_x
-      - average_bead_fwhm_lateral_asymmetry_ratio
-      - average_bead_fwhm_axial_asymmetry_ratio
-      - average_bead_intensity_integrated
-      - average_bead_intensity_max
-      - average_bead_intensity_min
-      - average_bead_intensity_std
 
+  ConsideredIntensityStdOutlierCount:
+    is_a: Measurement
+    title: Considered intensity std outlier count
+    description: >-
+      Number of beads considered as being too intense and potentially represent a cluster of beads. These
+      beads have a robust z-score over the requested threshold for the standard deviation of the
+      intensity. Measurements on these beads are not averaged into the measurements. One value per
+      channel.
+    slot_usage:
+      value:
+        range: integer
 
-slots:
+  ConsideredBadFitAiryZCount:
+    is_a: Measurement
+    title: Considered bad fit airy Z count
     description: >-
-  # Outputs
-  considered_intensity_std_outlier_count:
-    range: integer
+      Number of beads considered as having a bad airy fit quality in the z axis. The fitting measurements
+      are not averaged into the measurements. One value per channel.
+    slot_usage:
+      value:
+        range: integer
+
+  ConsideredBadFitAiryYCount:
+    is_a: Measurement
+    title: Considered bad fit airy Y count
     description: >-
-      Number of beads considered as being too intense and potentially represent a cluster of beads. These beads
-      have a robust z-score over the requested threshold for the standard deviation of the intensity.
-      Measurements on these beads are not averaged into the key measurements.
-      One value per channel.
-    multivalued: false
-  considered_bad_fit_airy_z_count:
-    range: integer
+      Number of beads considered as having a bad airy fit quality in the y axis. The fitting measurements
+      are not averaged into the measurements. One value per channel.
+    slot_usage:
+      value:
+        range: integer
+
+  ConsideredBadFitAiryXCount:
+    is_a: Measurement
+    title: Considered bad fit airy X count
     description: >-
-      Number of beads considered as having a bad airy fit quality in the z axis. The fitting measurements are
-      not averaged into the key measurements. One value per channel.
-    multivalued: false
-  considered_bad_fit_airy_y_count:
-    range: integer
+      Number of beads considered as having a bad airy fit quality in the x axis. The fitting measurements
+      are not averaged into the measurements. One value per channel.
+    slot_usage:
+      value:
+        range: integer
+
+  ConsideredBadFitGaussianZCount:
+    is_a: Measurement
+    title: Considered bad fit gaussian Z count
     description: >-
-      Number of beads considered as having a bad airy fit quality in the y axis. The fitting measurements are
-      not averaged into the key measurements. One value per channel.
-    multivalued: false
-  considered_bad_fit_airy_x_count:
-    range: integer
+      Number of beads considered as having a bad gaussian fit quality in the z axis. The fitting
+      measurements are not averaged into the measurements. One value per channel.
+    slot_usage:
+      value:
+        range: integer
+
+  ConsideredBadFitGaussianYCount:
+    is_a: Measurement
+    title: Considered bad fit gaussian Y count
     description: >-
-      Number of beads considered as having a bad airy fit quality in the x axis. The fitting measurements are
-      not averaged into the key measurements. One value per channel.
-    multivalued: false
-  considered_bad_fit_gaussian_z_count:
-    range: integer
+      Number of beads considered as having a bad gaussian fit quality in the y axis. The fitting
+      measurements are not averaged into the measurements. One value per channel.
+    slot_usage:
+      value:
+        range: integer
+
+  ConsideredBadFitGaussianXCount:
+    is_a: Measurement
+    title: Considered bad fit gaussian X count
     description: >-
-      Number of beads considered as having a bad gaussian fit quality in the z axis. The fitting measurements are
-      not averaged into the key measurements. One value per channel.
-    multivalued: false
-  considered_bad_fit_gaussian_y_count:
-    range: integer
-    description: >-
-      Number of beads considered as having a bad gaussian fit quality in the y axis. The fitting measurements are
-      not averaged into the key measurements. One value per channel.
-    multivalued: false
-  considered_bad_fit_gaussian_x_count:
-    range: integer
-    description: >-
-      Number of beads considered as having a bad gaussian fit quality in the x axis. The fitting measurements are
-      not averaged into the key measurements. One value per channel.
-    multivalued: false
-  intensity_integrated_mean:
-    range: float
+      Number of beads considered as having a bad gaussian fit quality in the x axis. The fitting
+      measurements are not averaged into the measurements. One value per channel.
+    slot_usage:
+      value:
+        range: integer
+
+  IntensityIntegratedMean:
+    is_a: Measurement
+    title: Intensity integrated mean
     description: >-
       Mean integrated intensity of the analyzed beads. One value per channel.
-    multivalued: false
-  intensity_integrated_median:
-    range: float
+
+  IntensityIntegratedMedian:
+    is_a: Measurement
+    title: Intensity integrated median
     description: >-
       Median integrated intensity of the analyzed beads. One value per channel.
-    multivalued: false
-  intensity_integrated_std:
-    range: float
-    description: >-
-      Standard deviation of the integrated intensity of the analyzed beads. One value per channel.
-    multivalued: false
-  intensity_max_mean:
-    range: float
+
+  IntensityMaxMean:
+    is_a: Measurement
+    title: Intensity max mean
     description: >-
       Mean maximum intensity of the analyzed beads. One value per channel.
-    multivalued: false
-  intensity_max_median:
-    range: float
+
+  IntensityMaxMedian:
+    is_a: Measurement
+    title: Intensity max median
     description: >-
       Median maximum intensity of the analyzed beads. One value per channel.
-    multivalued: false
-  intensity_max_std:
-    range: float
-    description: >-
-      Standard deviation of the maximum intensity of the analyzed beads. One value per channel.
-    multivalued: false
-  intensity_min_mean:
-    range: float
+
+  IntensityMinMean:
+    is_a: Measurement
+    title: Intensity min mean
     description: >-
       Mean minimum intensity of the analyzed beads. One value per channel.
-    multivalued: false
-  intensity_min_median:
-    range: float
+
+  IntensityMinMedian:
+    is_a: Measurement
+    title: Intensity min median
     description: >-
       Median minimum intensity of the analyzed beads. One value per channel.
-    multivalued: false
-  intensity_min_std:
-    range: float
-    description: >-
-      Standard deviation of the minimum intensity of the analyzed beads. One value per channel.
-    multivalued: false
-  intensity_std_mean:
-    range: float
+
+  IntensityStdMean:
+    is_a: Measurement
+    title: Intensity std mean
     description: >-
       Mean standard deviation of the intensity of the analyzed beads. One value per channel.
-    multivalued: false
-  intensity_std_median:
-    range: float
+
+  IntensityStdMedian:
+    is_a: Measurement
+    title: Intensity std median
     description: >-
       Median standard deviation of the intensity of the analyzed beads. One value per channel.
-    multivalued: false
-  intensity_std_std:
-    range: float
+
+  FitAiryR2ZMean:
+    is_a: Measurement
+    title: Fit airy R2 Z mean
     description: >-
-      Standard deviation of the standard deviation of the intensity of the analyzed beads. One value per channel.
-    multivalued: false
-  fit_airy_r2_z_mean:
-    range: float
+      Mean coefficient of determination (R^2) for the airy fit in the z axis for the analyzed beads. One
+      value per channel.
+
+  FitAiryR2ZMedian:
+    is_a: Measurement
+    title: Fit airy R2 Z median
     description: >-
-      Mean coefficient of determination (R^2) for the airy fit in the z axis for the analyzed beads. One value per channel.
-    multivalued: false
-  fit_airy_r2_z_median:
-    range: float
+      Median coefficient of determination (R^2) for the airy fit in the z axis for the analyzed beads. One
+      value per channel.
+
+  FitAiryR2YMean:
+    is_a: Measurement
+    title: Fit airy R2 Y mean
     description: >-
-      Median coefficient of determination (R^2) for the airy fit  in the z axis for the analyzed beads. One value per channel.
-    multivalued: false
-  fit_airy_r2_z_std:
-    range: float
+      Mean coefficient of determination (R^2) for the airy fit in the y axis for the analyzed beads. One
+      value per channel.
+
+  FitAiryR2YMedian:
+    is_a: Measurement
+    title: Fit airy R2 Y median
     description: >-
-      Standard deviation of the coefficient of determination (R^2) for the airy fit  in the z axis for the analyzed beads. One value per channel.
-    multivalued: false
-  fit_airy_r2_y_mean:
-    range: float
+      Median coefficient of determination (R^2) for the airy fit in the y axis for the analyzed beads. One
+      value per channel.
+
+  FitAiryR2XMean:
+    is_a: Measurement
+    title: Fit airy R2 X mean
     description: >-
-      Mean coefficient of determination (R^2) for the airy fit  in the y axis for the analyzed beads. One value per channel.
-    multivalued: false
-  fit_airy_r2_y_median:
-    range: float
+      Mean coefficient of determination (R^2) for the airy fit in the x axis for the analyzed beads. One
+      value per channel.
+
+  FitAiryR2XMedian:
+    is_a: Measurement
+    title: Fit airy R2 X median
     description: >-
-      Median coefficient of determination (R^2) for the airy fit  in the y axis for the analyzed beads. One value per channel.
-    multivalued: false
-  fit_airy_r2_y_std:
-    range: float
+      Median coefficient of determination (R^2) for the airy fit in the x axis for the analyzed beads. One
+      value per channel.
+
+  FitGaussianR2ZMean:
+    is_a: Measurement
+    title: Fit gaussian R2 Z mean
     description: >-
-      Standard deviation of the coefficient of determination (R^2) for the airy fit  in the y axis for the analyzed beads. One value per channel.
-    multivalued: false
-  fit_airy_r2_x_mean:
-    range: float
+      Mean coefficient of determination (R^2) for the gaussian fit in the z axis for the analyzed beads.
+      One value per channel.
+
+  FitGaussianR2ZMedian:
+    is_a: Measurement
+    title: Fit gaussian R2 Z median
     description: >-
-      Mean coefficient of determination (R^2) for the airy fit  in the x axis for the analyzed beads. One value per channel.
-    multivalued: false
-  fit_airy_r2_x_median:
-    range: float
+      Median coefficient of determination (R^2) for the gaussian fit in the z axis for the analyzed beads.
+      One value per channel.
+
+  FitGaussianR2YMean:
+    is_a: Measurement
+    title: Fit gaussian R2 Y mean
     description: >-
-      Median coefficient of determination (R^2) for the airy fit  in the x axis for the analyzed beads. One value per channel.
-    multivalued: false
-  fit_airy_r2_x_std:
-    range: float
+      Mean coefficient of determination (R^2) for the gaussian fit in the y axis for the analyzed beads.
+      One value per channel.
+
+  FitGaussianR2YMedian:
+    is_a: Measurement
+    title: Fit gaussian R2 Y median
     description: >-
-      Standard deviation of the coefficient of determination (R^2) for the airy fit  in the x axis for the analyzed beads. One value per channel.
-    multivalued: false
-  fit_gaussian_r2_z_mean:
-    range: float
+      Median coefficient of determination (R^2) for the gaussian fit in the y axis for the analyzed beads.
+      One value per channel.
+
+  FitGaussianR2XMean:
+    is_a: Measurement
+    title: Fit gaussian R2 X mean
     description: >-
-      Mean coefficient of determination (R^2) for the gaussian fit  in the z axis for the analyzed beads. One value per channel.
-    multivalued: false
-  fit_gaussian_r2_z_median:
-    range: float
+      Mean coefficient of determination (R^2) for the gaussian fit in the x axis for the analyzed beads.
+      One value per channel.
+
+  FitGaussianR2XMedian:
+    is_a: Measurement
+    title: Fit gaussian R2 X median
     description: >-
-      Median coefficient of determination (R^2) for the gaussian fit  in the z axis for the analyzed beads. One value per channel.
-    multivalued: false
-  fit_gaussian_r2_z_std:
-    range: float
-    description: >-
-      Standard deviation of the coefficient of determination (R^2) for the gaussian fit  in the z axis for the analyzed beads. One value per channel.
-    multivalued: false
-  fit_gaussian_r2_y_mean:
-    range: float
-    description: >-
-      Mean coefficient of determination (R^2) for the gaussian fit  in the y axis for the analyzed beads. One value per channel.
-    multivalued: false
-  fit_gaussian_r2_y_median:
-    range: float
-    description: >-
-      Median coefficient of determination (R^2) for the gaussian fit  in the y axis for the analyzed beads. One value per channel.
-    multivalued: false
-  fit_gaussian_r2_y_std:
-    range: float
-    description: >-
-      Standard deviation of the coefficient of determination (R^2) for the gaussian fit  in the y axis for the analyzed beads. One value per channel.
-    multivalued: false
-  fit_gaussian_r2_x_mean:
-    range: float
-    description: >-
-      Mean coefficient of determination (R^2) for the gaussian fit  in the x axis for the analyzed beads. One value per channel.
-    multivalued: false
-  fit_gaussian_r2_x_median:
-    range: float
-    description: >-
-      Median coefficient of determination (R^2) for the gaussian fit  in the x axis for the analyzed beads. One value per channel.
-    multivalued: false
-  fit_gaussian_r2_x_std:
-    range: float
-    description: >-
-      Standard deviation of the coefficient of determination (R^2) for the gaussian fit  in the x axis for the analyzed beads. One value per channel.
-    multivalued: false
-  fwhm_pixel_z_mean:
-    range: float
+      Median coefficient of determination (R^2) for the gaussian fit in the x axis for the analyzed beads.
+      One value per channel.
+
+  FwhmPixelZMean:
+    is_a: Measurement
+    title: FWHM pixel Z mean
     description: >-
       Mean FWHM for the analyzed beads in the Z axis in pixels. One value per channel.
-    multivalued: false
-  fwhm_pixel_z_median:
-    range: float
+
+  FwhmPixelZMedian:
+    is_a: Measurement
+    title: FWHM pixel Z median
     description: >-
       Median FWHM for the analyzed beads in the Z axis in pixels. One value per channel.
-    multivalued: false
-  fwhm_pixel_z_std:
-    range: float
-    description: >-
-      Standard deviation of the FWHM for the analyzed beads in the Z axis in pixels. One value per channel.
-    multivalued: false
-  fwhm_pixel_y_mean:
-    range: float
+
+  FwhmPixelYMean:
+    is_a: Measurement
+    title: FWHM pixel Y mean
     description: >-
       Mean FWHM for the analyzed beads in the Y axis in pixels. One value per channel.
-    multivalued: false
-  fwhm_pixel_y_median:
-    range: float
+
+  FwhmPixelYMedian:
+    is_a: Measurement
+    title: FWHM pixel Y median
     description: >-
       Median FWHM for the analyzed beads in the Y axis in pixels. One value per channel.
-    multivalued: false
-  fwhm_pixel_y_std:
-    range: float
-    description: >-
-      Standard deviation of the FWHM for the analyzed beads in the Y axis in pixels. One value per channel.
-    multivalued: false
-  fwhm_pixel_x_mean:
-    range: float
+
+  FwhmPixelXMean:
+    is_a: Measurement
+    title: FWHM pixel X mean
     description: >-
       Mean FWHM for the analyzed beads in the X axis in pixels. One value per channel.
-    multivalued: false
-  fwhm_pixel_x_median:
-    range: float
+
+  FwhmPixelXMedian:
+    is_a: Measurement
+    title: FWHM pixel X median
     description: >-
       Median FWHM for the analyzed beads in the X axis in pixels. One value per channel.
-    multivalued: false
-  fwhm_pixel_x_std:
-    range: float
-    description: >-
-      Standard deviation of the FWHM for the analyzed beads in the X axis in pixels. One value per channel.
-    multivalued: false
-  fwhm_micron_z_mean:
-    range: float
+
+  FwhmMicronZMean:
+    is_a: Measurement
+    title: FWHM micron Z mean
     description: >-
       Mean FWHM for the analyzed beads in the Z axis in microns. One value per channel.
-    multivalued: false
-  fwhm_micron_z_median:
-    range: float
+
+  FwhmMicronZMedian:
+    is_a: Measurement
+    title: FWHM micron Z median
     description: >-
       Median FWHM for the analyzed beads in the Z axis in microns. One value per channel.
-    multivalued: false
-  fwhm_micron_z_std:
-    range: float
-    description: >-
-      Standard deviation of the FWHM for the analyzed beads in the Z axis in microns. One value per channel.
-    multivalued: false
-  fwhm_micron_y_mean:
-    range: float
+
+  FwhmMicronYMean:
+    is_a: Measurement
+    title: FWHM micron Y mean
     description: >-
       Mean FWHM for the analyzed beads in the Y axis in microns. One value per channel.
-    multivalued: false
-  fwhm_micron_y_median:
-    range: float
+
+  FwhmMicronYMedian:
+    is_a: Measurement
+    title: FWHM micron Y median
     description: >-
       Median FWHM for the analyzed beads in the Y axis in microns. One value per channel.
-    multivalued: false
-  fwhm_micron_y_std:
-    range: float
-    description: >-
-      Standard deviation of the FWHM for the analyzed beads in the Y axis in microns. One value per channel.
-    multivalued: false
-  fwhm_micron_x_mean:
-    range: float
+
+  FwhmMicronXMean:
+    is_a: Measurement
+    title: FWHM micron X mean
     description: >-
       Mean FWHM for the analyzed beads in the X axis in microns. One value per channel.
-    multivalued: false
-  fwhm_micron_x_median:
-    range: float
+
+  FwhmMicronXMedian:
+    is_a: Measurement
+    title: FWHM micron X median
     description: >-
       Median FWHM for the analyzed beads in the X axis in microns. One value per channel.
-    multivalued: false
-  fwhm_micron_x_std:
-    range: float
-    description: >-
-      Standard deviation of the FWHM for the analyzed beads in the X axis in microns. One value per channel.
-    multivalued: false
-  fwhm_lateral_asymmetry_ratio_mean:
-    range: float
+
+  FwhmLateralAsymmetryRatioMean:
+    is_a: Measurement
+    title: FWHM lateral asymmetry ratio mean
     description: >-
       Mean lateral FWHM asymmetry ratio for the analyzed beads. One value per channel.
-    multivalued: false
-  fwhm_lateral_asymmetry_ratio_median:
-    range: float
+
+  FwhmLateralAsymmetryRatioMedian:
+    is_a: Measurement
+    title: FWHM lateral asymmetry ratio median
     description: >-
       Median lateral FWHM asymmetry ratio for the analyzed beads. One value per channel.
-    multivalued: false
-  fwhm_lateral_asymmetry_ratio_std:
-    range: float
-    description: >-
-      Standard deviation of the lateral FWHM asymmetry ratio for the analyzed beads. One value per channel.
-    multivalued: false
-  fwhm_axial_asymmetry_ratio_mean:
-    range: float
+
+  FwhmAxialAsymmetryRatioMean:
+    is_a: Measurement
+    title: FWHM axial asymmetry ratio mean
     description: >-
       Mean axial FWHM asymmetry ratio for the analyzed beads. One value per channel.
-    multivalued: false
-  fwhm_axial_asymmetry_ratio_median:
-    range: float
+
+  FwhmAxialAsymmetryRatioMedian:
+    is_a: Measurement
+    title: FWHM axial asymmetry ratio median
     description: >-
       Median axial FWHM asymmetry ratio for the analyzed beads. One value per channel.
-    multivalued: false
-  fwhm_axial_asymmetry_ratio_std:
-    range: float
+
+  AverageBeadFitAiryR2Z:
+    is_a: Measurement
+    title: Average bead fit airy R2 Z
     description: >-
-      Standard deviation of the lateral FWHM asymmetry ratio for the analyzed beads. One value per channel.
-    multivalued: false
-  average_bead_fit_airy_r2_z:
-    range: float
+      Coefficient of determination (R^2) for the airy fit in the Z axis of the average bead. One value per
+      channel.
+    slot_usage:
+      value:
+        required: false
+
+  AverageBeadFitAiryR2Y:
+    is_a: Measurement
+    title: Average bead fit airy R2 Y
     description: >-
-      Coefficient of determination (R^2) for the airy fit in the Z axis of the average bead. One value per channel.
-    required: false
-    multivalued: false
-  average_bead_fit_airy_r2_y:
-    range: float
+      Coefficient of determination (R^2) for the airy fit in the Y axis of the average bead. One value per
+      channel.
+    slot_usage:
+      value:
+        required: false
+
+  AverageBeadFitAiryR2X:
+    is_a: Measurement
+    title: Average bead fit airy R2 X
     description: >-
-      Coefficient of determination (R^2) for the airy fit in the Y axis of the average bead. One value per channel.
-    required: false
-    multivalued: false
-  average_bead_fit_airy_r2_x:
-    range: float
+      Coefficient of determination (R^2) for the airy fit in the X axis of the average bead. One value per
+      channel.
+    slot_usage:
+      value:
+        required: false
+
+  AverageBeadFitGaussianR2Z:
+    is_a: Measurement
+    title: Average bead fit gaussian R2 Z
     description: >-
-      Coefficient of determination (R^2) for the airy fit in the X axis of the average bead. One value per channel.
-    required: false
-    multivalued: false
-  average_bead_fit_gaussian_r2_z:
-    range: float
+      Coefficient of determination (R^2) for the gaussian fit in the Z axis of the average bead. One value
+      per channel.
+    slot_usage:
+      value:
+        required: false
+
+  AverageBeadFitGaussianR2Y:
+    is_a: Measurement
+    title: Average bead fit gaussian R2 Y
     description: >-
-      Coefficient of determination (R^2) for the gaussian fit in the Z axis of the average bead. One value per channel.
-    required: false
-    multivalued: false
-  average_bead_fit_gaussian_r2_y:
-    range: float
+      Coefficient of determination (R^2) for the gaussian fit in the Y axis of the average bead. One value
+      per channel.
+    slot_usage:
+      value:
+        required: false
+
+  AverageBeadFitGaussianR2X:
+    is_a: Measurement
+    title: Average bead fit gaussian R2 X
     description: >-
-      Coefficient of determination (R^2) for the gaussian fit in the Y axis of the average bead. One value per channel.
-    required: false
-    multivalued: false
-  average_bead_fit_gaussian_r2_x:
-    range: float
-    description: >-
-      Coefficient of determination (R^2) for the gaussian fit in the X axis of the average bead. One value per channel.
-    required: false
-    multivalued: false
-  average_bead_fwhm_pixel_z:
-    range: float
+      Coefficient of determination (R^2) for the gaussian fit in the X axis of the average bead. One value
+      per channel.
+    slot_usage:
+      value:
+        required: false
+
+  AverageBeadFwhmPixelZ:
+    is_a: Measurement
+    title: Average bead FWHM pixel Z
     description: >-
       FWHM for the average bead in the Z axis in pixels. One value per channel.
-    required: false
-    multivalued: false
-  average_bead_fwhm_pixel_y:
-    range: float
+    slot_usage:
+      value:
+        required: false
+
+  AverageBeadFwhmPixelY:
+    is_a: Measurement
+    title: Average bead FWHM pixel Y
     description: >-
       FWHM for the average bead in the Y axis in pixels. One value per channel.
-    required: false
-    multivalued: false
-  average_bead_fwhm_pixel_x:
-    range: float
+    slot_usage:
+      value:
+        required: false
+
+  AverageBeadFwhmPixelX:
+    is_a: Measurement
+    title: Average bead FWHM pixel X
     description: >-
       FWHM for the average bead in the X axis in pixels. One value per channel.
-    required: false
-    multivalued: false
-  average_bead_fwhm_micron_z:
-    range: float
+    slot_usage:
+      value:
+        required: false
+
+  AverageBeadFwhmMicronZ:
+    is_a: Measurement
+    title: Average bead FWHM micron Z
     description: >-
       Average FWHM for the beads in the Z axis in microns. One value per channel.
-    required: false
-    multivalued: false
-  average_bead_fwhm_micron_y:
-    range: float
+    slot_usage:
+      value:
+        required: false
+
+  AverageBeadFwhmMicronY:
+    is_a: Measurement
+    title: Average bead FWHM micron Y
     description: >-
       FWHM for the average bead in the Y axis in microns. One value per channel.
-    required: false
-    multivalued: false
-  average_bead_fwhm_micron_x:
-    range: float
+    slot_usage:
+      value:
+        required: false
+
+  AverageBeadFwhmMicronX:
+    is_a: Measurement
+    title: Average bead FWHM micron X
     description: >-
       FWHM for the average bead in the X axis in microns. One value per channel.
-    required: false
-    multivalued: false
-  average_bead_fwhm_lateral_asymmetry_ratio:
-    range: float
+    slot_usage:
+      value:
+        required: false
+
+  AverageBeadFwhmLateralAsymmetryRatio:
+    is_a: Measurement
+    title: Average bead FWHM lateral asymmetry ratio
     description: >-
       Lateral FWHM asymmetry ratio for the average bead. One value per channel.
-    required: false
-    multivalued: false
-  average_bead_fwhm_axial_asymmetry_ratio:
-    range: float
+    slot_usage:
+      value:
+        required: false
+
+  AverageBeadFwhmAxialAsymmetryRatio:
+    is_a: Measurement
+    title: Average bead FWHM axial asymmetry ratio
     description: >-
       Axial FWHM asymmetry ratio for the average bead. One value per channel.
-    required: false
-    multivalued: false
-  average_bead_intensity_integrated:
-    range: float
+    slot_usage:
+      value:
+        required: false
+
+  AverageBeadIntensityIntegrated:
+    is_a: Measurement
+    title: Average bead intensity integrated
     description: >-
       Integrated intensity for the average bead. One value per channel.
-    required: false
-    multivalued: false
-  average_bead_intensity_max:
-    range: float
+    slot_usage:
+      value:
+        required: false
+
+  AverageBeadIntensityMax:
+    is_a: Measurement
+    title: Average bead intensity max
     description: >-
       Maximum intensity for the average bead. One value per channel.
-    required: false
-    multivalued: false
-  average_bead_intensity_min:
-    range: float
+    slot_usage:
+      value:
+        required: false
+
+  AverageBeadIntensityMin:
+    is_a: Measurement
+    title: Average bead intensity min
     description: >-
       Minimum intensity for the average bead. One value per channel.
-    required: false
-    multivalued: false
-  average_bead_intensity_std:
-    range: float
-    description: >-
-      Standard deviation of the intensity for the average bead. One value per channel.
-    required: false
-    multivalued: false
+    slot_usage:
+      value:
+        required: false
+
