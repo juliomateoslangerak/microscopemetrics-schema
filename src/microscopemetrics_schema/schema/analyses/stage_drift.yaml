@@ -30,19 +30,37 @@ classes:
 
   StageDriftInputData:
     is_a: MetricsInputData
-    slots:
-      - beads_images
-      - analysis_rois
     description: >-
       Input data for the StageDrift analysis.
+    attributes:
+      beads_images:
+        range: Image
+        description: >-
+          The images containing the beads. Time-lapses is required in 2 or 3D.
+        required: true
+        multivalued: true
+      analysis_rois:
+        range: Roi
+        description: >-
+          ROIs with a single rectangle delimiting the regions to use for analysis.
+          If not provided the analysis will be performed on the whole image.
+        multivalued: true
 
   StageDriftInputParameters:
     is_a: MetricsInputParameters
     description: >-
       Input parameters for the StageDrift analysis.
+    attributes:
+      reference_frame_nr:
+        range: integer
+        description: >-
+          The number of the reference timepoint. This timepoint will be used as reference
+          for all the measurements.
+        required: true
+        multivalued: false
+        ifabsent: integer(0)
     slots:
       - channel_nr
-      - reference_frame_nr
       - bit_depth
       - saturation_threshold
       - snr_threshold
@@ -50,18 +68,20 @@ classes:
       channel_nr:
         ifabsent: integer(0)
 
-
   StageDriftOutput:
     is_a: MetricsOutput
+    description: >-
+      Output of the Stage Drift analysis.
     attributes:
+      mean_square_displacements:
+        range: Table
+        description: >-
+          Table containing mean square displacement measurements across the multiple images.
+        multivalued: false
     slots:
       - image_properties
-      - mean_square_displacements
-    slot_usage:
-      key_measurements:
-        range: StageDriftKeyMeasurement
 
-  StageDriftKeyMeasurement:
+  StageDriftMeasurement:
     is_a: MeasurementsSeries
     slots:
       - stabilization_timepoint_x
@@ -139,28 +159,6 @@ classes:
       - msd_r2_3d
 
 slots:
-  # Inputs
-  beads_images:
-    range: Image
-    description: >-
-      The images containing the beads. Time-lapses is required in 2 or 3D.
-    required: true
-    multivalued: true
-  analysis_rois:
-    range: Roi
-    description: >-
-      ROIs with a single rectangle delimiting the regions to use for analysis.
-      If not provided the analysis will be performed on the whole image.
-    multivalued: true
-  reference_frame_nr:
-    range: integer
-    description: >-
-      The number of the reference timepoint. This timepoint will be used as reference
-      for all the measurements.
-    required: true
-    multivalued: false
-    ifabsent: integer(0)
-
   # Outputs
   mean_square_displacements:
     range: Table

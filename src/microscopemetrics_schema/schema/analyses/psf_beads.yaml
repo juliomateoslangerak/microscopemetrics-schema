@@ -33,15 +33,30 @@ classes:
 
   PSFBeadsInputData:
     is_a: MetricsInputData
-    slots:
-      - psf_beads_images
     description: >-
       A PSF beads input data
+    attributes:
+      psf_beads_images:
+        range: Image
+        description: >-
+          The image containing the beads provided in the order TZYXC.
+          More than one image can be provided if the image conditions are the same.
+        required: true
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
 
   PSFBeadsInputParameters:
     is_a: MetricsInputParameters
     description: >-
       A PSF beads input parameters
+    attributes:
+      intensity_robust_z_score_threshold:
+        range: float
+        description: >-
+          Threshold for the robust z-score of the intensity of the bead to be considered good.
+        required: true
+        ifabsent: float(2.0)
     slots:
       - bit_depth
       - saturation_threshold
@@ -52,7 +67,6 @@ classes:
       - snr_threshold
       - fitting_gaussian_r2_threshold
       - fitting_airy_r2_threshold
-      - intensity_robust_z_score_threshold
 
   PSFBeadsOutput:
     is_a: MetricsOutput
@@ -165,11 +179,8 @@ classes:
       - considered_bead_centers_axial_edge
       - considered_bead_centers_outlier
       - bead_properties
-    slot_usage:
-      key_measurements:
-        range: PSFBeadsKeyMeasurement
 
-  PSFBeadsKeyMeasurement:
+  PSFBeadsMeasurement:
     is_a: MeasurementsSeries
     description: >-
       PSF beads measurement results related to teh channel
@@ -263,23 +274,7 @@ classes:
 
 
 slots:
-  # Inputs
-  psf_beads_images:
-    range: Image
     description: >-
-      The image containing the beads provided in the order TZYXC.
-      More than one image can be provided if the image conditions are the same.
-    required: true
-    multivalued: true
-    inlined: true
-    inlined_as_list: true
-  intensity_robust_z_score_threshold:
-    range: float
-    description: >-
-      Threshold for the robust z-score of the intensity of the bead to be considered good.
-    required: true
-    ifabsent: float(2.0)
-
   # Outputs
   considered_intensity_std_outlier_count:
     range: integer
