@@ -33,9 +33,13 @@ classes:
     slots:
       - beads_images
       - analysis_rois
+    description: >-
+      Input data for the StageDrift analysis.
 
   StageDriftInputParameters:
     is_a: MetricsInputParameters
+    description: >-
+      Input parameters for the StageDrift analysis.
     slots:
       - channel_nr
       - reference_frame_nr

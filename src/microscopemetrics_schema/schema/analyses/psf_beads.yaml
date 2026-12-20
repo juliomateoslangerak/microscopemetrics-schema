@@ -35,9 +35,13 @@ classes:
     is_a: MetricsInputData
     slots:
       - psf_beads_images
+    description: >-
+      A PSF beads input data
 
   PSFBeadsInputParameters:
     is_a: MetricsInputParameters
+    description: >-
+      A PSF beads input parameters
     slots:
       - bit_depth
       - saturation_threshold
@@ -52,6 +56,8 @@ classes:
 
   PSFBeadsOutput:
     is_a: MetricsOutput
+    description: >-
+      Output of the PSF beads analysis.
     attributes:
       considered_bead_centers_z_fit_airy_quality:
         range: Roi
@@ -165,6 +171,8 @@ classes:
 
   PSFBeadsKeyMeasurement:
     is_a: MeasurementsSeries
+    description: >-
+      PSF beads measurement results related to teh channel
     mixins:
       - HasChannel
     slots:

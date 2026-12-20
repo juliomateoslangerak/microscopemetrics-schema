@@ -34,6 +34,8 @@ classes:
 
   FieldIlluminationInputData:
     is_a: MetricsInputData
+    description: >-
+      Input data for field illumination analysis
     attributes:
       field_illumination_images:
         range: Image
@@ -47,6 +49,8 @@ classes:
 
   FieldIlluminationInputParameters:
     is_a: MetricsInputParameters
+    description: >-
+      Input parameters for field illumination analysis
     attributes:
       corner_fraction:
         range: float
@@ -75,6 +79,8 @@ classes:
 
   FieldIlluminationOutput:
     is_a: MetricsOutput
+    description: >-
+      Output data for field illumination analysis
     attributes:
       roi_profiles:
         range: Roi
@@ -123,9 +129,10 @@ classes:
         description: >-
           Intensity profiles for the field illumination analysis in the different directions
 
-
   FieldIlluminationMeasurements:
     is_a: MeasurementsSeries
+    description: >-
+      Measurement results for field illumination analysis related to the channel
     mixins:
       - HasChannel
     slots:

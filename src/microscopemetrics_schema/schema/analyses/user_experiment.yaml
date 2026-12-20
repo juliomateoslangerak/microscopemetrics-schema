@@ -37,15 +37,21 @@ classes:
       - user_experiment_images
       - orthogonal_rois
       - profile_rois
+    description: >-
+      Input data for the UserExperiment analysis.
 
   UserExperimentInputParameters:
     is_a: MetricsInputParameters
+    description: >-
+      Input parameters for the UserExperiment analysis.
     slots:
       - bit_depth
       - saturation_threshold
 
   UserExperimentOutput:
     is_a: MetricsOutput
+    description: >-
+      Output data for the UserExperiment analysis.
     attributes:
       orthogonal_images:
         range: OrthogonalImage
@@ -75,6 +81,8 @@ classes:
 
   UserExperimentKeyMeasurement:
     is_a: MeasurementsSeries
+    description: >-
+      Measurement results for the UserExperiment analysis related to the channel.
     mixins:
       - HasChannel
     slots:

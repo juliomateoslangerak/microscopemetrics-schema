@@ -206,6 +206,7 @@ classes:
         multivalued: false
       measurements:
         range: MeasurementsSeries
+        description: The measurement results of the dataset
         required: false
         multivalued: true
         inlined: true

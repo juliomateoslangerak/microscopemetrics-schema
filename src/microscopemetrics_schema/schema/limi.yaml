@@ -342,6 +342,7 @@ classes:
     attributes:
       value:
         range: float
+        description: The value of the coordinate in pixels
         required: true
         multivalued: false
 
@@ -350,6 +351,7 @@ classes:
     attributes:
       value:
         range: integer
+        description: The value of the coordinate in frames
         required: true
         multivalued: false
 
@@ -358,6 +360,7 @@ classes:
     attributes:
       value:
         range: integer
+        description: The order of the channel in the image
         required: true
         multivalued: false
 
