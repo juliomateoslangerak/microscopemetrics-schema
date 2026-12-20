@@ -205,9 +205,17 @@ classes:
         description: The datetime of the validation
         required: false
         multivalued: false
-    slots:
-      - key_measurements
-      - comment
+      measurements:
+        range: MeasurementsSeries
+        required: false
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+      comment:
+        range: Comment
+        description: A human readable comment
+        required: false
+        multivalued: false
 
   CentersOfMass:
     mixin: true
@@ -289,12 +297,6 @@ slots:
   # MetricsDataset slots
 
   # MetricsOutput slots
-  key_measurements:
-    range: MeasurementsSeries
-    required: true
-    multivalued: true
-    inlined: true
-    inlined_as_list: true
   intensity_profiles:
     range: Table
     description: >-
@@ -397,11 +399,6 @@ slots:
     multivalued: false
 
   # Various slots
-  comment:
-    range: Comment
-    description: A human readable comment
-    required: false
-    multivalued: false
   comment_collection:
     range: Comment
     description: A collection of comments
