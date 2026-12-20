@@ -11,6 +11,7 @@ prefixes:
 
 imports:
   - linkml:types
+  - limi
 #  - qudt
 
 default_range: string
