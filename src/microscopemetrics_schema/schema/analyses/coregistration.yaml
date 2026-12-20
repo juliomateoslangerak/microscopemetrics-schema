@@ -48,7 +48,7 @@ classes:
     is_a: MetricsInputParameters
     description: >-
       Input parameters for coregistration measurements.
-        attributes:
+    attributes:
       reference_channel_nr:
         range: integer
         description: >-
