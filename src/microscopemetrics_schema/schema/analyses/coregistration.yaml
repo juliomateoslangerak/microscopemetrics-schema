@@ -77,7 +77,6 @@ classes:
     is_a: MetricsOutput
     description: >-
       Output data for coregistration measurements.
-    attributes:
     slots:
       - analyzed_bead_centers
       - considered_bead_centers_lateral_edge
@@ -86,16 +85,12 @@ classes:
       - considered_bead_centers_outlier
       - bead_properties
       - image_properties
-    slot_usage:
-      key_measurements:
-        range: CoRegistrationKeyMeasurement
 
-  CoRegistrationKeyMeasurement:
+  CoRegistrationMeasurement:
     is_a: MeasurementsSeries
     mixins:
       - HasChannel
     description: >-
-      Key measurements for coregistration measurements.
     slots:
       - total_bead_count
       - considered_valid_count
@@ -125,6 +120,7 @@ classes:
       - distance_median_micron_3d
       - distance_std_micron_3d
       - rotation_z_mean
+      Measurement series for coregistration measurements related to the channel.
 
 
 slots:
