@@ -4,8 +4,7 @@ prefixes:
   linkml: https://w3id.org/linkml/
   isa: https://isa-specs.readthedocs.io/en/latest/isamodel.html#
   schema: http://schema.org/
-  ome: https://www.openmicroscopy.org/Schemas/Documentation/Generated/OME-2016-06/ome.html#
-  ORCID: https://orcid.org/
+  ORCID: http://identifiers.org/orcid/
   wiki: https://en.wikipedia.org/wiki/
   qudt: http://qudt.org/schema/qudt/
 
