@@ -97,8 +97,6 @@ classes:
     description: >-
       Key measurements for coregistration measurements.
     slots:
-      - reference_channel_name
-      - reference_channel_nr
       - total_bead_count
       - considered_valid_count
       - considered_self_proximity_count
