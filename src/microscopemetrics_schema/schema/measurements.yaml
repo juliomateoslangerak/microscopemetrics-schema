@@ -32,7 +32,6 @@ classes:
   Measurement:
     description: >-
       A derived measurement taken in a metrics dataset
-    abstract: true
     attributes:
       value:
         range: float
