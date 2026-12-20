@@ -46,6 +46,8 @@ classes:
 
   CoRegistrationInputParameters:
     is_a: MetricsInputParameters
+    description: >-
+      Input parameters for coregistration measurements.
     slots:
       - reference_channel_nr
       - bit_depth
