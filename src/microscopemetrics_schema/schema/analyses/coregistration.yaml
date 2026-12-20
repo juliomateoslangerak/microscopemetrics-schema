@@ -66,11 +66,11 @@ classes:
     slots:
       - bit_depth
       - saturation_threshold
+      - snr_threshold
       - min_lateral_distance_px
       - min_axial_distance_px
       - sigma_min
       - sigma_max
-      - snr_threshold
       - fitting_gaussian_r2_threshold
 
   CoRegistrationOutput:
