@@ -20,6 +20,13 @@ classes:
     description: >-
       A series of Measurements sharing the same conditional origin
     abstract: true
+    attributes:
+      measurements:
+        range: Measurement
+        description: >-
+          A series of Measurements sharing the same conditional origin
+        multivalued: true
+        required: true
 
   Measurement:
     description: >-
