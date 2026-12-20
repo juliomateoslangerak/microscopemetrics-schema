@@ -73,14 +73,44 @@ classes:
   PowerMeasurement:
     description: >-
       A single power measurement for a light source.
+    attributes:
+      measurement_datetime:
+        range: datetime
+        description: >-
+          The datetime of the measurement.
+        required: true
+        multivalued: false
+      light_source_id:
+        range: string
+        description: >-
+          The id of the light source under investigation.
+        multivalued: false
+      power_meter_id:
+        range: string
+        description: >-
+          The id of the power meter used to measure the power.
+        multivalued: false
+      power_set_point:
+        range: float
+        description: >-
+          The power set point as a fraction of the nominal power of the light source.
+        multivalued: false
+        minimum_value: 0.0
+        maximum_value: 1.0
+      power_mw:
+        range: float
+        description: >-
+          The power measured in milliwatts.
+        multivalued: false
+        minimum_value: 0.0
+      integration_time_seconds:
+        range: float
+        description: >-
+          The integration time in seconds.
+        multivalued: false
+        minimum_value: 0.0
     slots:
-      - measurement_datetime
-      - light_source
-      - power_meter
       - measuring_location
-      - power_set_point
-      - power_mw
-      - integration_time_seconds
 
   LightSource:
     is_a: Device
@@ -245,45 +275,11 @@ classes:
       The long term stability of the light source
 
 slots:
-  # Input data
-  measurement_datetime:
-    range: datetime
-    description: >-
-      The datetime of the measurement.
-    required: true
-    multivalued: false
-
-  # TODO: We have to redefine which slots are required. Change KeyMeasurement to a list ot KeyMeasurement more than a collection of lists
-  light_source:
-    range: LightSource
-    description: >-
-      The light source under investigation.
-    multivalued: false
   measuring_location:
     range: MeasuringLocationEnum
     description: >-
       The location at which the measurement was taken.
     required: false
-    multivalued: false
-  power_meter:
-    range: PowerMeter
-    description: >-
-      The power meter used to measure the power.
-    multivalued: false
-  power_set_point:
-    range: float
-    description: >-
-      The power set point as a fraction of the nominal power of the light source.
-    multivalued: false
-  power_mw:
-    range: float
-    description: >-
-      The power measured in milliwatts.
-    multivalued: false
-  integration_time_seconds:
-    range: float
-    description: >-
-      The integration time in seconds.
     multivalued: false
 
   # Input parameters
