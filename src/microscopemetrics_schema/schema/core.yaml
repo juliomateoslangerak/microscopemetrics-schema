@@ -287,15 +287,6 @@ classes:
 
 
 slots:
-  # Microscope slots
-  comments:
-    range: Comment
-    description: A list of comments linked to the microscope
-    required: false
-    multivalued: true
-
-  # MetricsDataset slots
-
   # MetricsOutput slots
   intensity_profiles:
     range: Table
