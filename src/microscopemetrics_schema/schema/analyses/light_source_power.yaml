@@ -41,7 +41,6 @@ classes:
         inlined: true
         inlined_as_list: true
 
-
   LightSourcePowerInputParameters:
     is_a: MetricsInputParameters
     description: >-
@@ -80,16 +79,18 @@ classes:
           The datetime of the measurement.
         required: true
         multivalued: false
-      light_source_id:
-        range: string
+      light_source:
+        range: LightSource
         description: >-
           The id of the light source under investigation.
         multivalued: false
-      power_meter_id:
+        inlined: false
+      power_meter:
         range: string
         description: >-
           The id of the power meter used to measure the power.
         multivalued: false
+        inlined: false
       power_set_point:
         range: float
         description: >-
@@ -122,17 +123,11 @@ classes:
         description: >-
           The wavelength of the light source in nanometers.
         multivalued: false
-    slot_usage:
-      name:
-        identifier: true
 
   PowerMeter:
     is_a: Instrument
     description: >-
       A power meter used to measure the power of a light source.
-    slot_usage:
-      name:
-        identifier: true
 
   NrOfMeasurements:
     is_a: Measurement

@@ -29,7 +29,7 @@ classes:
       name:
         range: string
         description: The human readable name of an entity
-        required: false
+        key: true
         multivalued: false
       description:
         range: string
