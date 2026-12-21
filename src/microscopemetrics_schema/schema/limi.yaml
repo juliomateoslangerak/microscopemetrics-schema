@@ -445,15 +445,9 @@ classes:
   Point:
     is_a: Shape
     description: A point as defined by x and y coordinates
-    attributes:
-      x_coord:
-        range: SpaceCoordinate
-        description: The x coordinate of the point
-        required: true
-      y_coord:
-        range: SpaceCoordinate
-        description: The y coordinate of the point
-        required: true
+    slots:
+      - x_coord
+      - y_coord
 
   Line:
     is_a: Shape
@@ -483,44 +477,20 @@ classes:
   Rectangle:
     is_a: Shape
     description: A rectangle as defined by x, y coordinates and width, height
-    attributes:
-      x_coord:
-        range: SpaceCoordinate
-        description: The x coordinate of the rectangle
-        required: true
-      y_coord:
-        range: SpaceCoordinate
-        description: The y coordinate of the rectangle
-        required: true
-      width:
-        range: float
-        description: The width of the rectangle
-        required: true
-      height:
-        range: float
-        description: The height of the rectangle
-        required: true
+    slots:
+      - x_coord
+      - y_coord
+      - width
+      - height
 
   Ellipse:
     is_a: Shape
     description: An ellipse as defined by x, y coordinates and x and y radii
-    attributes:
-      x_coord:
-        range: SpaceCoordinate
-        description: The x coordinate of the ellipse
-        required: true
-      y_coord:
-        range: SpaceCoordinate
-        description: The y coordinate of the ellipse
-        required: true
-      width:
-        range: float
-        description: The width of the ellipse
-        required: true
-      height:
-        range: float
-        description: The height of the ellipse
-        required: true
+    slots:
+      - x_coord
+      - y_coord
+      - width
+      - height
 
   Polygon:
     is_a: Shape
@@ -541,32 +511,26 @@ classes:
 
   Vertex:
     description: A vertex as defined by x and y coordinates
-    attributes:
-      x_coord:
-        range: SpaceCoordinate
-        description: The x coordinate of the vertex
-        required: true
-      y_coord:
-        range: SpaceCoordinate
-        description: The y coordinate of the vertex
-        required: true
+    slots:
+      - x_coord
+      - y_coord
 
   Mask: # review for arrays
     is_a: Shape
     description: A mask as defined by a boolean image
+    slots:
+      - x_coord
+      - y_coord
     attributes:
-      x_coord:
-        range: integer
-        description: The x coordinate of the mask
-        required: true
-      y_coord:
-        range: integer
-        description: The y coordinate of the mask
-        required: true
       mask:
         range: ImageMask
         description: The mask image
         multivalued: false
+    slot_usage:
+      x_coord:
+        range: integer
+      y_coord:
+        range: integer
 
   Color:
     description: A color as defined by RGB values and an optional alpha value
@@ -603,6 +567,25 @@ classes:
         multivalued: false
         minimum_value: 0
         maximum_value: 255
+
+
+slots:
+  x_coord:
+    range: SpaceCoordinate
+    description: The x coordinate of a shape
+    required: true
+  y_coord:
+    range: SpaceCoordinate
+    description: The y coordinate of a shape
+    required: true
+  width:
+    range: float
+    description: The width of a shape
+    required: true
+  height:
+    range: float
+    description: The height of a shape
+    required: true
 
 
 enums:

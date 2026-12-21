@@ -32,12 +32,6 @@ classes:
     description: >-
       A derived measurement taken in a metrics dataset
     attributes:
-      value:
-        range: float
-        multivalued: false
-        description: >-
-          The literal value of the measurement
-        required: true
       error:
         range: float
         multivalued: false
@@ -59,6 +53,8 @@ classes:
         description: >-
           Method used to aggregate the measurements
         required: false
+      slots:
+        - value
 
   HasImage:
     mixin: true
@@ -121,6 +117,15 @@ classes:
         range: Device
         description: Device measured by measurement_device
         required: true
+
+
+slots:
+  value:
+    range: float
+    multivalued: false
+    description: >-
+      The literal value of the measurement
+    required: true
 
 
 enums:

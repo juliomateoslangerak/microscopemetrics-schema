@@ -112,39 +112,23 @@ classes:
         required: true
         ifabsent: bool(false)
         multivalued: false
-      input_data:
-        range: MetricsInputData
-        description: The input data for the analysis
-        required: true
-        multivalued: false
-      output:
-        abstract: true
-        range: MetricsOutput
-        description: The output of the analysis
-        required: false
-        multivalued: false
+    slots:
+      - input_data
+      - output
 
   HasSampleMixin:
     mixin: true
     description: >-
       A mixin for objects that have a sample.
-    attributes:
-      sample:
-        range: Sample
-        description: The physical sample that was imaged
-        required: false
-        multivalued: false
+    slots:
+      - sample
 
   HasInputParametersMixin:
     mixin: true
     description: >-
       A mixin for objects that have input parameters.
-    attributes:
-      input_parameters:
-        range: MetricsInputParameters
-        description: The input parameters for the analysis
-        required: false
-        multivalued: false
+    slots:
+      - input_parameters
 
   MetricsInputData:
     description: An abstract class for analysis input data
@@ -287,6 +271,29 @@ classes:
 
 
 slots:
+  # MetricsDataset slots
+  input_data:
+    range: MetaObject
+    description: The input data for the analysis
+    required: true
+    multivalued: false
+  output:
+    abstract: true
+    range: MetaObject
+    description: The output of the analysis
+    required: false
+    multivalued: false
+  input_parameters:
+    range: MetaObject
+    description: The input parameters for the analysis
+    required: false
+    multivalued: false
+  sample:
+    range: Sample
+    description: The physical sample that was imaged
+    required: false
+    multivalued: false
+
   # MetricsOutput slots
   intensity_profiles:
     range: Table
