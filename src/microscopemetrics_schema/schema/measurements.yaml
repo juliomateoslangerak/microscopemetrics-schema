@@ -53,8 +53,8 @@ classes:
         description: >-
           Method used to aggregate the measurements
         required: false
-      slots:
-        - value
+    slots:
+      - value
 
   HasImage:
     mixin: true
