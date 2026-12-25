@@ -1,4 +1,4 @@
-import string
+from datetime import datetime, timedelta
 from hypothesis import strategies as st
 
 from ..datamodel import microscopemetrics_schema as mm_schema
@@ -11,7 +11,7 @@ def st_mm_data_reference(
     data_uri=st.uuids(),
     omero_host=st.from_regex(r"omero[0-9]{1,2}.example.org", fullmatch=True),
     omero_port=st.integers(min_value=4063, max_value=4064),
-    omero_object_type=st.sampled_from(["IMAGE", "DATASET", "PROJECT"]),
+    omero_object_type=st.sampled_from(["image", "dataset", "project"]),
     omero_object_id=st.integers(min_value=1),
 ) -> mm_schema.DataReference:
     return mm_schema.DataReference(
@@ -45,7 +45,7 @@ def st_mm_metrics_object(
 def st_mm_microscope(
     draw,
     metrics_object=st_mm_metrics_object(),
-    microscope_type=st.sampled_from(["WIDEFIELD", "CONFOCAL", "STED", "SIM3D", "OTHER"]),
+    microscope_type=st.sampled_from(["widefield", "confocal", "sted", "sim_3d", "other"]),
     manufacturer=st.text(
         alphabet=st.characters(codec="latin-1"), min_size=1, max_size=32
     ),
@@ -121,28 +121,30 @@ def st_mm_sample(
     ),
     preparation_protocol=st_mm_protocol(),
     preparation_datetime=st.datetimes(),
-    manufacturer=st.text(min_size=1, max_size=32),
 ) -> mm_schema.Sample:
     return mm_schema.Sample(
         name=draw(name),
         description=draw(description),
         preparation_protocol=draw(preparation_protocol),
         preparation_datetime=draw(preparation_datetime),
-        manufacturer=draw(manufacturer),
     )
 
 
 @st.composite
 def st_mm_comment(
     draw,
+    name=st.text(
+        alphabet=st.characters(codec="latin-1"), min_size=1, max_size=32
+    ),
     comment_datetime=st.datetimes(),
     author=st_mm_experimenter(),
     text=st.text(
         alphabet=st.characters(codec="latin-1"), min_size=1, max_size=256
     ),
-    comment_type=st.sampled_from(["ACQUISITION", "PROCESSING", "OTHER"]),
+    comment_type=st.sampled_from(["acuisition", "processing", "other"]),
 ) -> mm_schema.Comment:
     return mm_schema.Comment(
+        name=draw(name),
         comment_datetime=draw(comment_datetime),
         author=draw(author),
         comment_type=draw(comment_type),
@@ -165,14 +167,14 @@ def st_mm_input_parameters(
     return mm_schema.MetricsInputParameters(**draw(input))
 
 
+
+
 @st.composite
-def st_mm_key_measurement(
+def st_mm_measurement(
     draw,
-    measurements=st.dictionaries(
-        keys=st.text(alphabet=string.ascii_letters, min_size=1, max_size=10), values=st.floats(), min_size=1, max_size=3
-    )
-):
-    return mm_schema.KeyMeasurement(**draw(measurements))
+    value=st.floats(min_value=0.0, max_value=1.0),
+) -> mm_schema.Measurement:
+    return mm_schema.Measurement(value=draw(value))
 
 
 @st.composite
@@ -183,7 +185,7 @@ def st_mm_output(
     processing_entity=st.just("MicroscopeMetricsAnalysis"),
     processing_datetime=st.datetimes(),
     processing_log=st.text(),
-    key_measurements=st.lists(st_mm_key_measurement(), min_size=1, max_size=5),
+    measurements=st.just([]),
     warnings=st.lists(st.text(), max_size=5),
     errors=st.lists(st.text(), max_size=5),
     comment=st_mm_comment(),
@@ -194,7 +196,7 @@ def st_mm_output(
         processing_entity=draw(processing_entity),
         processing_datetime=draw(processing_datetime),
         processing_log=draw(processing_log),
-        key_measurements=draw(key_measurements),
+        measurements=draw(measurements),
         warnings=draw(warnings),
         errors=draw(errors),
         comment=draw(comment),
@@ -208,7 +210,8 @@ def st_mm_dataset(
     metrics_object=st_mm_metrics_object(),
     microscope=st_mm_microscope(),
     experimenter=st_mm_experimenter(),
-    acquisition_datetime=st.datetimes(),
+    acquisition_start_datetime=st.datetimes(min_value=datetime(2000, 1, 1), max_value=datetime(2020, 1, 1)),
+    acquisition_delta_hours=st.integers(min_value=1, max_value=48),
     processed=st.booleans(),
     input_data=st_mm_input_data(),
     output=st_mm_output(),
@@ -216,6 +219,8 @@ def st_mm_dataset(
 ) -> mm_schema.MetricsDataset:
     metrics_object = draw(metrics_object)
     processed = draw(processed)
+    start_datetime = draw(acquisition_start_datetime)
+    end_datetime = start_datetime + timedelta(hours=draw(acquisition_delta_hours))
     output = draw(output) if processed else None
 
     if target_class is None:
@@ -225,7 +230,8 @@ def st_mm_dataset(
             data_reference=metrics_object.data_reference,
             microscope=draw(microscope),
             experimenter=draw(experimenter),
-            acquisition_datetime=draw(acquisition_datetime),
+            acquisition_start_datetime=start_datetime,
+            acquisition_end_datetime=end_datetime,
             processed=processed,
             input_data=draw(input_data),
             output=output,
@@ -237,7 +243,8 @@ def st_mm_dataset(
             data_reference=metrics_object.data_reference,
             microscope=draw(microscope),
             experimenter=draw(experimenter),
-            acquisition_datetime=draw(acquisition_datetime),
+            acquisition_start_datetime=start_datetime,
+            acquisition_end_datetime=end_datetime,
             processed=processed,
             input_data=draw(input_data),
             output=output,
@@ -301,7 +308,7 @@ def st_mm_color(
     b=st.integers(min_value=0, max_value=255),
     alpha=st.integers(min_value=0, max_value=255),
 ) -> mm_schema.Color:
-    return mm_schema.Color(r=draw(r), g=draw(g), b=draw(b), alpha=draw(alpha))
+    return mm_schema.Color(r_value=draw(r), g_value=draw(g), b_value=draw(b), alpha_value=draw(alpha))
 
 
 @st.composite
@@ -311,26 +318,26 @@ def st_mm_point(
         alphabet=st.characters(codec="latin-1"), min_size=1, max_size=32
     ),
     description=st.text(alphabet=st.characters(codec="latin-1"), min_size=1, max_size=256),
-    z=st.floats(min_value=0.0, max_value=30.0),
-    c=st.integers(min_value=0, max_value=5),
-    t=st.integers(min_value=0, max_value=5),
+    z_coord=st.floats(min_value=0.0, max_value=30.0),
+    c_coord=st.integers(min_value=0, max_value=5),
+    t_coord=st.integers(min_value=0, max_value=5),
     fill_color=st_mm_color(),
     stroke_color=st_mm_color(),
     stroke_width=st.integers(min_value=1, max_value=5),
-    x=st.floats(min_value=0.0, max_value=1024.0),
-    y=st.floats(min_value=0.0, max_value=1024.0),
+    x_coord=st.floats(min_value=0.0, max_value=1024.0),
+    y_coord=st.floats(min_value=0.0, max_value=1024.0),
 ) -> mm_schema.Point:
     return mm_schema.Point(
         name=draw(name),
         description=draw(description),
-        z=draw(z),
-        c=draw(c),
-        t=draw(t),
+        z_coord=mm_schema.SpaceCoordinate(draw(z_coord)),
+        c_coord=mm_schema.ChannelCoordinate(draw(c_coord)),
+        t_coord=mm_schema.TimeCoordinate(draw(t_coord)),
         fill_color=draw(fill_color),
         stroke_color=draw(stroke_color),
         stroke_width=draw(stroke_width),
-        x=draw(x),
-        y=draw(y),
+        x_coord=mm_schema.SpaceCoordinate(draw(x_coord)),
+        y_coord=mm_schema.SpaceCoordinate(draw(y_coord)),
     )
 
 
@@ -341,9 +348,9 @@ def st_mm_line(
         alphabet=st.characters(codec="latin-1"), min_size=1, max_size=32
     ),
     description=st.text(alphabet=st.characters(codec="latin-1"), min_size=1, max_size=256),
-    z=st.floats(min_value=0.0, max_value=30.0),
-    c=st.integers(min_value=0, max_value=5),
-    t=st.integers(min_value=0, max_value=5),
+    z_coord=st.floats(min_value=0.0, max_value=30.0),
+    c_coord=st.integers(min_value=0, max_value=5),
+    t_coord=st.integers(min_value=0, max_value=5),
     fill_color=st_mm_color(),
     stroke_color=st_mm_color(),
     stroke_width=st.integers(min_value=1, max_value=5),
@@ -355,16 +362,16 @@ def st_mm_line(
     return mm_schema.Line(
         name=draw(name),
         description=draw(description),
-        z=draw(z),
-        c=draw(c),
-        t=draw(t),
+        z_coord=mm_schema.SpaceCoordinate(draw(z_coord)),
+        c_coord=mm_schema.ChannelCoordinate(draw(c_coord)),
+        t_coord=mm_schema.TimeCoordinate(draw(t_coord)),
         fill_color=draw(fill_color),
         stroke_color=draw(stroke_color),
         stroke_width=draw(stroke_width),
-        x1=draw(x1),
-        y1=draw(y1),
-        x2=draw(x2),
-        y2=draw(y2),
+        x1_coord=mm_schema.SpaceCoordinate(draw(x1)),
+        y1_coord=mm_schema.SpaceCoordinate(draw(y1)),
+        x2_coord=mm_schema.SpaceCoordinate(draw(x2)),
+        y2_coord=mm_schema.SpaceCoordinate(draw(y2)),
     )
 
 
@@ -375,30 +382,30 @@ def st_mm_rectangle(
         alphabet=st.characters(codec="latin-1"), min_size=1, max_size=32
     ),
     description=st.text(alphabet=st.characters(codec="latin-1"), min_size=1, max_size=256),
-    z=st.floats(min_value=0.0, max_value=30.0),
-    c=st.integers(min_value=0, max_value=5),
-    t=st.integers(min_value=0, max_value=5),
+    z_coord=st.floats(min_value=0.0, max_value=30.0),
+    c_coord=st.integers(min_value=0, max_value=5),
+    t_coord=st.integers(min_value=0, max_value=5),
     fill_color=st_mm_color(),
     stroke_color=st_mm_color(),
     stroke_width=st.integers(min_value=1, max_value=5),
-    x=st.floats(min_value=0.0, max_value=1024.0),
-    y=st.floats(min_value=0.0, max_value=1024.0),
-    w=st.floats(min_value=0.0, max_value=1024.0),
-    h=st.floats(min_value=0.0, max_value=1024.0),
+    x_coord=st.floats(min_value=0.0, max_value=1024.0),
+    y_coord=st.floats(min_value=0.0, max_value=1024.0),
+    width=st.floats(min_value=0.0, max_value=1024.0),
+    height=st.floats(min_value=0.0, max_value=1024.0),
 ) -> mm_schema.Rectangle:
     return mm_schema.Rectangle(
         name=draw(name),
         description=draw(description),
-        z=draw(z),
-        c=draw(c),
-        t=draw(t),
+        z_coord=mm_schema.SpaceCoordinate(draw(z_coord)),
+        c_coord=mm_schema.ChannelCoordinate(draw(c_coord)),
+        t_coord=mm_schema.TimeCoordinate(draw(t_coord)),
         fill_color=draw(fill_color),
         stroke_color=draw(stroke_color),
         stroke_width=draw(stroke_width),
-        x=draw(x),
-        y=draw(y),
-        w=draw(w),
-        h=draw(h),
+        x_coord=mm_schema.SpaceCoordinate(draw(x_coord)),
+        y_coord=mm_schema.SpaceCoordinate(draw(y_coord)),
+        width=draw(width),
+        height=draw(height),
     )
 
 
@@ -409,40 +416,40 @@ def st_mm_ellipse(
         alphabet=st.characters(codec="latin-1"), min_size=1, max_size=32
     ),
     description=st.text(alphabet=st.characters(codec="latin-1"), min_size=1, max_size=256),
-    z=st.floats(min_value=0.0, max_value=30.0),
-    c=st.integers(min_value=0, max_value=5),
-    t=st.integers(min_value=0, max_value=5),
+    z_coord=st.floats(min_value=0.0, max_value=30.0),
+    c_coord=st.integers(min_value=0, max_value=5),
+    t_coord=st.integers(min_value=0, max_value=5),
     fill_color=st_mm_color(),
     stroke_color=st_mm_color(),
     stroke_width=st.integers(min_value=1, max_value=5),
-    x=st.floats(min_value=0.0, max_value=1024.0),
-    y=st.floats(min_value=0.0, max_value=1024.0),
-    w=st.floats(min_value=0.0, max_value=1024.0),
-    h=st.floats(min_value=0.0, max_value=1024.0),
+    x_coord=st.floats(min_value=0.0, max_value=1024.0),
+    y_coord=st.floats(min_value=0.0, max_value=1024.0),
+    width=st.floats(min_value=0.0, max_value=1024.0),
+    height=st.floats(min_value=0.0, max_value=1024.0),
 ) -> mm_schema.Ellipse:
     return mm_schema.Ellipse(
         name=draw(name),
         description=draw(description),
-        z=draw(z),
-        c=draw(c),
-        t=draw(t),
+        z_coord=mm_schema.SpaceCoordinate(draw(z_coord)),
+        c_coord=mm_schema.ChannelCoordinate(draw(c_coord)),
+        t_coord=mm_schema.TimeCoordinate(draw(t_coord)),
         fill_color=draw(fill_color),
         stroke_color=draw(stroke_color),
         stroke_width=draw(stroke_width),
-        x=draw(x),
-        y=draw(y),
-        w=draw(w),
-        h=draw(h),
+        x_coord=mm_schema.SpaceCoordinate(draw(x_coord)),
+        y_coord=mm_schema.SpaceCoordinate(draw(y_coord)),
+        width=draw(width),
+        height=draw(height),
     )
 
 
 @st.composite
 def st_mm_vertex(
     draw,
-    x=st.floats(min_value=0.0, max_value=1024.0),
-    y=st.floats(min_value=0.0, max_value=1024.0),
+    x_coord=st.floats(min_value=0.0, max_value=1024.0),
+    y_coord=st.floats(min_value=0.0, max_value=1024.0),
 ) -> mm_schema.Vertex:
-    return mm_schema.Vertex(x=draw(x), y=draw(y))
+    return mm_schema.Vertex(x_coord=mm_schema.SpaceCoordinate(draw(x_coord)), y_coord=mm_schema.SpaceCoordinate(draw(y_coord)))
 
 
 @st.composite
@@ -452,9 +459,9 @@ def st_mm_polygon(
         alphabet=st.characters(codec="latin-1"), min_size=1, max_size=32
     ),
     description=st.text(alphabet=st.characters(codec="latin-1"), min_size=1, max_size=256),
-    z=st.floats(min_value=0.0, max_value=30.0),
-    c=st.integers(min_value=0, max_value=5),
-    t=st.integers(min_value=0, max_value=5),
+    z_coord=st.floats(min_value=0.0, max_value=30.0),
+    c_coord=st.integers(min_value=0, max_value=5),
+    t_coord=st.integers(min_value=0, max_value=5),
     fill_color=st_mm_color(),
     stroke_color=st_mm_color(),
     stroke_width=st.integers(min_value=1, max_value=5),
@@ -466,9 +473,9 @@ def st_mm_polygon(
     return mm_schema.Polygon(
         name=draw(name),
         description=draw(description),
-        z=draw(z),
-        c=draw(c),
-        t=draw(t),
+        z_coord=mm_schema.SpaceCoordinate(draw(z_coord)),
+        c_coord=mm_schema.ChannelCoordinate(draw(c_coord)),
+        t_coord=mm_schema.TimeCoordinate(draw(t_coord)),
         fill_color=draw(fill_color),
         stroke_color=draw(stroke_color),
         stroke_width=draw(stroke_width),
@@ -484,9 +491,9 @@ def st_mm_shape(
         alphabet=st.characters(codec="latin-1"), min_size=1, max_size=32
     ),
     description=st.text(alphabet=st.characters(codec="latin-1"), min_size=1, max_size=256),
-    z=st.floats(min_value=0.0, max_value=30.0),
-    c=st.integers(min_value=0, max_value=5),
-    t=st.integers(min_value=0, max_value=5),
+    z_coord=st.floats(min_value=0.0, max_value=30.0),
+    c_coord=st.integers(min_value=0, max_value=5),
+    t_coord=st.integers(min_value=0, max_value=5),
     fill_color=st_mm_color(),
     stroke_color=st_mm_color(),
     stroke_width=st.integers(min_value=1, max_value=5),
@@ -494,9 +501,9 @@ def st_mm_shape(
     params = {
         "name": name,
         "description": description,
-        "z": z,
-        "c": c,
-        "t": t,
+        "z_coord": z_coord,
+        "c_coord": c_coord,
+        "t_coord": t_coord,
         "fill_color": fill_color,
         "stroke_color": stroke_color,
         "stroke_width": stroke_width,

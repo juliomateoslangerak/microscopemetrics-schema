@@ -340,7 +340,7 @@ class HasSampleMixin(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/core',
          'mixin': True})
 
-    sample: Optional[Sample] = Field(default=None, description="""The physical sample that was imaged""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasSampleMixin']} })
+    sample: Optional[str] = Field(default=None, description="""The physical sample that was imaged""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasSampleMixin']} })
 
 
 class HasInputParametersMixin(ConfiguredBaseModel):
@@ -350,7 +350,7 @@ class HasInputParametersMixin(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/core',
          'mixin': True})
 
-    input_parameters: Optional[MetricsInputParameters] = Field(default=None, description="""The input parameters for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasInputParametersMixin']} })
+    input_parameters: Optional[Any] = Field(default=None, description="""The input parameters for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasInputParametersMixin']} })
 
 
 class MetricsInputData(ConfiguredBaseModel):
@@ -390,7 +390,7 @@ class MetricsOutput(ConfiguredBaseModel):
     validated: bool = Field(default=False, description="""Has the dataset been validated by a human""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput'], 'ifabsent': 'bool(false)'} })
     validation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime of the validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     measurements: Optional[list[MeasurementsSeries]] = Field(default=None, description="""The measurement results of the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput', 'MeasurementsSeries']} })
-    comment: Optional[Comment] = Field(default=None, description="""A human readable comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
+    comment: Optional[str] = Field(default=None, description="""A human readable comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
 
 
 class CentersOfMass(ConfiguredBaseModel):
@@ -440,7 +440,7 @@ class ProfilesIntensity(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/core',
          'mixin': True})
 
-    intensity_profiles_table: Optional[Table] = Field(default=None, description="""Linked table of profiles""", json_schema_extra = { "linkml_meta": {'domain_of': ['ProfilesIntensity']} })
+    intensity_profiles_table: Optional[str] = Field(default=None, description="""Linked table of profiles""", json_schema_extra = { "linkml_meta": {'domain_of': ['ProfilesIntensity']} })
 
 
 class RoiMeasurements(ConfiguredBaseModel):
@@ -450,7 +450,7 @@ class RoiMeasurements(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/core',
          'mixin': True})
 
-    measurements_table: Optional[Table] = Field(default=None, description="""Linked table of measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['RoiMeasurements']} })
+    measurements_table: Optional[str] = Field(default=None, description="""Linked table of measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['RoiMeasurements']} })
 
 
 class MeasurementsSeries(ConfiguredBaseModel):
@@ -510,7 +510,7 @@ class HasMeasuringInstrument(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/measurements',
          'mixin': True})
 
-    measuring_instrument: Instrument = Field(default=..., description="""Instrument used to take the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasMeasuringInstrument']} })
+    measuring_instrument: str = Field(default=..., description="""Instrument used to take the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasMeasuringInstrument']} })
 
 
 class HasMeasuredDevice(ConfiguredBaseModel):
@@ -520,7 +520,7 @@ class HasMeasuredDevice(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/measurements',
          'mixin': True})
 
-    measured_device: Device = Field(default=..., description="""Device measured by measurement_device""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasMeasuredDevice']} })
+    measured_device: str = Field(default=..., description="""Device measured by measurement_device""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasMeasuredDevice']} })
 
 
 class FieldIlluminationInputData(MetricsInputData):
@@ -567,13 +567,13 @@ class FieldIlluminationOutput(MetricsOutput):
                                                'name': 'intensity_profiles'}}})
 
     intensity_profiles: Optional[list[Table]] = Field(default=None, description="""Intensity profiles for the field illumination analysis in the different directions""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationOutput', 'UserExperimentOutput']} })
-    roi_profiles: Optional[list[Roi]] = Field(default=None, description="""line ROIs used to compute the intensity profiles""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationOutput']} })
-    roi_corners: Optional[list[Roi]] = Field(default=None, description="""Rectangular ROIs used to compute the corner intensities. The sama ROI is assigned to multiple images.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationOutput']} })
-    roi_centers_of_mass: Optional[list[Roi]] = Field(default=None, description="""Point ROIs marking the center of mass of the area of maximum illumination. When the image is very flat, the 99 percentile is used instead. One point per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationOutput']} })
-    roi_centers_geometric: Optional[list[Roi]] = Field(default=None, description="""Point ROIs marking the geometric center of the area of maximum illumination. One point per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationOutput']} })
-    roi_centers_fitted: Optional[list[Roi]] = Field(default=None, description="""Point ROIs marking the fitted center of the area of maximum illumination. One point per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationOutput']} })
-    roi_centers_max_intensity: Optional[list[Roi]] = Field(default=None, description="""Point ROIs marking the maximum intensity of the area of maximum illumination. One point per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationOutput']} })
-    roi_center_region: Optional[list[Roi]] = Field(default=None, description="""Mask ROIs marking the area of maximum illumination. One mask per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationOutput']} })
+    roi_profiles: Optional[list[str]] = Field(default=None, description="""line ROIs used to compute the intensity profiles""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationOutput']} })
+    roi_corners: Optional[list[str]] = Field(default=None, description="""Rectangular ROIs used to compute the corner intensities. The sama ROI is assigned to multiple images.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationOutput']} })
+    roi_centers_of_mass: Optional[list[str]] = Field(default=None, description="""Point ROIs marking the center of mass of the area of maximum illumination. When the image is very flat, the 99 percentile is used instead. One point per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationOutput']} })
+    roi_centers_geometric: Optional[list[str]] = Field(default=None, description="""Point ROIs marking the geometric center of the area of maximum illumination. One point per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationOutput']} })
+    roi_centers_fitted: Optional[list[str]] = Field(default=None, description="""Point ROIs marking the fitted center of the area of maximum illumination. One point per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationOutput']} })
+    roi_centers_max_intensity: Optional[list[str]] = Field(default=None, description="""Point ROIs marking the maximum intensity of the area of maximum illumination. One point per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationOutput']} })
+    roi_center_region: Optional[list[str]] = Field(default=None, description="""Mask ROIs marking the area of maximum illumination. One mask per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FieldIlluminationOutput']} })
     processing_application: list[str] = Field(default=..., description="""The application used to process the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     processing_version: list[str] = Field(default=..., description="""The version of the application used to process the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     processing_entity: Optional[list[str]] = Field(default=None, description="""The entity that processed the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
@@ -584,7 +584,7 @@ class FieldIlluminationOutput(MetricsOutput):
     validated: bool = Field(default=False, description="""Has the dataset been validated by a human""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput'], 'ifabsent': 'bool(false)'} })
     validation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime of the validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     measurements: Optional[list[MeasurementsSeries]] = Field(default=None, description="""The measurement results of the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput', 'MeasurementsSeries']} })
-    comment: Optional[Comment] = Field(default=None, description="""A human readable comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
+    comment: Optional[str] = Field(default=None, description="""A human readable comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
 
 
 class FieldIlluminationMeasurements(HasChannel, MeasurementsSeries):
@@ -1455,7 +1455,7 @@ class PSFBeadsOutput(MetricsOutput):
     considered_bead_centers_self_proximity: Optional[list[Roi]] = Field(default=None, description="""The centers of the beads detected but considered as too close to another bead. Measurements on these bead not considered for the dataset analysis. One point will be provided per bead. One ROI per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsOutput', 'CoRegistrationOutput']} })
     considered_bead_centers_axial_edge: Optional[list[Roi]] = Field(default=None, description="""The centers of the beads detected but considered as too close to the top and or bottom of the image. Measurements on these bead not considered for the dataset analysis. One point will be provided per bead. One ROI per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsOutput', 'CoRegistrationOutput']} })
     considered_bead_centers_outlier: Optional[list[Roi]] = Field(default=None, description="""The centers of the beads detected but considered as being outliers. Intensity robust z-score over requested threshold. Measurements on these bead not considered for the dataset analysis. One point will be provided per bead. One ROI per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsOutput', 'CoRegistrationOutput']} })
-    bead_properties: Optional[Table] = Field(default=None, description="""Properties associated with the analysis of the beads.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsOutput', 'CoRegistrationOutput']} })
+    bead_properties: Optional[str] = Field(default=None, description="""Properties associated with the analysis of the beads.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsOutput', 'CoRegistrationOutput']} })
     considered_bead_centers_z_fit_airy_quality: Optional[list[Roi]] = Field(default=None, description="""The centers of the beads detected but considered as the airy fit quality in z was not good enough. coefficient of determination (R^2) (R^2) over requested threshold. Measurements in z for this bead not considered for the dataset analysis. One point will be provided per bead. One ROI per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsOutput']} })
     considered_bead_centers_y_fit_airy_quality: Optional[list[Roi]] = Field(default=None, description="""The centers of the beads detected but considered as the airy fit quality in y was not good enough. coefficient of determination (R^2) (R^2) over requested threshold. Measurements in y for this bead not considered for the dataset analysis. One point will be provided per bead. One ROI per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsOutput']} })
     considered_bead_centers_x_fit_airy_quality: Optional[list[Roi]] = Field(default=None, description="""The centers of the beads detected but considered as the airy fit quality in x was not good enough. coefficient of determination (R^2) (R^2) over requested threshold. Measurements in x for this bead not considered for the dataset analysis. One point will be provided per bead. One ROI per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsOutput']} })
@@ -1476,7 +1476,7 @@ class PSFBeadsOutput(MetricsOutput):
     validated: bool = Field(default=False, description="""Has the dataset been validated by a human""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput'], 'ifabsent': 'bool(false)'} })
     validation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime of the validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     measurements: Optional[list[MeasurementsSeries]] = Field(default=None, description="""The measurement results of the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput', 'MeasurementsSeries']} })
-    comment: Optional[Comment] = Field(default=None, description="""A human readable comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
+    comment: Optional[str] = Field(default=None, description="""A human readable comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
 
 
 class PSFBeadsMeasurement(HasChannel, MeasurementsSeries):
@@ -2592,8 +2592,8 @@ class CoRegistrationOutput(MetricsOutput):
     considered_bead_centers_self_proximity: Optional[list[Roi]] = Field(default=None, description="""The centers of the beads detected but considered as too close to another bead. Measurements on these bead not considered for the dataset analysis. One point will be provided per bead. One ROI per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsOutput', 'CoRegistrationOutput']} })
     considered_bead_centers_axial_edge: Optional[list[Roi]] = Field(default=None, description="""The centers of the beads detected but considered as too close to the top and or bottom of the image. Measurements on these bead not considered for the dataset analysis. One point will be provided per bead. One ROI per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsOutput', 'CoRegistrationOutput']} })
     considered_bead_centers_outlier: Optional[list[Roi]] = Field(default=None, description="""The centers of the beads detected but considered as being outliers. Intensity robust z-score over requested threshold. Measurements on these bead not considered for the dataset analysis. One point will be provided per bead. One ROI per channel.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsOutput', 'CoRegistrationOutput']} })
-    bead_properties: Optional[Table] = Field(default=None, description="""Properties associated with the analysis of the beads.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsOutput', 'CoRegistrationOutput']} })
-    image_properties: Optional[Table] = Field(default=None, description="""Properties associated with the analysis of the image.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CoRegistrationOutput', 'StageDriftOutput']} })
+    bead_properties: Optional[str] = Field(default=None, description="""Properties associated with the analysis of the beads.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PSFBeadsOutput', 'CoRegistrationOutput']} })
+    image_properties: Optional[str] = Field(default=None, description="""Properties associated with the analysis of the image.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CoRegistrationOutput', 'StageDriftOutput']} })
     processing_application: list[str] = Field(default=..., description="""The application used to process the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     processing_version: list[str] = Field(default=..., description="""The version of the application used to process the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     processing_entity: Optional[list[str]] = Field(default=None, description="""The entity that processed the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
@@ -2604,7 +2604,7 @@ class CoRegistrationOutput(MetricsOutput):
     validated: bool = Field(default=False, description="""Has the dataset been validated by a human""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput'], 'ifabsent': 'bool(false)'} })
     validation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime of the validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     measurements: Optional[list[MeasurementsSeries]] = Field(default=None, description="""The measurement results of the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput', 'MeasurementsSeries']} })
-    comment: Optional[Comment] = Field(default=None, description="""A human readable comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
+    comment: Optional[str] = Field(default=None, description="""A human readable comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
 
 
 class CoRegistrationMeasurement(HasChannel, MeasurementsSeries):
@@ -2661,7 +2661,7 @@ class LightSourcePowerOutput(MetricsOutput):
     validated: bool = Field(default=False, description="""Has the dataset been validated by a human""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput'], 'ifabsent': 'bool(false)'} })
     validation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime of the validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     measurements: Optional[list[MeasurementsSeries]] = Field(default=None, description="""The measurement results of the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput', 'MeasurementsSeries']} })
-    comment: Optional[Comment] = Field(default=None, description="""A human readable comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
+    comment: Optional[str] = Field(default=None, description="""A human readable comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
 
 
 class LightSourcePowerMeasurement(HasMeasuredDevice, HasMeasuringInstrument, MeasurementsSeries):
@@ -2672,8 +2672,8 @@ class LightSourcePowerMeasurement(HasMeasuredDevice, HasMeasuringInstrument, Mea
          'mixins': ['HasMeasuringInstrument', 'HasMeasuredDevice']})
 
     measuring_location: Optional[MeasuringLocationEnum] = Field(default=None, description="""The location at which the measurement was taken.""", json_schema_extra = { "linkml_meta": {'domain_of': ['LightSourcePowerMeasurement', 'PowerMeasurement']} })
-    measuring_instrument: Instrument = Field(default=..., description="""Instrument used to take the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasMeasuringInstrument']} })
-    measured_device: Device = Field(default=..., description="""Device measured by measurement_device""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasMeasuredDevice']} })
+    measuring_instrument: str = Field(default=..., description="""Instrument used to take the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasMeasuringInstrument']} })
+    measured_device: str = Field(default=..., description="""Device measured by measurement_device""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasMeasuredDevice']} })
     measurements: list[Measurement] = Field(default=..., description="""A series of Measurements sharing the same conditional origin""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput', 'MeasurementsSeries']} })
 
 
@@ -2685,8 +2685,8 @@ class PowerMeasurement(ConfiguredBaseModel):
 
     measuring_location: Optional[MeasuringLocationEnum] = Field(default=None, description="""The location at which the measurement was taken.""", json_schema_extra = { "linkml_meta": {'domain_of': ['LightSourcePowerMeasurement', 'PowerMeasurement']} })
     measurement_datetime: datetime  = Field(default=..., description="""The datetime of the measurement.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PowerMeasurement']} })
-    light_source_id: Optional[str] = Field(default=None, description="""The id of the light source under investigation.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PowerMeasurement']} })
-    power_meter_id: Optional[str] = Field(default=None, description="""The id of the power meter used to measure the power.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PowerMeasurement']} })
+    light_source: Optional[str] = Field(default=None, description="""The id of the light source under investigation.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PowerMeasurement']} })
+    power_meter: Optional[str] = Field(default=None, description="""The id of the power meter used to measure the power.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PowerMeasurement']} })
     power_set_point: Optional[float] = Field(default=None, description="""The power set point as a fraction of the nominal power of the light source.""", ge=0.0, le=1.0, json_schema_extra = { "linkml_meta": {'domain_of': ['PowerMeasurement']} })
     power_mw: Optional[float] = Field(default=None, description="""The power measured in milliwatts.""", ge=0.0, json_schema_extra = { "linkml_meta": {'domain_of': ['PowerMeasurement']} })
     integration_time_seconds: Optional[float] = Field(default=None, description="""The integration time in seconds.""", ge=0.0, json_schema_extra = { "linkml_meta": {'domain_of': ['PowerMeasurement']} })
@@ -3028,8 +3028,8 @@ class StageDriftInputData(MetricsInputData):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/stage_drift'})
 
-    beads_images: list[Image] = Field(default=..., description="""The images containing the beads. Time-lapses is required in 2 or 3D.""", json_schema_extra = { "linkml_meta": {'domain_of': ['StageDriftInputData']} })
-    analysis_rois: Optional[list[Roi]] = Field(default=None, description="""ROIs with a single rectangle delimiting the regions to use for analysis. If not provided the analysis will be performed on the whole image.""", json_schema_extra = { "linkml_meta": {'domain_of': ['StageDriftInputData']} })
+    beads_images: list[str] = Field(default=..., description="""The images containing the beads. Time-lapses is required in 2 or 3D.""", json_schema_extra = { "linkml_meta": {'domain_of': ['StageDriftInputData']} })
+    analysis_rois: Optional[list[str]] = Field(default=None, description="""ROIs with a single rectangle delimiting the regions to use for analysis. If not provided the analysis will be performed on the whole image.""", json_schema_extra = { "linkml_meta": {'domain_of': ['StageDriftInputData']} })
 
 
 class StageDriftInputParameters(MetricsInputParameters):
@@ -3065,8 +3065,8 @@ class StageDriftOutput(MetricsOutput):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/stage_drift'})
 
-    image_properties: Optional[Table] = Field(default=None, description="""Properties associated with the analysis of the image.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CoRegistrationOutput', 'StageDriftOutput']} })
-    mean_square_displacements: Optional[Table] = Field(default=None, description="""Table containing mean square displacement measurements across the multiple images.""", json_schema_extra = { "linkml_meta": {'domain_of': ['StageDriftOutput']} })
+    image_properties: Optional[str] = Field(default=None, description="""Properties associated with the analysis of the image.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CoRegistrationOutput', 'StageDriftOutput']} })
+    mean_square_displacements: Optional[str] = Field(default=None, description="""Table containing mean square displacement measurements across the multiple images.""", json_schema_extra = { "linkml_meta": {'domain_of': ['StageDriftOutput']} })
     processing_application: list[str] = Field(default=..., description="""The application used to process the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     processing_version: list[str] = Field(default=..., description="""The version of the application used to process the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     processing_entity: Optional[list[str]] = Field(default=None, description="""The entity that processed the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
@@ -3077,7 +3077,7 @@ class StageDriftOutput(MetricsOutput):
     validated: bool = Field(default=False, description="""Has the dataset been validated by a human""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput'], 'ifabsent': 'bool(false)'} })
     validation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime of the validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     measurements: Optional[list[MeasurementsSeries]] = Field(default=None, description="""The measurement results of the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput', 'MeasurementsSeries']} })
-    comment: Optional[Comment] = Field(default=None, description="""A human readable comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
+    comment: Optional[str] = Field(default=None, description="""A human readable comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
 
 
 class StageDriftMeasurement(MeasurementsSeries):
@@ -4105,7 +4105,7 @@ class UserExperimentOutput(MetricsOutput):
     validated: bool = Field(default=False, description="""Has the dataset been validated by a human""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput'], 'ifabsent': 'bool(false)'} })
     validation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime of the validation""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
     measurements: Optional[list[MeasurementsSeries]] = Field(default=None, description="""The measurement results of the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput', 'MeasurementsSeries']} })
-    comment: Optional[Comment] = Field(default=None, description="""A human readable comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
+    comment: Optional[str] = Field(default=None, description="""A human readable comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput']} })
 
 
 class UserExperimentMeasurement(HasChannel, MeasurementsSeries):
@@ -4162,7 +4162,7 @@ class NamedObject(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'abstract': True,
          'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/limi'})
 
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4208,7 +4208,7 @@ class MetricsObject(HasDataReference, NamedObject):
 
     data_reference: Optional[DataReference] = Field(default=None, description="""A reference to the data""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
     linked_references: Optional[list[DataReference]] = Field(default=None, description="""A list of linked references""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4219,12 +4219,12 @@ class Comment(MetricsObject):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/core'})
 
     comment_datetime: datetime  = Field(default=..., description="""The datetime to which the comment is referring""", json_schema_extra = { "linkml_meta": {'domain_of': ['Comment']} })
-    author: Optional[Experimenter] = Field(default=None, description="""The author of the comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['Comment']} })
+    author: Optional[str] = Field(default=None, description="""The author of the comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['Comment']} })
     comment_type: CommentTypesEnum = Field(default=..., description="""The type of the comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['Comment']} })
     text: str = Field(default=..., description="""The text of the comment""", json_schema_extra = { "linkml_meta": {'domain_of': ['Comment']} })
     data_reference: Optional[DataReference] = Field(default=None, description="""A reference to the data""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
     linked_references: Optional[list[DataReference]] = Field(default=None, description="""A list of linked references""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4237,7 +4237,7 @@ class MetricsDatasetCollection(MetricsObject):
     dataset_collection: Optional[list[MetricsDataset]] = Field(default=None, description="""The datasets of the collection""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDatasetCollection']} })
     data_reference: Optional[DataReference] = Field(default=None, description="""A reference to the data""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
     linked_references: Optional[list[DataReference]] = Field(default=None, description="""A list of linked references""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4251,7 +4251,7 @@ class HarmonizedMetricsDatasetCollection(MetricsDatasetCollection):
     dataset_collection: Optional[list[MetricsDataset]] = Field(default=None, description="""The datasets of the collection""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDatasetCollection']} })
     data_reference: Optional[DataReference] = Field(default=None, description="""A reference to the data""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
     linked_references: Optional[list[DataReference]] = Field(default=None, description="""A list of linked references""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4263,17 +4263,17 @@ class MetricsDataset(MetricsObject):
          'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/core',
          'tree_root': True})
 
-    microscope: Microscope = Field(default=..., description="""The microscope that was used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
-    experimenter: Optional[Experimenter] = Field(default=None, description="""The experimenter that performed the imaging experiment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
-    acquisition_protocol: Optional[Protocol] = Field(default=None, description="""The protocol used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    input_data: Any = Field(default=..., description="""The input data for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    output: Optional[Any] = Field(default=None, description="""The output of the analysis""", json_schema_extra = { "linkml_meta": {'abstract': True, 'domain_of': ['MetricsDataset']} })
+    microscope: str = Field(default=..., description="""The microscope that was used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    experimenter: Optional[str] = Field(default=None, description="""The experimenter that performed the imaging experiment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    acquisition_protocol: Optional[str] = Field(default=None, description="""The protocol used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
     acquisition_start_datetime: datetime  = Field(default=..., description="""The datetime of the acquisition start""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
     acquisition_end_datetime: datetime  = Field(default=..., description="""The datetime of the acquisition end""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
     processed: bool = Field(default=False, description="""Has the dataset been processed by microscope-metrics""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset'], 'ifabsent': 'bool(false)'} })
-    input_data: MetricsInputData = Field(default=..., description="""The input data for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
-    output: Optional[MetricsOutput] = Field(default=None, description="""The output of the analysis""", json_schema_extra = { "linkml_meta": {'abstract': True, 'domain_of': ['MetricsDataset']} })
     data_reference: Optional[DataReference] = Field(default=None, description="""A reference to the data""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
     linked_references: Optional[list[DataReference]] = Field(default=None, description="""A list of linked references""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4288,7 +4288,7 @@ class Table(MetricsObject):
     table_data: Optional[Any] = Field(default=None, description="""A non-required slot for non-serializable table data object""", json_schema_extra = { "linkml_meta": {'domain_of': ['Table']} })
     data_reference: Optional[DataReference] = Field(default=None, description="""A reference to the data""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
     linked_references: Optional[list[DataReference]] = Field(default=None, description="""A list of linked references""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4306,19 +4306,19 @@ class FieldIlluminationDataset(MetricsDataset, HasInputParametersMixin, HasSampl
                                    'range': 'FieldIlluminationOutput'},
                         'sample': {'name': 'sample', 'range': 'HomogeneousField'}}})
 
-    sample: Optional[HomogeneousField] = Field(default=None, description="""The physical sample that was imaged""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasSampleMixin']} })
+    sample: Optional[str] = Field(default=None, description="""The physical sample that was imaged""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasSampleMixin']} })
     input_parameters: Optional[FieldIlluminationInputParameters] = Field(default=None, description="""The input parameters for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasInputParametersMixin']} })
-    microscope: Microscope = Field(default=..., description="""The microscope that was used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
-    experimenter: Optional[Experimenter] = Field(default=None, description="""The experimenter that performed the imaging experiment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
-    acquisition_protocol: Optional[Protocol] = Field(default=None, description="""The protocol used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    input_data: FieldIlluminationInputData = Field(default=..., description="""The input data for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    output: Optional[FieldIlluminationOutput] = Field(default=None, description="""The output of the analysis""", json_schema_extra = { "linkml_meta": {'abstract': True, 'domain_of': ['MetricsDataset']} })
+    microscope: str = Field(default=..., description="""The microscope that was used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    experimenter: Optional[str] = Field(default=None, description="""The experimenter that performed the imaging experiment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    acquisition_protocol: Optional[str] = Field(default=None, description="""The protocol used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
     acquisition_start_datetime: datetime  = Field(default=..., description="""The datetime of the acquisition start""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
     acquisition_end_datetime: datetime  = Field(default=..., description="""The datetime of the acquisition end""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
     processed: bool = Field(default=False, description="""Has the dataset been processed by microscope-metrics""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset'], 'ifabsent': 'bool(false)'} })
-    input_data: FieldIlluminationInputData = Field(default=..., description="""The input data for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
-    output: Optional[FieldIlluminationOutput] = Field(default=None, description="""The output of the analysis""", json_schema_extra = { "linkml_meta": {'abstract': True, 'domain_of': ['MetricsDataset']} })
     data_reference: Optional[DataReference] = Field(default=None, description="""A reference to the data""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
     linked_references: Optional[list[DataReference]] = Field(default=None, description="""A list of linked references""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4335,19 +4335,19 @@ class PSFBeadsDataset(MetricsDataset, HasInputParametersMixin, HasSampleMixin):
                         'output': {'name': 'output', 'range': 'PSFBeadsOutput'},
                         'sample': {'name': 'sample', 'range': 'PSFBeads'}}})
 
-    sample: Optional[PSFBeads] = Field(default=None, description="""The physical sample that was imaged""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasSampleMixin']} })
+    sample: Optional[str] = Field(default=None, description="""The physical sample that was imaged""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasSampleMixin']} })
     input_parameters: Optional[PSFBeadsInputParameters] = Field(default=None, description="""The input parameters for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasInputParametersMixin']} })
-    microscope: Microscope = Field(default=..., description="""The microscope that was used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
-    experimenter: Optional[Experimenter] = Field(default=None, description="""The experimenter that performed the imaging experiment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
-    acquisition_protocol: Optional[Protocol] = Field(default=None, description="""The protocol used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    input_data: PSFBeadsInputData = Field(default=..., description="""The input data for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    output: Optional[PSFBeadsOutput] = Field(default=None, description="""The output of the analysis""", json_schema_extra = { "linkml_meta": {'abstract': True, 'domain_of': ['MetricsDataset']} })
+    microscope: str = Field(default=..., description="""The microscope that was used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    experimenter: Optional[str] = Field(default=None, description="""The experimenter that performed the imaging experiment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    acquisition_protocol: Optional[str] = Field(default=None, description="""The protocol used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
     acquisition_start_datetime: datetime  = Field(default=..., description="""The datetime of the acquisition start""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
     acquisition_end_datetime: datetime  = Field(default=..., description="""The datetime of the acquisition end""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
     processed: bool = Field(default=False, description="""Has the dataset been processed by microscope-metrics""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset'], 'ifabsent': 'bool(false)'} })
-    input_data: PSFBeadsInputData = Field(default=..., description="""The input data for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
-    output: Optional[PSFBeadsOutput] = Field(default=None, description="""The output of the analysis""", json_schema_extra = { "linkml_meta": {'abstract': True, 'domain_of': ['MetricsDataset']} })
     data_reference: Optional[DataReference] = Field(default=None, description="""A reference to the data""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
     linked_references: Optional[list[DataReference]] = Field(default=None, description="""A list of linked references""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4364,19 +4364,19 @@ class CoRegistrationDataset(MetricsDataset, HasInputParametersMixin, HasSampleMi
                         'output': {'name': 'output', 'range': 'CoRegistrationOutput'},
                         'sample': {'name': 'sample', 'range': 'MultiWavelengthBeads'}}})
 
-    sample: Optional[MultiWavelengthBeads] = Field(default=None, description="""The physical sample that was imaged""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasSampleMixin']} })
+    sample: Optional[str] = Field(default=None, description="""The physical sample that was imaged""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasSampleMixin']} })
     input_parameters: Optional[CoRegistrationInputParameters] = Field(default=None, description="""The input parameters for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasInputParametersMixin']} })
-    microscope: Microscope = Field(default=..., description="""The microscope that was used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
-    experimenter: Optional[Experimenter] = Field(default=None, description="""The experimenter that performed the imaging experiment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
-    acquisition_protocol: Optional[Protocol] = Field(default=None, description="""The protocol used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    input_data: CoRegistrationInputData = Field(default=..., description="""The input data for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    output: Optional[CoRegistrationOutput] = Field(default=None, description="""The output of the analysis""", json_schema_extra = { "linkml_meta": {'abstract': True, 'domain_of': ['MetricsDataset']} })
+    microscope: str = Field(default=..., description="""The microscope that was used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    experimenter: Optional[str] = Field(default=None, description="""The experimenter that performed the imaging experiment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    acquisition_protocol: Optional[str] = Field(default=None, description="""The protocol used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
     acquisition_start_datetime: datetime  = Field(default=..., description="""The datetime of the acquisition start""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
     acquisition_end_datetime: datetime  = Field(default=..., description="""The datetime of the acquisition end""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
     processed: bool = Field(default=False, description="""Has the dataset been processed by microscope-metrics""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset'], 'ifabsent': 'bool(false)'} })
-    input_data: CoRegistrationInputData = Field(default=..., description="""The input data for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
-    output: Optional[CoRegistrationOutput] = Field(default=None, description="""The output of the analysis""", json_schema_extra = { "linkml_meta": {'abstract': True, 'domain_of': ['MetricsDataset']} })
     data_reference: Optional[DataReference] = Field(default=None, description="""A reference to the data""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
     linked_references: Optional[list[DataReference]] = Field(default=None, description="""A list of linked references""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4394,17 +4394,17 @@ class LightSourcePowerDataset(MetricsDataset, HasInputParametersMixin):
                                    'range': 'LightSourcePowerOutput'}}})
 
     input_parameters: Optional[LightSourcePowerInputParameters] = Field(default=None, description="""The input parameters for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasInputParametersMixin']} })
-    microscope: Microscope = Field(default=..., description="""The microscope that was used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
-    experimenter: Optional[Experimenter] = Field(default=None, description="""The experimenter that performed the imaging experiment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
-    acquisition_protocol: Optional[Protocol] = Field(default=None, description="""The protocol used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    input_data: LightSourcePowerInputData = Field(default=..., description="""The input data for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    output: Optional[LightSourcePowerOutput] = Field(default=None, description="""The output of the analysis""", json_schema_extra = { "linkml_meta": {'abstract': True, 'domain_of': ['MetricsDataset']} })
+    microscope: str = Field(default=..., description="""The microscope that was used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    experimenter: Optional[str] = Field(default=None, description="""The experimenter that performed the imaging experiment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    acquisition_protocol: Optional[str] = Field(default=None, description="""The protocol used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
     acquisition_start_datetime: datetime  = Field(default=..., description="""The datetime of the acquisition start""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
     acquisition_end_datetime: datetime  = Field(default=..., description="""The datetime of the acquisition end""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
     processed: bool = Field(default=False, description="""Has the dataset been processed by microscope-metrics""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset'], 'ifabsent': 'bool(false)'} })
-    input_data: LightSourcePowerInputData = Field(default=..., description="""The input data for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
-    output: Optional[LightSourcePowerOutput] = Field(default=None, description="""The output of the analysis""", json_schema_extra = { "linkml_meta": {'abstract': True, 'domain_of': ['MetricsDataset']} })
     data_reference: Optional[DataReference] = Field(default=None, description="""A reference to the data""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
     linked_references: Optional[list[DataReference]] = Field(default=None, description="""A list of linked references""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4421,19 +4421,19 @@ class StageDriftDataset(MetricsDataset, HasInputParametersMixin, HasSampleMixin)
                         'output': {'name': 'output', 'range': 'StageDriftOutput'},
                         'sample': {'name': 'sample', 'range': 'NonPSFBeads'}}})
 
-    sample: Optional[NonPSFBeads] = Field(default=None, description="""The physical sample that was imaged""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasSampleMixin']} })
+    sample: Optional[str] = Field(default=None, description="""The physical sample that was imaged""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasSampleMixin']} })
     input_parameters: Optional[StageDriftInputParameters] = Field(default=None, description="""The input parameters for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasInputParametersMixin']} })
-    microscope: Microscope = Field(default=..., description="""The microscope that was used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
-    experimenter: Optional[Experimenter] = Field(default=None, description="""The experimenter that performed the imaging experiment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
-    acquisition_protocol: Optional[Protocol] = Field(default=None, description="""The protocol used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    input_data: StageDriftInputData = Field(default=..., description="""The input data for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    output: Optional[StageDriftOutput] = Field(default=None, description="""The output of the analysis""", json_schema_extra = { "linkml_meta": {'abstract': True, 'domain_of': ['MetricsDataset']} })
+    microscope: str = Field(default=..., description="""The microscope that was used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    experimenter: Optional[str] = Field(default=None, description="""The experimenter that performed the imaging experiment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    acquisition_protocol: Optional[str] = Field(default=None, description="""The protocol used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
     acquisition_start_datetime: datetime  = Field(default=..., description="""The datetime of the acquisition start""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
     acquisition_end_datetime: datetime  = Field(default=..., description="""The datetime of the acquisition end""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
     processed: bool = Field(default=False, description="""Has the dataset been processed by microscope-metrics""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset'], 'ifabsent': 'bool(false)'} })
-    input_data: StageDriftInputData = Field(default=..., description="""The input data for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
-    output: Optional[StageDriftOutput] = Field(default=None, description="""The output of the analysis""", json_schema_extra = { "linkml_meta": {'abstract': True, 'domain_of': ['MetricsDataset']} })
     data_reference: Optional[DataReference] = Field(default=None, description="""A reference to the data""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
     linked_references: Optional[list[DataReference]] = Field(default=None, description="""A list of linked references""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4450,19 +4450,19 @@ class UserExperimentDataset(MetricsDataset, HasInputParametersMixin, HasSampleMi
                         'output': {'name': 'output', 'range': 'UserExperimentOutput'},
                         'sample': {'name': 'sample', 'range': 'UserExperiment'}}})
 
-    sample: Optional[UserExperiment] = Field(default=None, description="""The physical sample that was imaged""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasSampleMixin']} })
+    sample: Optional[str] = Field(default=None, description="""The physical sample that was imaged""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasSampleMixin']} })
     input_parameters: Optional[UserExperimentInputParameters] = Field(default=None, description="""The input parameters for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasInputParametersMixin']} })
-    microscope: Microscope = Field(default=..., description="""The microscope that was used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
-    experimenter: Optional[Experimenter] = Field(default=None, description="""The experimenter that performed the imaging experiment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
-    acquisition_protocol: Optional[Protocol] = Field(default=None, description="""The protocol used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    input_data: UserExperimentInputData = Field(default=..., description="""The input data for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    output: Optional[UserExperimentOutput] = Field(default=None, description="""The output of the analysis""", json_schema_extra = { "linkml_meta": {'abstract': True, 'domain_of': ['MetricsDataset']} })
+    microscope: str = Field(default=..., description="""The microscope that was used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    experimenter: Optional[str] = Field(default=None, description="""The experimenter that performed the imaging experiment""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
+    acquisition_protocol: Optional[str] = Field(default=None, description="""The protocol used to acquire the dataset""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
     acquisition_start_datetime: datetime  = Field(default=..., description="""The datetime of the acquisition start""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
     acquisition_end_datetime: datetime  = Field(default=..., description="""The datetime of the acquisition end""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
     processed: bool = Field(default=False, description="""Has the dataset been processed by microscope-metrics""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset'], 'ifabsent': 'bool(false)'} })
-    input_data: UserExperimentInputData = Field(default=..., description="""The input data for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsDataset']} })
-    output: Optional[UserExperimentOutput] = Field(default=None, description="""The output of the analysis""", json_schema_extra = { "linkml_meta": {'abstract': True, 'domain_of': ['MetricsDataset']} })
     data_reference: Optional[DataReference] = Field(default=None, description="""A reference to the data""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
     linked_references: Optional[list[DataReference]] = Field(default=None, description="""A list of linked references""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4472,7 +4472,7 @@ class MicroscopeCollection(ConfiguredBaseModel):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/limi'})
 
-    microscope_collection: list[Microscope] = Field(default=..., description="""The microscopes of the collection""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicroscopeCollection']} })
+    microscope_collection: list[str] = Field(default=..., description="""The microscopes of the collection""", json_schema_extra = { "linkml_meta": {'domain_of': ['MicroscopeCollection']} })
 
 
 class Device(NamedObject):
@@ -4484,7 +4484,7 @@ class Device(NamedObject):
     manufacturer: Optional[str] = Field(default=None, description="""A manufacturer""", json_schema_extra = { "linkml_meta": {'domain_of': ['Device']} })
     model: Optional[str] = Field(default=None, description="""The model of a device""", json_schema_extra = { "linkml_meta": {'domain_of': ['Device']} })
     serial_number: Optional[str] = Field(default=None, description="""The serial number of a device""", json_schema_extra = { "linkml_meta": {'domain_of': ['Device']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4492,8 +4492,7 @@ class LightSource(Device):
     """
     A light source.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/light_source_power',
-         'slot_usage': {'name': {'identifier': True, 'name': 'name'}}})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/light_source_power'})
 
     wavelength_nm: Optional[float] = Field(default=None, description="""The wavelength of the light source in nanometers.""", json_schema_extra = { "linkml_meta": {'domain_of': ['LightSource']} })
     manufacturer: Optional[str] = Field(default=None, description="""A manufacturer""", json_schema_extra = { "linkml_meta": {'domain_of': ['Device']} })
@@ -4513,7 +4512,7 @@ class Instrument(Device):
     manufacturer: Optional[str] = Field(default=None, description="""A manufacturer""", json_schema_extra = { "linkml_meta": {'domain_of': ['Device']} })
     model: Optional[str] = Field(default=None, description="""The model of a device""", json_schema_extra = { "linkml_meta": {'domain_of': ['Device']} })
     serial_number: Optional[str] = Field(default=None, description="""The serial number of a device""", json_schema_extra = { "linkml_meta": {'domain_of': ['Device']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4521,8 +4520,7 @@ class PowerMeter(Instrument):
     """
     A power meter used to measure the power of a light source.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/light_source_power',
-         'slot_usage': {'name': {'identifier': True, 'name': 'name'}}})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/light_source_power'})
 
     manufacturer: Optional[str] = Field(default=None, description="""A manufacturer""", json_schema_extra = { "linkml_meta": {'domain_of': ['Device']} })
     model: Optional[str] = Field(default=None, description="""The model of a device""", json_schema_extra = { "linkml_meta": {'domain_of': ['Device']} })
@@ -4544,7 +4542,7 @@ class Microscope(Instrument, HasDataReference):
     manufacturer: Optional[str] = Field(default=None, description="""A manufacturer""", json_schema_extra = { "linkml_meta": {'domain_of': ['Device']} })
     model: Optional[str] = Field(default=None, description="""The model of a device""", json_schema_extra = { "linkml_meta": {'domain_of': ['Device']} })
     serial_number: Optional[str] = Field(default=None, description="""The serial number of a device""", json_schema_extra = { "linkml_meta": {'domain_of': ['Device']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4557,7 +4555,7 @@ class Sample(NamedObject):
 
     preparation_protocol: Protocol = Field(default=..., description="""The protocol used to prepare a sample""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample']} })
     preparation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime when the sample was prepared""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4570,7 +4568,7 @@ class HomogeneousField(Sample):
 
     preparation_protocol: Protocol = Field(default=..., description="""The protocol used to prepare a sample""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample']} })
     preparation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime when the sample was prepared""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4582,7 +4580,7 @@ class FluorescentHomogeneousThickField(HomogeneousField):
 
     preparation_protocol: Protocol = Field(default=..., description="""The protocol used to prepare a sample""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample']} })
     preparation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime when the sample was prepared""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4594,7 +4592,7 @@ class FluorescentHomogeneousThinField(HomogeneousField):
 
     preparation_protocol: Protocol = Field(default=..., description="""The protocol used to prepare a sample""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample']} })
     preparation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime when the sample was prepared""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4610,7 +4608,7 @@ class FLuorescentBeads(Sample):
     emission_wavelengths_nm: list[float] = Field(default=..., description="""The emission wavelength of the beads.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FLuorescentBeads']} })
     preparation_protocol: Protocol = Field(default=..., description="""The protocol used to prepare a sample""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample']} })
     preparation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime when the sample was prepared""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4625,7 +4623,7 @@ class MultiWavelengthBeads(FLuorescentBeads):
     emission_wavelengths_nm: list[float] = Field(default=..., description="""The emission wavelength of the beads.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FLuorescentBeads']} })
     preparation_protocol: Protocol = Field(default=..., description="""The protocol used to prepare a sample""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample']} })
     preparation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime when the sample was prepared""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4640,7 +4638,7 @@ class PSFBeads(FLuorescentBeads):
     emission_wavelengths_nm: list[float] = Field(default=..., description="""The emission wavelength of the beads.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FLuorescentBeads']} })
     preparation_protocol: Protocol = Field(default=..., description="""The protocol used to prepare a sample""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample']} })
     preparation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime when the sample was prepared""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4655,7 +4653,7 @@ class NonPSFBeads(FLuorescentBeads):
     emission_wavelengths_nm: list[float] = Field(default=..., description="""The emission wavelength of the beads.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FLuorescentBeads']} })
     preparation_protocol: Protocol = Field(default=..., description="""The protocol used to prepare a sample""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample']} })
     preparation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime when the sample was prepared""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4667,7 +4665,7 @@ class UserExperiment(Sample):
 
     preparation_protocol: Protocol = Field(default=..., description="""The protocol used to prepare a sample""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample']} })
     preparation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime when the sample was prepared""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4679,7 +4677,7 @@ class LightSourcePower(Sample):
 
     preparation_protocol: Protocol = Field(default=..., description="""The protocol used to prepare a sample""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample']} })
     preparation_datetime: Optional[datetime ] = Field(default=None, description="""The datetime when the sample was prepared""", json_schema_extra = { "linkml_meta": {'domain_of': ['Sample']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4690,9 +4688,9 @@ class Protocol(NamedObject):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/limi'})
 
     version: str = Field(default=..., description="""The version of the protocol""", json_schema_extra = { "linkml_meta": {'domain_of': ['Protocol']} })
-    authors: Optional[list[Experimenter]] = Field(default=None, description="""The authors of the protocol""", json_schema_extra = { "linkml_meta": {'domain_of': ['Protocol']} })
+    authors: Optional[list[str]] = Field(default=None, description="""The authors of the protocol""", json_schema_extra = { "linkml_meta": {'domain_of': ['Protocol']} })
     url: str = Field(default=..., description="""The URL where the protocol can be found""", json_schema_extra = { "linkml_meta": {'domain_of': ['Protocol']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4703,15 +4701,16 @@ class Experimenter(NamedObject):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/limi'})
 
     orcid: Optional[str] = Field(default=None, description="""The ORCID of the experimenter""", json_schema_extra = { "linkml_meta": {'domain_of': ['Experimenter']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
-class Image(NamedObject):
+class Image(HasDataReference, NamedObject):
     """
     A microscope-metrics image
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/limi'})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/limi',
+         'mixins': ['HasDataReference']})
 
     acquisition_datetime: Optional[datetime ] = Field(default=None, description="""The datetime of the acquisition""", json_schema_extra = { "linkml_meta": {'domain_of': ['Image']} })
     voxel_size_x_micron: Optional[float] = Field(default=None, description="""The physical size in the voxel in the x dimension in microns""", json_schema_extra = { "linkml_meta": {'domain_of': ['Image']} })
@@ -4726,7 +4725,9 @@ class Image(NamedObject):
     channel_series: Optional[ChannelSeries] = Field(default=None, description="""A series representing channels for multi-channel images.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Image'], 'implements': ['linkml:axis4']} })
     source_images: Optional[list[DataReference]] = Field(default=None, description="""A list of references linking to the images that were used as a source""", json_schema_extra = { "linkml_meta": {'domain_of': ['Image']} })
     array_data: Optional[Any] = Field(default=None, description="""A non-required slot for non-serializable array data object""", json_schema_extra = { "linkml_meta": {'domain_of': ['Image']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    data_reference: Optional[DataReference] = Field(default=None, description="""A reference to the data""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
+    linked_references: Optional[list[DataReference]] = Field(default=None, description="""A list of linked references""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4749,7 +4750,9 @@ class ImageMask(Image):
     channel_series: Optional[ChannelSeries] = Field(default=None, description="""A series representing channels for multi-channel images.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Image'], 'implements': ['linkml:axis4']} })
     source_images: Optional[list[DataReference]] = Field(default=None, description="""A list of references linking to the images that were used as a source""", json_schema_extra = { "linkml_meta": {'domain_of': ['Image']} })
     array_data: Optional[Any] = Field(default=None, description="""A non-required slot for non-serializable array data object""", json_schema_extra = { "linkml_meta": {'domain_of': ['Image']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    data_reference: Optional[DataReference] = Field(default=None, description="""A reference to the data""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
+    linked_references: Optional[list[DataReference]] = Field(default=None, description="""A list of linked references""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4759,7 +4762,7 @@ class OrthogonalImage(Image):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/limi'})
 
-    source_roi: Roi = Field(default=..., description="""The source ROI of the orthogonal image. The ROI has to contain a single point shape.""", json_schema_extra = { "linkml_meta": {'domain_of': ['OrthogonalImage']} })
+    source_roi: str = Field(default=..., description="""The source ROI of the orthogonal image. The ROI has to contain a single point shape.""", json_schema_extra = { "linkml_meta": {'domain_of': ['OrthogonalImage']} })
     axis: PlaneAxisEnum = Field(default=..., description="""The axis of the orthogonal image""", json_schema_extra = { "linkml_meta": {'domain_of': ['OrthogonalImage']} })
     acquisition_datetime: Optional[datetime ] = Field(default=None, description="""The datetime of the acquisition""", json_schema_extra = { "linkml_meta": {'domain_of': ['Image']} })
     voxel_size_x_micron: Optional[float] = Field(default=None, description="""The physical size in the voxel in the x dimension in microns""", json_schema_extra = { "linkml_meta": {'domain_of': ['Image']} })
@@ -4774,7 +4777,9 @@ class OrthogonalImage(Image):
     channel_series: Optional[ChannelSeries] = Field(default=None, description="""A series representing channels for multi-channel images.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Image'], 'implements': ['linkml:axis4']} })
     source_images: Optional[list[DataReference]] = Field(default=None, description="""A list of references linking to the images that were used as a source""", json_schema_extra = { "linkml_meta": {'domain_of': ['Image']} })
     array_data: Optional[Any] = Field(default=None, description="""A non-required slot for non-serializable array data object""", json_schema_extra = { "linkml_meta": {'domain_of': ['Image']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    data_reference: Optional[DataReference] = Field(default=None, description="""A reference to the data""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
+    linked_references: Optional[list[DataReference]] = Field(default=None, description="""A list of linked references""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4785,18 +4790,21 @@ class ChannelSeries(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/limi',
          'implements': ['linkml:OneDimensionalSeries']})
 
-    channels: list[Channel] = Field(default=..., description="""The channels of the ChannelSeries""", json_schema_extra = { "linkml_meta": {'domain_of': ['ChannelSeries'], 'implements': ['linkml:elements']} })
+    channels: list[str] = Field(default=..., description="""The channels of the ChannelSeries""", json_schema_extra = { "linkml_meta": {'domain_of': ['ChannelSeries'], 'implements': ['linkml:elements']} })
 
 
-class Channel(NamedObject):
+class Channel(HasDataReference, NamedObject):
     """
     A image channel
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/limi'})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/limi',
+         'mixins': ['HasDataReference']})
 
     excitation_wavelength_nm: Optional[float] = Field(default=None, description="""The excitation wavelength in nm""", json_schema_extra = { "linkml_meta": {'domain_of': ['Channel']} })
     emission_wavelength_nm: Optional[float] = Field(default=None, description="""The emission wavelength in nm""", json_schema_extra = { "linkml_meta": {'domain_of': ['Channel']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    data_reference: Optional[DataReference] = Field(default=None, description="""A reference to the data""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
+    linked_references: Optional[list[DataReference]] = Field(default=None, description="""A list of linked references""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4819,7 +4827,7 @@ class Column(NamedObject):
     source_reference: Optional[DataReference] = Field(default=None, description="""The source object of the column""", json_schema_extra = { "linkml_meta": {'domain_of': ['Column']} })
     data_type: str = Field(default="str", description="""The data type of the column""", json_schema_extra = { "linkml_meta": {'domain_of': ['Column'], 'ifabsent': 'string(str)'} })
     values: Optional[list[str]] = Field(default=None, description="""An optional container for the values of the column""", json_schema_extra = { "linkml_meta": {'domain_of': ['Column']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4859,11 +4867,12 @@ class ChannelCoordinate(ConfiguredBaseModel):
                        'ChannelCoordinate']} })
 
 
-class Roi(NamedObject):
+class Roi(HasDataReference, NamedObject):
     """
     A ROI (Region Of Interest). Collection of shapes and an image to which they are applied
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/limi'})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/limi',
+         'mixins': ['HasDataReference']})
 
     points: Optional[list[Point]] = Field(default=None, description="""A list of points included in the ROI""", json_schema_extra = { "linkml_meta": {'domain_of': ['Roi']} })
     lines: Optional[list[Line]] = Field(default=None, description="""A list of lines included in the ROI""", json_schema_extra = { "linkml_meta": {'domain_of': ['Roi']} })
@@ -4871,7 +4880,9 @@ class Roi(NamedObject):
     ellipses: Optional[list[Ellipse]] = Field(default=None, description="""A list of ellipses included in the ROI""", json_schema_extra = { "linkml_meta": {'domain_of': ['Roi']} })
     polygons: Optional[list[Polygon]] = Field(default=None, description="""A list of polygons included in the ROI""", json_schema_extra = { "linkml_meta": {'domain_of': ['Roi']} })
     masks: Optional[list[Mask]] = Field(default=None, description="""A list of masks included in the ROI""", json_schema_extra = { "linkml_meta": {'domain_of': ['Roi']} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    data_reference: Optional[DataReference] = Field(default=None, description="""A reference to the data""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
+    linked_references: Optional[list[DataReference]] = Field(default=None, description="""A list of linked references""", json_schema_extra = { "linkml_meta": {'domain_of': ['HasDataReference']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4888,7 +4899,7 @@ class Shape(NamedObject):
     fill_color: Optional[Color] = Field(default=None, description="""The fill color of the shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     stroke_color: Optional[Color] = Field(default=None, description="""The stroke color of the shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     stroke_width: Optional[int] = Field(default=1, description="""The stroke width of the shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape'], 'ifabsent': 'int(1)'} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4898,15 +4909,15 @@ class Point(Shape):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/limi'})
 
-    x_coord: SpaceCoordinate = Field(default=..., description="""The x coordinate of the point""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
-    y_coord: SpaceCoordinate = Field(default=..., description="""The y coordinate of the point""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
+    x_coord: SpaceCoordinate = Field(default=..., description="""The x coordinate of a shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
+    y_coord: SpaceCoordinate = Field(default=..., description="""The y coordinate of a shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
     z_coord: Optional[SpaceCoordinate] = Field(default=None, description="""The z coordinate""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     c_coord: Optional[ChannelCoordinate] = Field(default=None, description="""The c coordinate""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     t_coord: Optional[TimeCoordinate] = Field(default=None, description="""The t coordinate""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     fill_color: Optional[Color] = Field(default=None, description="""The fill color of the shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     stroke_color: Optional[Color] = Field(default=None, description="""The stroke color of the shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     stroke_width: Optional[int] = Field(default=1, description="""The stroke width of the shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape'], 'ifabsent': 'int(1)'} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4926,7 +4937,7 @@ class Line(Shape):
     fill_color: Optional[Color] = Field(default=None, description="""The fill color of the shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     stroke_color: Optional[Color] = Field(default=None, description="""The stroke color of the shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     stroke_width: Optional[int] = Field(default=1, description="""The stroke width of the shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape'], 'ifabsent': 'int(1)'} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4936,17 +4947,17 @@ class Rectangle(Shape):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/limi'})
 
-    x_coord: SpaceCoordinate = Field(default=..., description="""The x coordinate of the rectangle""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
-    y_coord: SpaceCoordinate = Field(default=..., description="""The y coordinate of the rectangle""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
-    width: float = Field(default=..., description="""The width of the rectangle""", json_schema_extra = { "linkml_meta": {'domain_of': ['Rectangle', 'Ellipse']} })
-    height: float = Field(default=..., description="""The height of the rectangle""", json_schema_extra = { "linkml_meta": {'domain_of': ['Rectangle', 'Ellipse']} })
+    x_coord: SpaceCoordinate = Field(default=..., description="""The x coordinate of a shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
+    y_coord: SpaceCoordinate = Field(default=..., description="""The y coordinate of a shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
+    width: float = Field(default=..., description="""The width of a shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Rectangle', 'Ellipse']} })
+    height: float = Field(default=..., description="""The height of a shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Rectangle', 'Ellipse']} })
     z_coord: Optional[SpaceCoordinate] = Field(default=None, description="""The z coordinate""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     c_coord: Optional[ChannelCoordinate] = Field(default=None, description="""The c coordinate""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     t_coord: Optional[TimeCoordinate] = Field(default=None, description="""The t coordinate""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     fill_color: Optional[Color] = Field(default=None, description="""The fill color of the shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     stroke_color: Optional[Color] = Field(default=None, description="""The stroke color of the shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     stroke_width: Optional[int] = Field(default=1, description="""The stroke width of the shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape'], 'ifabsent': 'int(1)'} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4956,17 +4967,17 @@ class Ellipse(Shape):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/limi'})
 
-    x_coord: SpaceCoordinate = Field(default=..., description="""The x coordinate of the ellipse""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
-    y_coord: SpaceCoordinate = Field(default=..., description="""The y coordinate of the ellipse""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
-    width: float = Field(default=..., description="""The width of the ellipse""", json_schema_extra = { "linkml_meta": {'domain_of': ['Rectangle', 'Ellipse']} })
-    height: float = Field(default=..., description="""The height of the ellipse""", json_schema_extra = { "linkml_meta": {'domain_of': ['Rectangle', 'Ellipse']} })
+    x_coord: SpaceCoordinate = Field(default=..., description="""The x coordinate of a shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
+    y_coord: SpaceCoordinate = Field(default=..., description="""The y coordinate of a shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
+    width: float = Field(default=..., description="""The width of a shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Rectangle', 'Ellipse']} })
+    height: float = Field(default=..., description="""The height of a shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Rectangle', 'Ellipse']} })
     z_coord: Optional[SpaceCoordinate] = Field(default=None, description="""The z coordinate""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     c_coord: Optional[ChannelCoordinate] = Field(default=None, description="""The c coordinate""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     t_coord: Optional[TimeCoordinate] = Field(default=None, description="""The t coordinate""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     fill_color: Optional[Color] = Field(default=None, description="""The fill color of the shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     stroke_color: Optional[Color] = Field(default=None, description="""The stroke color of the shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     stroke_width: Optional[int] = Field(default=1, description="""The stroke width of the shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape'], 'ifabsent': 'int(1)'} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4984,7 +4995,7 @@ class Polygon(Shape):
     fill_color: Optional[Color] = Field(default=None, description="""The fill color of the shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     stroke_color: Optional[Color] = Field(default=None, description="""The stroke color of the shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     stroke_width: Optional[int] = Field(default=1, description="""The stroke width of the shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape'], 'ifabsent': 'int(1)'} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 
@@ -4994,26 +5005,28 @@ class Vertex(ConfiguredBaseModel):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/limi'})
 
-    x_coord: SpaceCoordinate = Field(default=..., description="""The x coordinate of the vertex""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
-    y_coord: SpaceCoordinate = Field(default=..., description="""The y coordinate of the vertex""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
+    x_coord: SpaceCoordinate = Field(default=..., description="""The x coordinate of a shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
+    y_coord: SpaceCoordinate = Field(default=..., description="""The y coordinate of a shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
 
 
 class Mask(Shape):
     """
     A mask as defined by a boolean image
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/limi'})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/limi',
+         'slot_usage': {'x_coord': {'name': 'x_coord', 'range': 'integer'},
+                        'y_coord': {'name': 'y_coord', 'range': 'integer'}}})
 
-    x_coord: int = Field(default=..., description="""The x coordinate of the mask""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
-    y_coord: int = Field(default=..., description="""The y coordinate of the mask""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
-    mask: Optional[ImageMask] = Field(default=None, description="""The mask image""", json_schema_extra = { "linkml_meta": {'domain_of': ['Mask']} })
+    x_coord: int = Field(default=..., description="""The x coordinate of a shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
+    y_coord: int = Field(default=..., description="""The y coordinate of a shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
+    mask: Optional[str] = Field(default=None, description="""The mask image""", json_schema_extra = { "linkml_meta": {'domain_of': ['Mask']} })
     z_coord: Optional[SpaceCoordinate] = Field(default=None, description="""The z coordinate""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     c_coord: Optional[ChannelCoordinate] = Field(default=None, description="""The c coordinate""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     t_coord: Optional[TimeCoordinate] = Field(default=None, description="""The t coordinate""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     fill_color: Optional[Color] = Field(default=None, description="""The fill color of the shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     stroke_color: Optional[Color] = Field(default=None, description="""The stroke color of the shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     stroke_width: Optional[int] = Field(default=1, description="""The stroke width of the shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape'], 'ifabsent': 'int(1)'} })
-    name: Optional[str] = Field(default=None, description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
+    name: str = Field(default=..., description="""The human readable name of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
     description: Optional[str] = Field(default=None, description="""A human readable description of an entity""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedObject']} })
 
 

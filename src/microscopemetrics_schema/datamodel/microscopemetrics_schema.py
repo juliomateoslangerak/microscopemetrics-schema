@@ -1,5 +1,5 @@
 # Auto generated from microscopemetrics_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-20T17:23:40
+# Generation date: 2026-12-25T14:30:09
 # Schema: microscopemetrics-schema
 #
 # id: https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema
@@ -72,11 +72,175 @@ DEFAULT_ = MICROSCOPEMETRICS_SCHEMA
 # Types
 
 # Class references
-class LightSourceName(extended_str):
+class NamedObjectName(extended_str):
     pass
 
 
-class PowerMeterName(extended_str):
+class MetricsObjectName(NamedObjectName):
+    pass
+
+
+class CommentName(MetricsObjectName):
+    pass
+
+
+class MetricsDatasetCollectionName(MetricsObjectName):
+    pass
+
+
+class HarmonizedMetricsDatasetCollectionName(MetricsDatasetCollectionName):
+    pass
+
+
+class MetricsDatasetName(MetricsObjectName):
+    pass
+
+
+class TableName(MetricsObjectName):
+    pass
+
+
+class FieldIlluminationDatasetName(MetricsDatasetName):
+    pass
+
+
+class PSFBeadsDatasetName(MetricsDatasetName):
+    pass
+
+
+class CoRegistrationDatasetName(MetricsDatasetName):
+    pass
+
+
+class LightSourcePowerDatasetName(MetricsDatasetName):
+    pass
+
+
+class StageDriftDatasetName(MetricsDatasetName):
+    pass
+
+
+class UserExperimentDatasetName(MetricsDatasetName):
+    pass
+
+
+class DeviceName(NamedObjectName):
+    pass
+
+
+class LightSourceName(DeviceName):
+    pass
+
+
+class InstrumentName(DeviceName):
+    pass
+
+
+class PowerMeterName(InstrumentName):
+    pass
+
+
+class MicroscopeName(InstrumentName):
+    pass
+
+
+class SampleName(NamedObjectName):
+    pass
+
+
+class HomogeneousFieldName(SampleName):
+    pass
+
+
+class FluorescentHomogeneousThickFieldName(HomogeneousFieldName):
+    pass
+
+
+class FluorescentHomogeneousThinFieldName(HomogeneousFieldName):
+    pass
+
+
+class FLuorescentBeadsName(SampleName):
+    pass
+
+
+class MultiWavelengthBeadsName(FLuorescentBeadsName):
+    pass
+
+
+class PSFBeadsName(FLuorescentBeadsName):
+    pass
+
+
+class NonPSFBeadsName(FLuorescentBeadsName):
+    pass
+
+
+class LightSourcePowerName(SampleName):
+    pass
+
+
+class UserExperimentName(SampleName):
+    pass
+
+
+class ProtocolName(NamedObjectName):
+    pass
+
+
+class ExperimenterName(NamedObjectName):
+    pass
+
+
+class ImageName(NamedObjectName):
+    pass
+
+
+class ImageMaskName(ImageName):
+    pass
+
+
+class OrthogonalImageName(ImageName):
+    pass
+
+
+class ChannelName(NamedObjectName):
+    pass
+
+
+class ColumnName(NamedObjectName):
+    pass
+
+
+class RoiName(NamedObjectName):
+    pass
+
+
+class ShapeName(NamedObjectName):
+    pass
+
+
+class PointName(ShapeName):
+    pass
+
+
+class LineName(ShapeName):
+    pass
+
+
+class RectangleName(ShapeName):
+    pass
+
+
+class EllipseName(ShapeName):
+    pass
+
+
+class PolygonName(ShapeName):
+    pass
+
+
+class MaskName(ShapeName):
     pass
 
 
@@ -92,11 +256,11 @@ class HasSampleMixin(YAMLRoot):
     class_name: ClassVar[str] = "HasSampleMixin"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.HasSampleMixin
 
-    sample: Optional[Union[dict, "Sample"]] = None
+    sample: Optional[Union[str, SampleName]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.sample is not None and not isinstance(self.sample, Sample):
-            self.sample = Sample(**as_dict(self.sample))
+        if self.sample is not None and not isinstance(self.sample, SampleName):
+            self.sample = SampleName(self.sample)
 
         super().__post_init__(**kwargs)
 
@@ -113,14 +277,7 @@ class HasInputParametersMixin(YAMLRoot):
     class_name: ClassVar[str] = "HasInputParametersMixin"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.HasInputParametersMixin
 
-    input_parameters: Optional[Union[dict, "MetricsInputParameters"]] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self.input_parameters is not None and not isinstance(self.input_parameters, MetricsInputParameters):
-            self.input_parameters = MetricsInputParameters()
-
-        super().__post_init__(**kwargs)
-
+    input_parameters: Optional[Union[dict, "MetaObject"]] = None
 
 class MetricsInputData(YAMLRoot):
     """
@@ -168,7 +325,7 @@ class MetricsOutput(YAMLRoot):
     errors: Optional[Union[str, list[str]]] = empty_list()
     validation_datetime: Optional[Union[str, XSDDateTime]] = None
     measurements: Optional[Union[Union[dict, "MeasurementsSeries"], list[Union[dict, "MeasurementsSeries"]]]] = empty_list()
-    comment: Optional[Union[dict, "Comment"]] = None
+    comment: Optional[Union[str, CommentName]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.processing_application):
@@ -215,8 +372,8 @@ class MetricsOutput(YAMLRoot):
             self.measurements = [self.measurements] if self.measurements is not None else []
         self.measurements = [v if isinstance(v, MeasurementsSeries) else MeasurementsSeries(**as_dict(v)) for v in self.measurements]
 
-        if self.comment is not None and not isinstance(self.comment, Comment):
-            self.comment = Comment(**as_dict(self.comment))
+        if self.comment is not None and not isinstance(self.comment, CommentName):
+            self.comment = CommentName(self.comment)
 
         super().__post_init__(**kwargs)
 
@@ -281,11 +438,11 @@ class ProfilesIntensity(YAMLRoot):
     class_name: ClassVar[str] = "ProfilesIntensity"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.ProfilesIntensity
 
-    intensity_profiles_table: Optional[Union[dict, "Table"]] = None
+    intensity_profiles_table: Optional[Union[str, TableName]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.intensity_profiles_table is not None and not isinstance(self.intensity_profiles_table, Table):
-            self.intensity_profiles_table = Table(**as_dict(self.intensity_profiles_table))
+        if self.intensity_profiles_table is not None and not isinstance(self.intensity_profiles_table, TableName):
+            self.intensity_profiles_table = TableName(self.intensity_profiles_table)
 
         super().__post_init__(**kwargs)
 
@@ -302,11 +459,11 @@ class RoiMeasurements(YAMLRoot):
     class_name: ClassVar[str] = "RoiMeasurements"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.RoiMeasurements
 
-    measurements_table: Optional[Union[dict, "Table"]] = None
+    measurements_table: Optional[Union[str, TableName]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.measurements_table is not None and not isinstance(self.measurements_table, Table):
-            self.measurements_table = Table(**as_dict(self.measurements_table))
+        if self.measurements_table is not None and not isinstance(self.measurements_table, TableName):
+            self.measurements_table = TableName(self.measurements_table)
 
         super().__post_init__(**kwargs)
 
@@ -446,13 +603,13 @@ class HasMeasuringInstrument(YAMLRoot):
     class_name: ClassVar[str] = "HasMeasuringInstrument"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.HasMeasuringInstrument
 
-    measuring_instrument: Union[dict, "Instrument"] = None
+    measuring_instrument: Union[str, InstrumentName] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.measuring_instrument):
             self.MissingRequiredField("measuring_instrument")
-        if not isinstance(self.measuring_instrument, Instrument):
-            self.measuring_instrument = Instrument(**as_dict(self.measuring_instrument))
+        if not isinstance(self.measuring_instrument, InstrumentName):
+            self.measuring_instrument = InstrumentName(self.measuring_instrument)
 
         super().__post_init__(**kwargs)
 
@@ -469,13 +626,13 @@ class HasMeasuredDevice(YAMLRoot):
     class_name: ClassVar[str] = "HasMeasuredDevice"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.HasMeasuredDevice
 
-    measured_device: Union[dict, "Device"] = None
+    measured_device: Union[str, DeviceName] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.measured_device):
             self.MissingRequiredField("measured_device")
-        if not isinstance(self.measured_device, Device):
-            self.measured_device = Device(**as_dict(self.measured_device))
+        if not isinstance(self.measured_device, DeviceName):
+            self.measured_device = DeviceName(self.measured_device)
 
         super().__post_init__(**kwargs)
 
@@ -492,12 +649,12 @@ class FieldIlluminationInputData(MetricsInputData):
     class_name: ClassVar[str] = "FieldIlluminationInputData"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.FieldIlluminationInputData
 
-    field_illumination_images: Union[Union[dict, "Image"], list[Union[dict, "Image"]]] = None
+    field_illumination_images: Union[dict[Union[str, ImageName], Union[dict, "Image"]], list[Union[dict, "Image"]]] = empty_dict()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.field_illumination_images):
             self.MissingRequiredField("field_illumination_images")
-        self._normalize_inlined_as_list(slot_name="field_illumination_images", slot_type=Image, key_name="shape_x", keyed=False)
+        self._normalize_inlined_as_list(slot_name="field_illumination_images", slot_type=Image, key_name="name", keyed=True)
 
         super().__post_init__(**kwargs)
 
@@ -557,47 +714,45 @@ class FieldIlluminationOutput(MetricsOutput):
     processing_version: Union[str, list[str]] = None
     processing_datetime: Union[str, XSDDateTime] = None
     validated: Union[bool, Bool] = False
-    intensity_profiles: Optional[Union[Union[dict, "Table"], list[Union[dict, "Table"]]]] = empty_list()
-    roi_profiles: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
-    roi_corners: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
-    roi_centers_of_mass: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
-    roi_centers_geometric: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
-    roi_centers_fitted: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
-    roi_centers_max_intensity: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
-    roi_center_region: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
+    intensity_profiles: Optional[Union[dict[Union[str, TableName], Union[dict, "Table"]], list[Union[dict, "Table"]]]] = empty_dict()
+    roi_profiles: Optional[Union[Union[str, RoiName], list[Union[str, RoiName]]]] = empty_list()
+    roi_corners: Optional[Union[Union[str, RoiName], list[Union[str, RoiName]]]] = empty_list()
+    roi_centers_of_mass: Optional[Union[Union[str, RoiName], list[Union[str, RoiName]]]] = empty_list()
+    roi_centers_geometric: Optional[Union[Union[str, RoiName], list[Union[str, RoiName]]]] = empty_list()
+    roi_centers_fitted: Optional[Union[Union[str, RoiName], list[Union[str, RoiName]]]] = empty_list()
+    roi_centers_max_intensity: Optional[Union[Union[str, RoiName], list[Union[str, RoiName]]]] = empty_list()
+    roi_center_region: Optional[Union[Union[str, RoiName], list[Union[str, RoiName]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if not isinstance(self.intensity_profiles, list):
-            self.intensity_profiles = [self.intensity_profiles] if self.intensity_profiles is not None else []
-        self.intensity_profiles = [v if isinstance(v, Table) else Table(**as_dict(v)) for v in self.intensity_profiles]
+        self._normalize_inlined_as_list(slot_name="intensity_profiles", slot_type=Table, key_name="name", keyed=True)
 
         if not isinstance(self.roi_profiles, list):
             self.roi_profiles = [self.roi_profiles] if self.roi_profiles is not None else []
-        self.roi_profiles = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.roi_profiles]
+        self.roi_profiles = [v if isinstance(v, RoiName) else RoiName(v) for v in self.roi_profiles]
 
         if not isinstance(self.roi_corners, list):
             self.roi_corners = [self.roi_corners] if self.roi_corners is not None else []
-        self.roi_corners = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.roi_corners]
+        self.roi_corners = [v if isinstance(v, RoiName) else RoiName(v) for v in self.roi_corners]
 
         if not isinstance(self.roi_centers_of_mass, list):
             self.roi_centers_of_mass = [self.roi_centers_of_mass] if self.roi_centers_of_mass is not None else []
-        self.roi_centers_of_mass = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.roi_centers_of_mass]
+        self.roi_centers_of_mass = [v if isinstance(v, RoiName) else RoiName(v) for v in self.roi_centers_of_mass]
 
         if not isinstance(self.roi_centers_geometric, list):
             self.roi_centers_geometric = [self.roi_centers_geometric] if self.roi_centers_geometric is not None else []
-        self.roi_centers_geometric = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.roi_centers_geometric]
+        self.roi_centers_geometric = [v if isinstance(v, RoiName) else RoiName(v) for v in self.roi_centers_geometric]
 
         if not isinstance(self.roi_centers_fitted, list):
             self.roi_centers_fitted = [self.roi_centers_fitted] if self.roi_centers_fitted is not None else []
-        self.roi_centers_fitted = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.roi_centers_fitted]
+        self.roi_centers_fitted = [v if isinstance(v, RoiName) else RoiName(v) for v in self.roi_centers_fitted]
 
         if not isinstance(self.roi_centers_max_intensity, list):
             self.roi_centers_max_intensity = [self.roi_centers_max_intensity] if self.roi_centers_max_intensity is not None else []
-        self.roi_centers_max_intensity = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.roi_centers_max_intensity]
+        self.roi_centers_max_intensity = [v if isinstance(v, RoiName) else RoiName(v) for v in self.roi_centers_max_intensity]
 
         if not isinstance(self.roi_center_region, list):
             self.roi_center_region = [self.roi_center_region] if self.roi_center_region is not None else []
-        self.roi_center_region = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.roi_center_region]
+        self.roi_center_region = [v if isinstance(v, RoiName) else RoiName(v) for v in self.roi_center_region]
 
         super().__post_init__(**kwargs)
 
@@ -1439,12 +1594,12 @@ class PSFBeadsInputData(MetricsInputData):
     class_name: ClassVar[str] = "PSFBeadsInputData"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.PSFBeadsInputData
 
-    psf_beads_images: Union[Union[dict, "Image"], list[Union[dict, "Image"]]] = None
+    psf_beads_images: Union[dict[Union[str, ImageName], Union[dict, "Image"]], list[Union[dict, "Image"]]] = empty_dict()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.psf_beads_images):
             self.MissingRequiredField("psf_beads_images")
-        self._normalize_inlined_as_list(slot_name="psf_beads_images", slot_type=Image, key_name="shape_x", keyed=False)
+        self._normalize_inlined_as_list(slot_name="psf_beads_images", slot_type=Image, key_name="name", keyed=True)
 
         super().__post_init__(**kwargs)
 
@@ -1538,70 +1693,48 @@ class PSFBeadsOutput(MetricsOutput):
     processing_version: Union[str, list[str]] = None
     processing_datetime: Union[str, XSDDateTime] = None
     validated: Union[bool, Bool] = False
-    analyzed_bead_centers: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
-    considered_bead_centers_lateral_edge: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
-    considered_bead_centers_self_proximity: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
-    considered_bead_centers_axial_edge: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
-    considered_bead_centers_outlier: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
-    bead_properties: Optional[Union[dict, "Table"]] = None
-    considered_bead_centers_z_fit_airy_quality: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
-    considered_bead_centers_y_fit_airy_quality: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
-    considered_bead_centers_x_fit_airy_quality: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
-    considered_bead_centers_z_fit_gaussian_quality: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
-    considered_bead_centers_y_fit_gaussian_quality: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
-    considered_bead_centers_x_fit_gaussian_quality: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
+    analyzed_bead_centers: Optional[Union[dict[Union[str, RoiName], Union[dict, "Roi"]], list[Union[dict, "Roi"]]]] = empty_dict()
+    considered_bead_centers_lateral_edge: Optional[Union[dict[Union[str, RoiName], Union[dict, "Roi"]], list[Union[dict, "Roi"]]]] = empty_dict()
+    considered_bead_centers_self_proximity: Optional[Union[dict[Union[str, RoiName], Union[dict, "Roi"]], list[Union[dict, "Roi"]]]] = empty_dict()
+    considered_bead_centers_axial_edge: Optional[Union[dict[Union[str, RoiName], Union[dict, "Roi"]], list[Union[dict, "Roi"]]]] = empty_dict()
+    considered_bead_centers_outlier: Optional[Union[dict[Union[str, RoiName], Union[dict, "Roi"]], list[Union[dict, "Roi"]]]] = empty_dict()
+    bead_properties: Optional[Union[str, TableName]] = None
+    considered_bead_centers_z_fit_airy_quality: Optional[Union[dict[Union[str, RoiName], Union[dict, "Roi"]], list[Union[dict, "Roi"]]]] = empty_dict()
+    considered_bead_centers_y_fit_airy_quality: Optional[Union[dict[Union[str, RoiName], Union[dict, "Roi"]], list[Union[dict, "Roi"]]]] = empty_dict()
+    considered_bead_centers_x_fit_airy_quality: Optional[Union[dict[Union[str, RoiName], Union[dict, "Roi"]], list[Union[dict, "Roi"]]]] = empty_dict()
+    considered_bead_centers_z_fit_gaussian_quality: Optional[Union[dict[Union[str, RoiName], Union[dict, "Roi"]], list[Union[dict, "Roi"]]]] = empty_dict()
+    considered_bead_centers_y_fit_gaussian_quality: Optional[Union[dict[Union[str, RoiName], Union[dict, "Roi"]], list[Union[dict, "Roi"]]]] = empty_dict()
+    considered_bead_centers_x_fit_gaussian_quality: Optional[Union[dict[Union[str, RoiName], Union[dict, "Roi"]], list[Union[dict, "Roi"]]]] = empty_dict()
     bead_profiles_z: Optional[Union[dict, "Table"]] = None
     bead_profiles_y: Optional[Union[dict, "Table"]] = None
     bead_profiles_x: Optional[Union[dict, "Table"]] = None
     average_bead: Optional[Union[dict, "Image"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if not isinstance(self.analyzed_bead_centers, list):
-            self.analyzed_bead_centers = [self.analyzed_bead_centers] if self.analyzed_bead_centers is not None else []
-        self.analyzed_bead_centers = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.analyzed_bead_centers]
+        self._normalize_inlined_as_list(slot_name="analyzed_bead_centers", slot_type=Roi, key_name="name", keyed=True)
 
-        if not isinstance(self.considered_bead_centers_lateral_edge, list):
-            self.considered_bead_centers_lateral_edge = [self.considered_bead_centers_lateral_edge] if self.considered_bead_centers_lateral_edge is not None else []
-        self.considered_bead_centers_lateral_edge = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.considered_bead_centers_lateral_edge]
+        self._normalize_inlined_as_list(slot_name="considered_bead_centers_lateral_edge", slot_type=Roi, key_name="name", keyed=True)
 
-        if not isinstance(self.considered_bead_centers_self_proximity, list):
-            self.considered_bead_centers_self_proximity = [self.considered_bead_centers_self_proximity] if self.considered_bead_centers_self_proximity is not None else []
-        self.considered_bead_centers_self_proximity = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.considered_bead_centers_self_proximity]
+        self._normalize_inlined_as_list(slot_name="considered_bead_centers_self_proximity", slot_type=Roi, key_name="name", keyed=True)
 
-        if not isinstance(self.considered_bead_centers_axial_edge, list):
-            self.considered_bead_centers_axial_edge = [self.considered_bead_centers_axial_edge] if self.considered_bead_centers_axial_edge is not None else []
-        self.considered_bead_centers_axial_edge = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.considered_bead_centers_axial_edge]
+        self._normalize_inlined_as_list(slot_name="considered_bead_centers_axial_edge", slot_type=Roi, key_name="name", keyed=True)
 
-        if not isinstance(self.considered_bead_centers_outlier, list):
-            self.considered_bead_centers_outlier = [self.considered_bead_centers_outlier] if self.considered_bead_centers_outlier is not None else []
-        self.considered_bead_centers_outlier = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.considered_bead_centers_outlier]
+        self._normalize_inlined_as_list(slot_name="considered_bead_centers_outlier", slot_type=Roi, key_name="name", keyed=True)
 
-        if self.bead_properties is not None and not isinstance(self.bead_properties, Table):
-            self.bead_properties = Table(**as_dict(self.bead_properties))
+        if self.bead_properties is not None and not isinstance(self.bead_properties, TableName):
+            self.bead_properties = TableName(self.bead_properties)
 
-        if not isinstance(self.considered_bead_centers_z_fit_airy_quality, list):
-            self.considered_bead_centers_z_fit_airy_quality = [self.considered_bead_centers_z_fit_airy_quality] if self.considered_bead_centers_z_fit_airy_quality is not None else []
-        self.considered_bead_centers_z_fit_airy_quality = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.considered_bead_centers_z_fit_airy_quality]
+        self._normalize_inlined_as_list(slot_name="considered_bead_centers_z_fit_airy_quality", slot_type=Roi, key_name="name", keyed=True)
 
-        if not isinstance(self.considered_bead_centers_y_fit_airy_quality, list):
-            self.considered_bead_centers_y_fit_airy_quality = [self.considered_bead_centers_y_fit_airy_quality] if self.considered_bead_centers_y_fit_airy_quality is not None else []
-        self.considered_bead_centers_y_fit_airy_quality = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.considered_bead_centers_y_fit_airy_quality]
+        self._normalize_inlined_as_list(slot_name="considered_bead_centers_y_fit_airy_quality", slot_type=Roi, key_name="name", keyed=True)
 
-        if not isinstance(self.considered_bead_centers_x_fit_airy_quality, list):
-            self.considered_bead_centers_x_fit_airy_quality = [self.considered_bead_centers_x_fit_airy_quality] if self.considered_bead_centers_x_fit_airy_quality is not None else []
-        self.considered_bead_centers_x_fit_airy_quality = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.considered_bead_centers_x_fit_airy_quality]
+        self._normalize_inlined_as_list(slot_name="considered_bead_centers_x_fit_airy_quality", slot_type=Roi, key_name="name", keyed=True)
 
-        if not isinstance(self.considered_bead_centers_z_fit_gaussian_quality, list):
-            self.considered_bead_centers_z_fit_gaussian_quality = [self.considered_bead_centers_z_fit_gaussian_quality] if self.considered_bead_centers_z_fit_gaussian_quality is not None else []
-        self.considered_bead_centers_z_fit_gaussian_quality = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.considered_bead_centers_z_fit_gaussian_quality]
+        self._normalize_inlined_as_list(slot_name="considered_bead_centers_z_fit_gaussian_quality", slot_type=Roi, key_name="name", keyed=True)
 
-        if not isinstance(self.considered_bead_centers_y_fit_gaussian_quality, list):
-            self.considered_bead_centers_y_fit_gaussian_quality = [self.considered_bead_centers_y_fit_gaussian_quality] if self.considered_bead_centers_y_fit_gaussian_quality is not None else []
-        self.considered_bead_centers_y_fit_gaussian_quality = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.considered_bead_centers_y_fit_gaussian_quality]
+        self._normalize_inlined_as_list(slot_name="considered_bead_centers_y_fit_gaussian_quality", slot_type=Roi, key_name="name", keyed=True)
 
-        if not isinstance(self.considered_bead_centers_x_fit_gaussian_quality, list):
-            self.considered_bead_centers_x_fit_gaussian_quality = [self.considered_bead_centers_x_fit_gaussian_quality] if self.considered_bead_centers_x_fit_gaussian_quality is not None else []
-        self.considered_bead_centers_x_fit_gaussian_quality = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.considered_bead_centers_x_fit_gaussian_quality]
+        self._normalize_inlined_as_list(slot_name="considered_bead_centers_x_fit_gaussian_quality", slot_type=Roi, key_name="name", keyed=True)
 
         if self.bead_profiles_z is not None and not isinstance(self.bead_profiles_z, Table):
             self.bead_profiles_z = Table(**as_dict(self.bead_profiles_z))
@@ -2353,10 +2486,12 @@ class AverageBeadFitAiryR2Z(Measurement):
     class_name: ClassVar[str] = "AverageBeadFitAiryR2Z"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.AverageBeadFitAiryR2Z
 
-    value: Optional[float] = None
+    value: float = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.value is not None and not isinstance(self.value, float):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
             self.value = float(self.value)
 
         super().__post_init__(**kwargs)
@@ -2374,10 +2509,12 @@ class AverageBeadFitAiryR2Y(Measurement):
     class_name: ClassVar[str] = "AverageBeadFitAiryR2Y"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.AverageBeadFitAiryR2Y
 
-    value: Optional[float] = None
+    value: float = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.value is not None and not isinstance(self.value, float):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
             self.value = float(self.value)
 
         super().__post_init__(**kwargs)
@@ -2395,10 +2532,12 @@ class AverageBeadFitAiryR2X(Measurement):
     class_name: ClassVar[str] = "AverageBeadFitAiryR2X"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.AverageBeadFitAiryR2X
 
-    value: Optional[float] = None
+    value: float = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.value is not None and not isinstance(self.value, float):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
             self.value = float(self.value)
 
         super().__post_init__(**kwargs)
@@ -2416,10 +2555,12 @@ class AverageBeadFitGaussianR2Z(Measurement):
     class_name: ClassVar[str] = "AverageBeadFitGaussianR2Z"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.AverageBeadFitGaussianR2Z
 
-    value: Optional[float] = None
+    value: float = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.value is not None and not isinstance(self.value, float):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
             self.value = float(self.value)
 
         super().__post_init__(**kwargs)
@@ -2437,10 +2578,12 @@ class AverageBeadFitGaussianR2Y(Measurement):
     class_name: ClassVar[str] = "AverageBeadFitGaussianR2Y"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.AverageBeadFitGaussianR2Y
 
-    value: Optional[float] = None
+    value: float = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.value is not None and not isinstance(self.value, float):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
             self.value = float(self.value)
 
         super().__post_init__(**kwargs)
@@ -2458,10 +2601,12 @@ class AverageBeadFitGaussianR2X(Measurement):
     class_name: ClassVar[str] = "AverageBeadFitGaussianR2X"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.AverageBeadFitGaussianR2X
 
-    value: Optional[float] = None
+    value: float = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.value is not None and not isinstance(self.value, float):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
             self.value = float(self.value)
 
         super().__post_init__(**kwargs)
@@ -2479,10 +2624,12 @@ class AverageBeadFwhmPixelZ(Measurement):
     class_name: ClassVar[str] = "AverageBeadFwhmPixelZ"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmPixelZ
 
-    value: Optional[float] = None
+    value: float = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.value is not None and not isinstance(self.value, float):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
             self.value = float(self.value)
 
         super().__post_init__(**kwargs)
@@ -2500,10 +2647,12 @@ class AverageBeadFwhmPixelY(Measurement):
     class_name: ClassVar[str] = "AverageBeadFwhmPixelY"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmPixelY
 
-    value: Optional[float] = None
+    value: float = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.value is not None and not isinstance(self.value, float):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
             self.value = float(self.value)
 
         super().__post_init__(**kwargs)
@@ -2521,10 +2670,12 @@ class AverageBeadFwhmPixelX(Measurement):
     class_name: ClassVar[str] = "AverageBeadFwhmPixelX"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmPixelX
 
-    value: Optional[float] = None
+    value: float = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.value is not None and not isinstance(self.value, float):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
             self.value = float(self.value)
 
         super().__post_init__(**kwargs)
@@ -2542,10 +2693,12 @@ class AverageBeadFwhmMicronZ(Measurement):
     class_name: ClassVar[str] = "AverageBeadFwhmMicronZ"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmMicronZ
 
-    value: Optional[float] = None
+    value: float = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.value is not None and not isinstance(self.value, float):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
             self.value = float(self.value)
 
         super().__post_init__(**kwargs)
@@ -2563,10 +2716,12 @@ class AverageBeadFwhmMicronY(Measurement):
     class_name: ClassVar[str] = "AverageBeadFwhmMicronY"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmMicronY
 
-    value: Optional[float] = None
+    value: float = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.value is not None and not isinstance(self.value, float):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
             self.value = float(self.value)
 
         super().__post_init__(**kwargs)
@@ -2584,10 +2739,12 @@ class AverageBeadFwhmMicronX(Measurement):
     class_name: ClassVar[str] = "AverageBeadFwhmMicronX"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmMicronX
 
-    value: Optional[float] = None
+    value: float = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.value is not None and not isinstance(self.value, float):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
             self.value = float(self.value)
 
         super().__post_init__(**kwargs)
@@ -2605,10 +2762,12 @@ class AverageBeadFwhmLateralAsymmetryRatio(Measurement):
     class_name: ClassVar[str] = "AverageBeadFwhmLateralAsymmetryRatio"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmLateralAsymmetryRatio
 
-    value: Optional[float] = None
+    value: float = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.value is not None and not isinstance(self.value, float):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
             self.value = float(self.value)
 
         super().__post_init__(**kwargs)
@@ -2626,10 +2785,12 @@ class AverageBeadFwhmAxialAsymmetryRatio(Measurement):
     class_name: ClassVar[str] = "AverageBeadFwhmAxialAsymmetryRatio"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmAxialAsymmetryRatio
 
-    value: Optional[float] = None
+    value: float = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.value is not None and not isinstance(self.value, float):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
             self.value = float(self.value)
 
         super().__post_init__(**kwargs)
@@ -2647,10 +2808,12 @@ class AverageBeadIntensityIntegrated(Measurement):
     class_name: ClassVar[str] = "AverageBeadIntensityIntegrated"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.AverageBeadIntensityIntegrated
 
-    value: Optional[float] = None
+    value: float = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.value is not None and not isinstance(self.value, float):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
             self.value = float(self.value)
 
         super().__post_init__(**kwargs)
@@ -2668,10 +2831,12 @@ class AverageBeadIntensityMax(Measurement):
     class_name: ClassVar[str] = "AverageBeadIntensityMax"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.AverageBeadIntensityMax
 
-    value: Optional[float] = None
+    value: float = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.value is not None and not isinstance(self.value, float):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
             self.value = float(self.value)
 
         super().__post_init__(**kwargs)
@@ -2689,10 +2854,12 @@ class AverageBeadIntensityMin(Measurement):
     class_name: ClassVar[str] = "AverageBeadIntensityMin"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.AverageBeadIntensityMin
 
-    value: Optional[float] = None
+    value: float = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.value is not None and not isinstance(self.value, float):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
             self.value = float(self.value)
 
         super().__post_init__(**kwargs)
@@ -2710,12 +2877,12 @@ class CoRegistrationInputData(MetricsInputData):
     class_name: ClassVar[str] = "CoRegistrationInputData"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.CoRegistrationInputData
 
-    multiwavelength_beads_images: Union[Union[dict, "Image"], list[Union[dict, "Image"]]] = None
+    multiwavelength_beads_images: Union[dict[Union[str, ImageName], Union[dict, "Image"]], list[Union[dict, "Image"]]] = empty_dict()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.multiwavelength_beads_images):
             self.MissingRequiredField("multiwavelength_beads_images")
-        self._normalize_inlined_as_list(slot_name="multiwavelength_beads_images", slot_type=Image, key_name="shape_x", keyed=False)
+        self._normalize_inlined_as_list(slot_name="multiwavelength_beads_images", slot_type=Image, key_name="name", keyed=True)
 
         super().__post_init__(**kwargs)
 
@@ -2809,40 +2976,30 @@ class CoRegistrationOutput(MetricsOutput):
     processing_version: Union[str, list[str]] = None
     processing_datetime: Union[str, XSDDateTime] = None
     validated: Union[bool, Bool] = False
-    analyzed_bead_centers: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
-    considered_bead_centers_lateral_edge: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
-    considered_bead_centers_self_proximity: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
-    considered_bead_centers_axial_edge: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
-    considered_bead_centers_outlier: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
-    bead_properties: Optional[Union[dict, "Table"]] = None
-    image_properties: Optional[Union[dict, "Table"]] = None
+    analyzed_bead_centers: Optional[Union[dict[Union[str, RoiName], Union[dict, "Roi"]], list[Union[dict, "Roi"]]]] = empty_dict()
+    considered_bead_centers_lateral_edge: Optional[Union[dict[Union[str, RoiName], Union[dict, "Roi"]], list[Union[dict, "Roi"]]]] = empty_dict()
+    considered_bead_centers_self_proximity: Optional[Union[dict[Union[str, RoiName], Union[dict, "Roi"]], list[Union[dict, "Roi"]]]] = empty_dict()
+    considered_bead_centers_axial_edge: Optional[Union[dict[Union[str, RoiName], Union[dict, "Roi"]], list[Union[dict, "Roi"]]]] = empty_dict()
+    considered_bead_centers_outlier: Optional[Union[dict[Union[str, RoiName], Union[dict, "Roi"]], list[Union[dict, "Roi"]]]] = empty_dict()
+    bead_properties: Optional[Union[str, TableName]] = None
+    image_properties: Optional[Union[str, TableName]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if not isinstance(self.analyzed_bead_centers, list):
-            self.analyzed_bead_centers = [self.analyzed_bead_centers] if self.analyzed_bead_centers is not None else []
-        self.analyzed_bead_centers = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.analyzed_bead_centers]
+        self._normalize_inlined_as_list(slot_name="analyzed_bead_centers", slot_type=Roi, key_name="name", keyed=True)
 
-        if not isinstance(self.considered_bead_centers_lateral_edge, list):
-            self.considered_bead_centers_lateral_edge = [self.considered_bead_centers_lateral_edge] if self.considered_bead_centers_lateral_edge is not None else []
-        self.considered_bead_centers_lateral_edge = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.considered_bead_centers_lateral_edge]
+        self._normalize_inlined_as_list(slot_name="considered_bead_centers_lateral_edge", slot_type=Roi, key_name="name", keyed=True)
 
-        if not isinstance(self.considered_bead_centers_self_proximity, list):
-            self.considered_bead_centers_self_proximity = [self.considered_bead_centers_self_proximity] if self.considered_bead_centers_self_proximity is not None else []
-        self.considered_bead_centers_self_proximity = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.considered_bead_centers_self_proximity]
+        self._normalize_inlined_as_list(slot_name="considered_bead_centers_self_proximity", slot_type=Roi, key_name="name", keyed=True)
 
-        if not isinstance(self.considered_bead_centers_axial_edge, list):
-            self.considered_bead_centers_axial_edge = [self.considered_bead_centers_axial_edge] if self.considered_bead_centers_axial_edge is not None else []
-        self.considered_bead_centers_axial_edge = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.considered_bead_centers_axial_edge]
+        self._normalize_inlined_as_list(slot_name="considered_bead_centers_axial_edge", slot_type=Roi, key_name="name", keyed=True)
 
-        if not isinstance(self.considered_bead_centers_outlier, list):
-            self.considered_bead_centers_outlier = [self.considered_bead_centers_outlier] if self.considered_bead_centers_outlier is not None else []
-        self.considered_bead_centers_outlier = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.considered_bead_centers_outlier]
+        self._normalize_inlined_as_list(slot_name="considered_bead_centers_outlier", slot_type=Roi, key_name="name", keyed=True)
 
-        if self.bead_properties is not None and not isinstance(self.bead_properties, Table):
-            self.bead_properties = Table(**as_dict(self.bead_properties))
+        if self.bead_properties is not None and not isinstance(self.bead_properties, TableName):
+            self.bead_properties = TableName(self.bead_properties)
 
-        if self.image_properties is not None and not isinstance(self.image_properties, Table):
-            self.image_properties = Table(**as_dict(self.image_properties))
+        if self.image_properties is not None and not isinstance(self.image_properties, TableName):
+            self.image_properties = TableName(self.image_properties)
 
         super().__post_init__(**kwargs)
 
@@ -2982,20 +3139,20 @@ class LightSourcePowerMeasurement(MeasurementsSeries):
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.LightSourcePowerMeasurement
 
     measurements: Union[Union[dict, Measurement], list[Union[dict, Measurement]]] = None
-    measuring_instrument: Union[dict, "Instrument"] = None
-    measured_device: Union[dict, "Device"] = None
+    measuring_instrument: Union[str, InstrumentName] = None
+    measured_device: Union[str, DeviceName] = None
     measuring_location: Optional[Union[str, "MeasuringLocationEnum"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.measuring_instrument):
             self.MissingRequiredField("measuring_instrument")
-        if not isinstance(self.measuring_instrument, Instrument):
-            self.measuring_instrument = Instrument(**as_dict(self.measuring_instrument))
+        if not isinstance(self.measuring_instrument, InstrumentName):
+            self.measuring_instrument = InstrumentName(self.measuring_instrument)
 
         if self._is_empty(self.measured_device):
             self.MissingRequiredField("measured_device")
-        if not isinstance(self.measured_device, Device):
-            self.measured_device = Device(**as_dict(self.measured_device))
+        if not isinstance(self.measured_device, DeviceName):
+            self.measured_device = DeviceName(self.measured_device)
 
         if self.measuring_location is not None and not isinstance(self.measuring_location, MeasuringLocationEnum):
             self.measuring_location = MeasuringLocationEnum(self.measuring_location)
@@ -3017,8 +3174,8 @@ class PowerMeasurement(YAMLRoot):
 
     measurement_datetime: Union[str, XSDDateTime] = None
     measuring_location: Optional[Union[str, "MeasuringLocationEnum"]] = None
-    light_source_id: Optional[str] = None
-    power_meter_id: Optional[str] = None
+    light_source: Optional[Union[str, LightSourceName]] = None
+    power_meter: Optional[str] = None
     power_set_point: Optional[float] = None
     power_mw: Optional[float] = None
     integration_time_seconds: Optional[float] = None
@@ -3032,11 +3189,11 @@ class PowerMeasurement(YAMLRoot):
         if self.measuring_location is not None and not isinstance(self.measuring_location, MeasuringLocationEnum):
             self.measuring_location = MeasuringLocationEnum(self.measuring_location)
 
-        if self.light_source_id is not None and not isinstance(self.light_source_id, str):
-            self.light_source_id = str(self.light_source_id)
+        if self.light_source is not None and not isinstance(self.light_source, LightSourceName):
+            self.light_source = LightSourceName(self.light_source)
 
-        if self.power_meter_id is not None and not isinstance(self.power_meter_id, str):
-            self.power_meter_id = str(self.power_meter_id)
+        if self.power_meter is not None and not isinstance(self.power_meter, str):
+            self.power_meter = str(self.power_meter)
 
         if self.power_set_point is not None and not isinstance(self.power_set_point, float):
             self.power_set_point = float(self.power_set_point)
@@ -3391,17 +3548,19 @@ class StageDriftInputData(MetricsInputData):
     class_name: ClassVar[str] = "StageDriftInputData"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.StageDriftInputData
 
-    beads_images: Union[Union[dict, "Image"], list[Union[dict, "Image"]]] = None
-    analysis_rois: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
+    beads_images: Union[Union[str, ImageName], list[Union[str, ImageName]]] = None
+    analysis_rois: Optional[Union[Union[str, RoiName], list[Union[str, RoiName]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.beads_images):
             self.MissingRequiredField("beads_images")
-        self._normalize_inlined_as_list(slot_name="beads_images", slot_type=Image, key_name="shape_x", keyed=False)
+        if not isinstance(self.beads_images, list):
+            self.beads_images = [self.beads_images] if self.beads_images is not None else []
+        self.beads_images = [v if isinstance(v, ImageName) else ImageName(v) for v in self.beads_images]
 
         if not isinstance(self.analysis_rois, list):
             self.analysis_rois = [self.analysis_rois] if self.analysis_rois is not None else []
-        self.analysis_rois = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.analysis_rois]
+        self.analysis_rois = [v if isinstance(v, RoiName) else RoiName(v) for v in self.analysis_rois]
 
         super().__post_init__(**kwargs)
 
@@ -3463,15 +3622,15 @@ class StageDriftOutput(MetricsOutput):
     processing_version: Union[str, list[str]] = None
     processing_datetime: Union[str, XSDDateTime] = None
     validated: Union[bool, Bool] = False
-    image_properties: Optional[Union[dict, "Table"]] = None
-    mean_square_displacements: Optional[Union[dict, "Table"]] = None
+    image_properties: Optional[Union[str, TableName]] = None
+    mean_square_displacements: Optional[Union[str, TableName]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.image_properties is not None and not isinstance(self.image_properties, Table):
-            self.image_properties = Table(**as_dict(self.image_properties))
+        if self.image_properties is not None and not isinstance(self.image_properties, TableName):
+            self.image_properties = TableName(self.image_properties)
 
-        if self.mean_square_displacements is not None and not isinstance(self.mean_square_displacements, Table):
-            self.mean_square_displacements = Table(**as_dict(self.mean_square_displacements))
+        if self.mean_square_displacements is not None and not isinstance(self.mean_square_displacements, TableName):
+            self.mean_square_displacements = TableName(self.mean_square_displacements)
 
         super().__post_init__(**kwargs)
 
@@ -4322,22 +4481,18 @@ class UserExperimentInputData(MetricsInputData):
     class_name: ClassVar[str] = "UserExperimentInputData"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.UserExperimentInputData
 
-    user_experiment_images: Union[Union[dict, "Image"], list[Union[dict, "Image"]]] = None
-    orthogonal_rois: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
-    profile_rois: Optional[Union[Union[dict, "Roi"], list[Union[dict, "Roi"]]]] = empty_list()
+    user_experiment_images: Union[dict[Union[str, ImageName], Union[dict, "Image"]], list[Union[dict, "Image"]]] = empty_dict()
+    orthogonal_rois: Optional[Union[dict[Union[str, RoiName], Union[dict, "Roi"]], list[Union[dict, "Roi"]]]] = empty_dict()
+    profile_rois: Optional[Union[dict[Union[str, RoiName], Union[dict, "Roi"]], list[Union[dict, "Roi"]]]] = empty_dict()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.user_experiment_images):
             self.MissingRequiredField("user_experiment_images")
-        self._normalize_inlined_as_list(slot_name="user_experiment_images", slot_type=Image, key_name="shape_x", keyed=False)
+        self._normalize_inlined_as_list(slot_name="user_experiment_images", slot_type=Image, key_name="name", keyed=True)
 
-        if not isinstance(self.orthogonal_rois, list):
-            self.orthogonal_rois = [self.orthogonal_rois] if self.orthogonal_rois is not None else []
-        self.orthogonal_rois = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.orthogonal_rois]
+        self._normalize_inlined_as_list(slot_name="orthogonal_rois", slot_type=Roi, key_name="name", keyed=True)
 
-        if not isinstance(self.profile_rois, list):
-            self.profile_rois = [self.profile_rois] if self.profile_rois is not None else []
-        self.profile_rois = [v if isinstance(v, Roi) else Roi(**as_dict(v)) for v in self.profile_rois]
+        self._normalize_inlined_as_list(slot_name="profile_rois", slot_type=Roi, key_name="name", keyed=True)
 
         super().__post_init__(**kwargs)
 
@@ -4383,18 +4538,16 @@ class UserExperimentOutput(MetricsOutput):
     processing_version: Union[str, list[str]] = None
     processing_datetime: Union[str, XSDDateTime] = None
     validated: Union[bool, Bool] = False
-    intensity_profiles: Optional[Union[Union[dict, "Table"], list[Union[dict, "Table"]]]] = empty_list()
-    orthogonal_images: Optional[Union[Union[dict, "OrthogonalImage"], list[Union[dict, "OrthogonalImage"]]]] = empty_list()
-    fft_images: Optional[Union[Union[dict, "Image"], list[Union[dict, "Image"]]]] = empty_list()
+    intensity_profiles: Optional[Union[dict[Union[str, TableName], Union[dict, "Table"]], list[Union[dict, "Table"]]]] = empty_dict()
+    orthogonal_images: Optional[Union[dict[Union[str, OrthogonalImageName], Union[dict, "OrthogonalImage"]], list[Union[dict, "OrthogonalImage"]]]] = empty_dict()
+    fft_images: Optional[Union[dict[Union[str, ImageName], Union[dict, "Image"]], list[Union[dict, "Image"]]]] = empty_dict()
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if not isinstance(self.intensity_profiles, list):
-            self.intensity_profiles = [self.intensity_profiles] if self.intensity_profiles is not None else []
-        self.intensity_profiles = [v if isinstance(v, Table) else Table(**as_dict(v)) for v in self.intensity_profiles]
+        self._normalize_inlined_as_list(slot_name="intensity_profiles", slot_type=Table, key_name="name", keyed=True)
 
-        self._normalize_inlined_as_list(slot_name="orthogonal_images", slot_type=OrthogonalImage, key_name="shape_x", keyed=False)
+        self._normalize_inlined_as_list(slot_name="orthogonal_images", slot_type=OrthogonalImage, key_name="name", keyed=True)
 
-        self._normalize_inlined_as_list(slot_name="fft_images", slot_type=Image, key_name="shape_x", keyed=False)
+        self._normalize_inlined_as_list(slot_name="fft_images", slot_type=Image, key_name="name", keyed=True)
 
         super().__post_init__(**kwargs)
 
@@ -4488,12 +4641,14 @@ class NamedObject(YAMLRoot):
     class_name: ClassVar[str] = "NamedObject"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.NamedObject
 
-    name: Optional[str] = None
+    name: Union[str, NamedObjectName] = None
     description: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.name is not None and not isinstance(self.name, str):
-            self.name = str(self.name)
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, NamedObjectName):
+            self.name = NamedObjectName(self.name)
 
         if self.description is not None and not isinstance(self.description, str):
             self.description = str(self.description)
@@ -4513,6 +4668,7 @@ class MetricsObject(NamedObject):
     class_name: ClassVar[str] = "MetricsObject"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.MetricsObject
 
+    name: Union[str, MetricsObjectName] = None
     data_reference: Optional[Union[dict, "DataReference"]] = None
     linked_references: Optional[Union[Union[dict, "DataReference"], list[Union[dict, "DataReference"]]]] = empty_list()
 
@@ -4539,12 +4695,18 @@ class Comment(MetricsObject):
     class_name: ClassVar[str] = "Comment"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.Comment
 
+    name: Union[str, CommentName] = None
     comment_datetime: Union[str, XSDDateTime] = None
     comment_type: Union[str, "CommentTypesEnum"] = None
     text: str = None
-    author: Optional[Union[dict, "Experimenter"]] = None
+    author: Optional[Union[str, ExperimenterName]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, CommentName):
+            self.name = CommentName(self.name)
+
         if self._is_empty(self.comment_datetime):
             self.MissingRequiredField("comment_datetime")
         if not isinstance(self.comment_datetime, XSDDateTime):
@@ -4560,8 +4722,8 @@ class Comment(MetricsObject):
         if not isinstance(self.text, str):
             self.text = str(self.text)
 
-        if self.author is not None and not isinstance(self.author, Experimenter):
-            self.author = Experimenter(**as_dict(self.author))
+        if self.author is not None and not isinstance(self.author, ExperimenterName):
+            self.author = ExperimenterName(self.author)
 
         super().__post_init__(**kwargs)
 
@@ -4578,10 +4740,16 @@ class MetricsDatasetCollection(MetricsObject):
     class_name: ClassVar[str] = "MetricsDatasetCollection"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.MetricsDatasetCollection
 
-    dataset_collection: Optional[Union[Union[dict, "MetricsDataset"], list[Union[dict, "MetricsDataset"]]]] = empty_list()
+    name: Union[str, MetricsDatasetCollectionName] = None
+    dataset_collection: Optional[Union[dict[Union[str, MetricsDatasetName], Union[dict, "MetricsDataset"]], list[Union[dict, "MetricsDataset"]]]] = empty_dict()
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        self._normalize_inlined_as_list(slot_name="dataset_collection", slot_type=MetricsDataset, key_name="acquisition_start_datetime", keyed=False)
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, MetricsDatasetCollectionName):
+            self.name = MetricsDatasetCollectionName(self.name)
+
+        self._normalize_inlined_as_list(slot_name="dataset_collection", slot_type=MetricsDataset, key_name="name", keyed=True)
 
         super().__post_init__(**kwargs)
 
@@ -4599,9 +4767,15 @@ class HarmonizedMetricsDatasetCollection(MetricsDatasetCollection):
     class_name: ClassVar[str] = "HarmonizedMetricsDatasetCollection"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.HarmonizedMetricsDatasetCollection
 
+    name: Union[str, HarmonizedMetricsDatasetCollectionName] = None
     dataset_class: str = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, HarmonizedMetricsDatasetCollectionName):
+            self.name = HarmonizedMetricsDatasetCollectionName(self.name)
+
         if self._is_empty(self.dataset_class):
             self.MissingRequiredField("dataset_class")
         if not isinstance(self.dataset_class, str):
@@ -4622,20 +4796,21 @@ class MetricsDataset(MetricsObject):
     class_name: ClassVar[str] = "MetricsDataset"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.MetricsDataset
 
-    microscope: Union[dict, "Microscope"] = None
+    name: Union[str, MetricsDatasetName] = None
+    input_data: Union[dict, MetaObject] = None
+    microscope: Union[str, MicroscopeName] = None
     acquisition_start_datetime: Union[str, XSDDateTime] = None
     acquisition_end_datetime: Union[str, XSDDateTime] = None
-    input_data: Union[dict, MetricsInputData] = None
     processed: Union[bool, Bool] = False
-    experimenter: Optional[Union[dict, "Experimenter"]] = None
-    acquisition_protocol: Optional[Union[dict, "Protocol"]] = None
-    output: Optional[Union[dict, MetricsOutput]] = None
+    output: Optional[Union[dict, MetaObject]] = None
+    experimenter: Optional[Union[str, ExperimenterName]] = None
+    acquisition_protocol: Optional[Union[str, ProtocolName]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.microscope):
             self.MissingRequiredField("microscope")
-        if not isinstance(self.microscope, Microscope):
-            self.microscope = Microscope(**as_dict(self.microscope))
+        if not isinstance(self.microscope, MicroscopeName):
+            self.microscope = MicroscopeName(self.microscope)
 
         if self._is_empty(self.acquisition_start_datetime):
             self.MissingRequiredField("acquisition_start_datetime")
@@ -4652,19 +4827,11 @@ class MetricsDataset(MetricsObject):
         if not isinstance(self.processed, Bool):
             self.processed = Bool(self.processed)
 
-        if self._is_empty(self.input_data):
-            self.MissingRequiredField("input_data")
-        if not isinstance(self.input_data, MetricsInputData):
-            self.input_data = MetricsInputData()
+        if self.experimenter is not None and not isinstance(self.experimenter, ExperimenterName):
+            self.experimenter = ExperimenterName(self.experimenter)
 
-        if self.experimenter is not None and not isinstance(self.experimenter, Experimenter):
-            self.experimenter = Experimenter(**as_dict(self.experimenter))
-
-        if self.acquisition_protocol is not None and not isinstance(self.acquisition_protocol, Protocol):
-            self.acquisition_protocol = Protocol(**as_dict(self.acquisition_protocol))
-
-        if self.output is not None and not isinstance(self.output, MetricsOutput):
-            self.output = MetricsOutput(**as_dict(self.output))
+        if self.acquisition_protocol is not None and not isinstance(self.acquisition_protocol, ProtocolName):
+            self.acquisition_protocol = ProtocolName(self.acquisition_protocol)
 
         super().__post_init__(**kwargs)
 
@@ -4681,13 +4848,14 @@ class Table(MetricsObject):
     class_name: ClassVar[str] = "Table"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.Table
 
-    columns: Union[Union[dict, "Column"], list[Union[dict, "Column"]]] = None
+    name: Union[str, TableName] = None
+    columns: Union[dict[Union[str, ColumnName], Union[dict, "Column"]], list[Union[dict, "Column"]]] = empty_dict()
     table_data: Optional[Union[dict, MetaObject]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.columns):
             self.MissingRequiredField("columns")
-        self._normalize_inlined_as_list(slot_name="columns", slot_type=Column, key_name="data_type", keyed=False)
+        self._normalize_inlined_as_list(slot_name="columns", slot_type=Column, key_name="name", keyed=True)
 
         super().__post_init__(**kwargs)
 
@@ -4704,16 +4872,22 @@ class FieldIlluminationDataset(MetricsDataset):
     class_name: ClassVar[str] = "FieldIlluminationDataset"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.FieldIlluminationDataset
 
-    microscope: Union[dict, "Microscope"] = None
+    name: Union[str, FieldIlluminationDatasetName] = None
+    microscope: Union[str, MicroscopeName] = None
     acquisition_start_datetime: Union[str, XSDDateTime] = None
     acquisition_end_datetime: Union[str, XSDDateTime] = None
     input_data: Union[dict, FieldIlluminationInputData] = None
     processed: Union[bool, Bool] = False
     input_parameters: Optional[Union[dict, FieldIlluminationInputParameters]] = None
     output: Optional[Union[dict, FieldIlluminationOutput]] = None
-    sample: Optional[Union[dict, "HomogeneousField"]] = None
+    sample: Optional[Union[str, HomogeneousFieldName]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, FieldIlluminationDatasetName):
+            self.name = FieldIlluminationDatasetName(self.name)
+
         if self._is_empty(self.input_data):
             self.MissingRequiredField("input_data")
         if not isinstance(self.input_data, FieldIlluminationInputData):
@@ -4725,8 +4899,8 @@ class FieldIlluminationDataset(MetricsDataset):
         if self.output is not None and not isinstance(self.output, FieldIlluminationOutput):
             self.output = FieldIlluminationOutput(**as_dict(self.output))
 
-        if self.sample is not None and not isinstance(self.sample, HomogeneousField):
-            self.sample = HomogeneousField(**as_dict(self.sample))
+        if self.sample is not None and not isinstance(self.sample, HomogeneousFieldName):
+            self.sample = HomogeneousFieldName(self.sample)
 
         super().__post_init__(**kwargs)
 
@@ -4743,16 +4917,22 @@ class PSFBeadsDataset(MetricsDataset):
     class_name: ClassVar[str] = "PSFBeadsDataset"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.PSFBeadsDataset
 
-    microscope: Union[dict, "Microscope"] = None
+    name: Union[str, PSFBeadsDatasetName] = None
+    microscope: Union[str, MicroscopeName] = None
     acquisition_start_datetime: Union[str, XSDDateTime] = None
     acquisition_end_datetime: Union[str, XSDDateTime] = None
     input_data: Union[dict, PSFBeadsInputData] = None
     processed: Union[bool, Bool] = False
     input_parameters: Optional[Union[dict, PSFBeadsInputParameters]] = None
     output: Optional[Union[dict, PSFBeadsOutput]] = None
-    sample: Optional[Union[dict, "PSFBeads"]] = None
+    sample: Optional[Union[str, PSFBeadsName]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, PSFBeadsDatasetName):
+            self.name = PSFBeadsDatasetName(self.name)
+
         if self._is_empty(self.input_data):
             self.MissingRequiredField("input_data")
         if not isinstance(self.input_data, PSFBeadsInputData):
@@ -4764,8 +4944,8 @@ class PSFBeadsDataset(MetricsDataset):
         if self.output is not None and not isinstance(self.output, PSFBeadsOutput):
             self.output = PSFBeadsOutput(**as_dict(self.output))
 
-        if self.sample is not None and not isinstance(self.sample, PSFBeads):
-            self.sample = PSFBeads(**as_dict(self.sample))
+        if self.sample is not None and not isinstance(self.sample, PSFBeadsName):
+            self.sample = PSFBeadsName(self.sample)
 
         super().__post_init__(**kwargs)
 
@@ -4782,16 +4962,22 @@ class CoRegistrationDataset(MetricsDataset):
     class_name: ClassVar[str] = "CoRegistrationDataset"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.CoRegistrationDataset
 
-    microscope: Union[dict, "Microscope"] = None
+    name: Union[str, CoRegistrationDatasetName] = None
+    microscope: Union[str, MicroscopeName] = None
     acquisition_start_datetime: Union[str, XSDDateTime] = None
     acquisition_end_datetime: Union[str, XSDDateTime] = None
     input_data: Union[dict, CoRegistrationInputData] = None
     processed: Union[bool, Bool] = False
     input_parameters: Optional[Union[dict, CoRegistrationInputParameters]] = None
     output: Optional[Union[dict, CoRegistrationOutput]] = None
-    sample: Optional[Union[dict, "MultiWavelengthBeads"]] = None
+    sample: Optional[Union[str, MultiWavelengthBeadsName]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, CoRegistrationDatasetName):
+            self.name = CoRegistrationDatasetName(self.name)
+
         if self._is_empty(self.input_data):
             self.MissingRequiredField("input_data")
         if not isinstance(self.input_data, CoRegistrationInputData):
@@ -4803,8 +4989,8 @@ class CoRegistrationDataset(MetricsDataset):
         if self.output is not None and not isinstance(self.output, CoRegistrationOutput):
             self.output = CoRegistrationOutput(**as_dict(self.output))
 
-        if self.sample is not None and not isinstance(self.sample, MultiWavelengthBeads):
-            self.sample = MultiWavelengthBeads(**as_dict(self.sample))
+        if self.sample is not None and not isinstance(self.sample, MultiWavelengthBeadsName):
+            self.sample = MultiWavelengthBeadsName(self.sample)
 
         super().__post_init__(**kwargs)
 
@@ -4821,7 +5007,8 @@ class LightSourcePowerDataset(MetricsDataset):
     class_name: ClassVar[str] = "LightSourcePowerDataset"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.LightSourcePowerDataset
 
-    microscope: Union[dict, "Microscope"] = None
+    name: Union[str, LightSourcePowerDatasetName] = None
+    microscope: Union[str, MicroscopeName] = None
     acquisition_start_datetime: Union[str, XSDDateTime] = None
     acquisition_end_datetime: Union[str, XSDDateTime] = None
     input_data: Union[dict, LightSourcePowerInputData] = None
@@ -4830,6 +5017,11 @@ class LightSourcePowerDataset(MetricsDataset):
     output: Optional[Union[dict, LightSourcePowerOutput]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, LightSourcePowerDatasetName):
+            self.name = LightSourcePowerDatasetName(self.name)
+
         if self._is_empty(self.input_data):
             self.MissingRequiredField("input_data")
         if not isinstance(self.input_data, LightSourcePowerInputData):
@@ -4856,16 +5048,22 @@ class StageDriftDataset(MetricsDataset):
     class_name: ClassVar[str] = "StageDriftDataset"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.StageDriftDataset
 
-    microscope: Union[dict, "Microscope"] = None
+    name: Union[str, StageDriftDatasetName] = None
+    microscope: Union[str, MicroscopeName] = None
     acquisition_start_datetime: Union[str, XSDDateTime] = None
     acquisition_end_datetime: Union[str, XSDDateTime] = None
     input_data: Union[dict, StageDriftInputData] = None
     processed: Union[bool, Bool] = False
     input_parameters: Optional[Union[dict, StageDriftInputParameters]] = None
     output: Optional[Union[dict, StageDriftOutput]] = None
-    sample: Optional[Union[dict, "NonPSFBeads"]] = None
+    sample: Optional[Union[str, NonPSFBeadsName]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, StageDriftDatasetName):
+            self.name = StageDriftDatasetName(self.name)
+
         if self._is_empty(self.input_data):
             self.MissingRequiredField("input_data")
         if not isinstance(self.input_data, StageDriftInputData):
@@ -4877,8 +5075,8 @@ class StageDriftDataset(MetricsDataset):
         if self.output is not None and not isinstance(self.output, StageDriftOutput):
             self.output = StageDriftOutput(**as_dict(self.output))
 
-        if self.sample is not None and not isinstance(self.sample, NonPSFBeads):
-            self.sample = NonPSFBeads(**as_dict(self.sample))
+        if self.sample is not None and not isinstance(self.sample, NonPSFBeadsName):
+            self.sample = NonPSFBeadsName(self.sample)
 
         super().__post_init__(**kwargs)
 
@@ -4895,16 +5093,22 @@ class UserExperimentDataset(MetricsDataset):
     class_name: ClassVar[str] = "UserExperimentDataset"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.UserExperimentDataset
 
-    microscope: Union[dict, "Microscope"] = None
+    name: Union[str, UserExperimentDatasetName] = None
+    microscope: Union[str, MicroscopeName] = None
     acquisition_start_datetime: Union[str, XSDDateTime] = None
     acquisition_end_datetime: Union[str, XSDDateTime] = None
     input_data: Union[dict, UserExperimentInputData] = None
     processed: Union[bool, Bool] = False
     input_parameters: Optional[Union[dict, UserExperimentInputParameters]] = None
     output: Optional[Union[dict, UserExperimentOutput]] = None
-    sample: Optional[Union[dict, "UserExperiment"]] = None
+    sample: Optional[Union[str, UserExperimentName]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, UserExperimentDatasetName):
+            self.name = UserExperimentDatasetName(self.name)
+
         if self._is_empty(self.input_data):
             self.MissingRequiredField("input_data")
         if not isinstance(self.input_data, UserExperimentInputData):
@@ -4916,8 +5120,8 @@ class UserExperimentDataset(MetricsDataset):
         if self.output is not None and not isinstance(self.output, UserExperimentOutput):
             self.output = UserExperimentOutput(**as_dict(self.output))
 
-        if self.sample is not None and not isinstance(self.sample, UserExperiment):
-            self.sample = UserExperiment(**as_dict(self.sample))
+        if self.sample is not None and not isinstance(self.sample, UserExperimentName):
+            self.sample = UserExperimentName(self.sample)
 
         super().__post_init__(**kwargs)
 
@@ -4997,14 +5201,14 @@ class MicroscopeCollection(YAMLRoot):
     class_name: ClassVar[str] = "MicroscopeCollection"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.MicroscopeCollection
 
-    microscope_collection: Union[Union[dict, "Microscope"], list[Union[dict, "Microscope"]]] = None
+    microscope_collection: Union[Union[str, MicroscopeName], list[Union[str, MicroscopeName]]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.microscope_collection):
             self.MissingRequiredField("microscope_collection")
         if not isinstance(self.microscope_collection, list):
             self.microscope_collection = [self.microscope_collection] if self.microscope_collection is not None else []
-        self.microscope_collection = [v if isinstance(v, Microscope) else Microscope(**as_dict(v)) for v in self.microscope_collection]
+        self.microscope_collection = [v if isinstance(v, MicroscopeName) else MicroscopeName(v) for v in self.microscope_collection]
 
         super().__post_init__(**kwargs)
 
@@ -5021,11 +5225,17 @@ class Device(NamedObject):
     class_name: ClassVar[str] = "Device"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.Device
 
+    name: Union[str, DeviceName] = None
     manufacturer: Optional[str] = None
     model: Optional[str] = None
     serial_number: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, DeviceName):
+            self.name = DeviceName(self.name)
+
         if self.manufacturer is not None and not isinstance(self.manufacturer, str):
             self.manufacturer = str(self.manufacturer)
 
@@ -5065,6 +5275,7 @@ class LightSource(Device):
         super().__post_init__(**kwargs)
 
 
+@dataclass(repr=False)
 class Instrument(Device):
     """
     A device specifically designed or configured to observe, measure, detect, analyse, or assess properties,
@@ -5076,6 +5287,16 @@ class Instrument(Device):
     class_class_curie: ClassVar[str] = "microscopemetrics_schema:limi/Instrument"
     class_name: ClassVar[str] = "Instrument"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.Instrument
+
+    name: Union[str, InstrumentName] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, InstrumentName):
+            self.name = InstrumentName(self.name)
+
+        super().__post_init__(**kwargs)
 
 
 @dataclass(repr=False)
@@ -5113,11 +5334,17 @@ class Microscope(Instrument):
     class_name: ClassVar[str] = "Microscope"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.Microscope
 
+    name: Union[str, MicroscopeName] = None
     microscope_type: Optional[Union[Union[str, "MicroscopeTypeEnum"], list[Union[str, "MicroscopeTypeEnum"]]]] = empty_list()
     data_reference: Optional[Union[dict, DataReference]] = None
     linked_references: Optional[Union[Union[dict, DataReference], list[Union[dict, DataReference]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, MicroscopeName):
+            self.name = MicroscopeName(self.name)
+
         if not isinstance(self.microscope_type, list):
             self.microscope_type = [self.microscope_type] if self.microscope_type is not None else []
         self.microscope_type = [v if isinstance(v, MicroscopeTypeEnum) else MicroscopeTypeEnum(v) for v in self.microscope_type]
@@ -5144,6 +5371,7 @@ class Sample(NamedObject):
     class_name: ClassVar[str] = "Sample"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.Sample
 
+    name: Union[str, SampleName] = None
     preparation_protocol: Union[dict, "Protocol"] = None
     preparation_datetime: Optional[Union[str, XSDDateTime]] = None
 
@@ -5171,6 +5399,7 @@ class HomogeneousField(Sample):
     class_name: ClassVar[str] = "HomogeneousField"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.HomogeneousField
 
+    name: Union[str, HomogeneousFieldName] = None
     preparation_protocol: Union[dict, "Protocol"] = None
 
 @dataclass(repr=False)
@@ -5185,7 +5414,17 @@ class FluorescentHomogeneousThickField(HomogeneousField):
     class_name: ClassVar[str] = "FluorescentHomogeneousThickField"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.FluorescentHomogeneousThickField
 
+    name: Union[str, FluorescentHomogeneousThickFieldName] = None
     preparation_protocol: Union[dict, "Protocol"] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, FluorescentHomogeneousThickFieldName):
+            self.name = FluorescentHomogeneousThickFieldName(self.name)
+
+        super().__post_init__(**kwargs)
+
 
 @dataclass(repr=False)
 class FluorescentHomogeneousThinField(HomogeneousField):
@@ -5199,7 +5438,17 @@ class FluorescentHomogeneousThinField(HomogeneousField):
     class_name: ClassVar[str] = "FluorescentHomogeneousThinField"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.FluorescentHomogeneousThinField
 
+    name: Union[str, FluorescentHomogeneousThinFieldName] = None
     preparation_protocol: Union[dict, "Protocol"] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, FluorescentHomogeneousThinFieldName):
+            self.name = FluorescentHomogeneousThinFieldName(self.name)
+
+        super().__post_init__(**kwargs)
+
 
 @dataclass(repr=False)
 class FLuorescentBeads(Sample):
@@ -5213,6 +5462,7 @@ class FLuorescentBeads(Sample):
     class_name: ClassVar[str] = "FLuorescentBeads"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.FLuorescentBeads
 
+    name: Union[str, FLuorescentBeadsName] = None
     preparation_protocol: Union[dict, "Protocol"] = None
     bead_diameter_micron: float = None
     excitation_wavelengths_nm: Union[float, list[float]] = None
@@ -5251,10 +5501,20 @@ class MultiWavelengthBeads(FLuorescentBeads):
     class_name: ClassVar[str] = "MultiWavelengthBeads"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.MultiWavelengthBeads
 
+    name: Union[str, MultiWavelengthBeadsName] = None
     preparation_protocol: Union[dict, "Protocol"] = None
     bead_diameter_micron: float = None
     excitation_wavelengths_nm: Union[float, list[float]] = None
     emission_wavelengths_nm: Union[float, list[float]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, MultiWavelengthBeadsName):
+            self.name = MultiWavelengthBeadsName(self.name)
+
+        super().__post_init__(**kwargs)
+
 
 @dataclass(repr=False)
 class PSFBeads(FLuorescentBeads):
@@ -5268,10 +5528,20 @@ class PSFBeads(FLuorescentBeads):
     class_name: ClassVar[str] = "PSFBeads"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.PSFBeads
 
+    name: Union[str, PSFBeadsName] = None
     preparation_protocol: Union[dict, "Protocol"] = None
     bead_diameter_micron: float = None
     excitation_wavelengths_nm: Union[float, list[float]] = None
     emission_wavelengths_nm: Union[float, list[float]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, PSFBeadsName):
+            self.name = PSFBeadsName(self.name)
+
+        super().__post_init__(**kwargs)
+
 
 @dataclass(repr=False)
 class NonPSFBeads(FLuorescentBeads):
@@ -5285,10 +5555,20 @@ class NonPSFBeads(FLuorescentBeads):
     class_name: ClassVar[str] = "NonPSFBeads"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.NonPSFBeads
 
+    name: Union[str, NonPSFBeadsName] = None
     preparation_protocol: Union[dict, "Protocol"] = None
     bead_diameter_micron: float = None
     excitation_wavelengths_nm: Union[float, list[float]] = None
     emission_wavelengths_nm: Union[float, list[float]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, NonPSFBeadsName):
+            self.name = NonPSFBeadsName(self.name)
+
+        super().__post_init__(**kwargs)
+
 
 @dataclass(repr=False)
 class LightSourcePower(Sample):
@@ -5302,7 +5582,17 @@ class LightSourcePower(Sample):
     class_name: ClassVar[str] = "LightSourcePower"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.LightSourcePower
 
+    name: Union[str, LightSourcePowerName] = None
     preparation_protocol: Union[dict, "Protocol"] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, LightSourcePowerName):
+            self.name = LightSourcePowerName(self.name)
+
+        super().__post_init__(**kwargs)
+
 
 @dataclass(repr=False)
 class UserExperiment(Sample):
@@ -5316,7 +5606,17 @@ class UserExperiment(Sample):
     class_name: ClassVar[str] = "UserExperiment"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.UserExperiment
 
+    name: Union[str, UserExperimentName] = None
     preparation_protocol: Union[dict, "Protocol"] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, UserExperimentName):
+            self.name = UserExperimentName(self.name)
+
+        super().__post_init__(**kwargs)
+
 
 @dataclass(repr=False)
 class Protocol(NamedObject):
@@ -5330,11 +5630,17 @@ class Protocol(NamedObject):
     class_name: ClassVar[str] = "Protocol"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.Protocol
 
+    name: Union[str, ProtocolName] = None
     version: str = None
     url: str = None
-    authors: Optional[Union[Union[dict, "Experimenter"], list[Union[dict, "Experimenter"]]]] = empty_list()
+    authors: Optional[Union[Union[str, ExperimenterName], list[Union[str, ExperimenterName]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, ProtocolName):
+            self.name = ProtocolName(self.name)
+
         if self._is_empty(self.version):
             self.MissingRequiredField("version")
         if not isinstance(self.version, str):
@@ -5347,7 +5653,7 @@ class Protocol(NamedObject):
 
         if not isinstance(self.authors, list):
             self.authors = [self.authors] if self.authors is not None else []
-        self.authors = [v if isinstance(v, Experimenter) else Experimenter(**as_dict(v)) for v in self.authors]
+        self.authors = [v if isinstance(v, ExperimenterName) else ExperimenterName(v) for v in self.authors]
 
         super().__post_init__(**kwargs)
 
@@ -5364,9 +5670,15 @@ class Experimenter(NamedObject):
     class_name: ClassVar[str] = "Experimenter"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.Experimenter
 
+    name: Union[str, ExperimenterName] = None
     orcid: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, ExperimenterName):
+            self.name = ExperimenterName(self.name)
+
         if self.orcid is not None and not isinstance(self.orcid, str):
             self.orcid = str(self.orcid)
 
@@ -5385,6 +5697,7 @@ class Image(NamedObject):
     class_name: ClassVar[str] = "Image"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.Image
 
+    name: Union[str, ImageName] = None
     shape_x: int = None
     shape_y: int = None
     shape_z: int = 1
@@ -5398,8 +5711,15 @@ class Image(NamedObject):
     channel_series: Optional[Union[dict, "ChannelSeries"]] = None
     source_images: Optional[Union[Union[dict, DataReference], list[Union[dict, DataReference]]]] = empty_list()
     array_data: Optional[Union[dict, MetaObject]] = None
+    data_reference: Optional[Union[dict, DataReference]] = None
+    linked_references: Optional[Union[Union[dict, DataReference], list[Union[dict, DataReference]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, ImageName):
+            self.name = ImageName(self.name)
+
         if self._is_empty(self.shape_x):
             self.MissingRequiredField("shape_x")
         if not isinstance(self.shape_x, int):
@@ -5447,6 +5767,13 @@ class Image(NamedObject):
             self.source_images = [self.source_images] if self.source_images is not None else []
         self.source_images = [v if isinstance(v, DataReference) else DataReference(**as_dict(v)) for v in self.source_images]
 
+        if self.data_reference is not None and not isinstance(self.data_reference, DataReference):
+            self.data_reference = DataReference(**as_dict(self.data_reference))
+
+        if not isinstance(self.linked_references, list):
+            self.linked_references = [self.linked_references] if self.linked_references is not None else []
+        self.linked_references = [v if isinstance(v, DataReference) else DataReference(**as_dict(v)) for v in self.linked_references]
+
         super().__post_init__(**kwargs)
 
 
@@ -5462,11 +5789,21 @@ class ImageMask(Image):
     class_name: ClassVar[str] = "ImageMask"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.ImageMask
 
+    name: Union[str, ImageMaskName] = None
     shape_x: int = None
     shape_y: int = None
     shape_z: int = 1
     shape_c: int = 1
     shape_t: int = 1
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, ImageMaskName):
+            self.name = ImageMaskName(self.name)
+
+        super().__post_init__(**kwargs)
+
 
 @dataclass(repr=False)
 class OrthogonalImage(Image):
@@ -5480,19 +5817,25 @@ class OrthogonalImage(Image):
     class_name: ClassVar[str] = "OrthogonalImage"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.OrthogonalImage
 
+    name: Union[str, OrthogonalImageName] = None
     shape_x: int = None
     shape_y: int = None
-    source_roi: Union[dict, "Roi"] = None
+    source_roi: Union[str, RoiName] = None
     axis: Union[str, "PlaneAxisEnum"] = None
     shape_z: int = 1
     shape_c: int = 1
     shape_t: int = 1
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, OrthogonalImageName):
+            self.name = OrthogonalImageName(self.name)
+
         if self._is_empty(self.source_roi):
             self.MissingRequiredField("source_roi")
-        if not isinstance(self.source_roi, Roi):
-            self.source_roi = Roi(**as_dict(self.source_roi))
+        if not isinstance(self.source_roi, RoiName):
+            self.source_roi = RoiName(self.source_roi)
 
         if self._is_empty(self.axis):
             self.MissingRequiredField("axis")
@@ -5514,14 +5857,14 @@ class ChannelSeries(YAMLRoot):
     class_name: ClassVar[str] = "ChannelSeries"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.ChannelSeries
 
-    channels: Union[Union[dict, "Channel"], list[Union[dict, "Channel"]]] = None
+    channels: Union[Union[str, ChannelName], list[Union[str, ChannelName]]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.channels):
             self.MissingRequiredField("channels")
         if not isinstance(self.channels, list):
             self.channels = [self.channels] if self.channels is not None else []
-        self.channels = [v if isinstance(v, Channel) else Channel(**as_dict(v)) for v in self.channels]
+        self.channels = [v if isinstance(v, ChannelName) else ChannelName(v) for v in self.channels]
 
         super().__post_init__(**kwargs)
 
@@ -5538,15 +5881,30 @@ class Channel(NamedObject):
     class_name: ClassVar[str] = "Channel"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.Channel
 
+    name: Union[str, ChannelName] = None
     excitation_wavelength_nm: Optional[float] = None
     emission_wavelength_nm: Optional[float] = None
+    data_reference: Optional[Union[dict, DataReference]] = None
+    linked_references: Optional[Union[Union[dict, DataReference], list[Union[dict, DataReference]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, ChannelName):
+            self.name = ChannelName(self.name)
+
         if self.excitation_wavelength_nm is not None and not isinstance(self.excitation_wavelength_nm, float):
             self.excitation_wavelength_nm = float(self.excitation_wavelength_nm)
 
         if self.emission_wavelength_nm is not None and not isinstance(self.emission_wavelength_nm, float):
             self.emission_wavelength_nm = float(self.emission_wavelength_nm)
+
+        if self.data_reference is not None and not isinstance(self.data_reference, DataReference):
+            self.data_reference = DataReference(**as_dict(self.data_reference))
+
+        if not isinstance(self.linked_references, list):
+            self.linked_references = [self.linked_references] if self.linked_references is not None else []
+        self.linked_references = [v if isinstance(v, DataReference) else DataReference(**as_dict(v)) for v in self.linked_references]
 
         super().__post_init__(**kwargs)
 
@@ -5587,11 +5945,17 @@ class Column(NamedObject):
     class_name: ClassVar[str] = "Column"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.Column
 
+    name: Union[str, ColumnName] = None
     data_type: str = "str"
     source_reference: Optional[Union[dict, DataReference]] = None
     values: Optional[Union[str, list[str]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, ColumnName):
+            self.name = ColumnName(self.name)
+
         if self._is_empty(self.data_type):
             self.MissingRequiredField("data_type")
         if not isinstance(self.data_type, str):
@@ -5688,29 +6052,40 @@ class Roi(NamedObject):
     class_name: ClassVar[str] = "Roi"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.Roi
 
-    points: Optional[Union[Union[dict, "Point"], list[Union[dict, "Point"]]]] = empty_list()
-    lines: Optional[Union[Union[dict, "Line"], list[Union[dict, "Line"]]]] = empty_list()
-    rectangles: Optional[Union[Union[dict, "Rectangle"], list[Union[dict, "Rectangle"]]]] = empty_list()
-    ellipses: Optional[Union[Union[dict, "Ellipse"], list[Union[dict, "Ellipse"]]]] = empty_list()
-    polygons: Optional[Union[Union[dict, "Polygon"], list[Union[dict, "Polygon"]]]] = empty_list()
-    masks: Optional[Union[Union[dict, "Mask"], list[Union[dict, "Mask"]]]] = empty_list()
+    name: Union[str, RoiName] = None
+    points: Optional[Union[dict[Union[str, PointName], Union[dict, "Point"]], list[Union[dict, "Point"]]]] = empty_dict()
+    lines: Optional[Union[dict[Union[str, LineName], Union[dict, "Line"]], list[Union[dict, "Line"]]]] = empty_dict()
+    rectangles: Optional[Union[dict[Union[str, RectangleName], Union[dict, "Rectangle"]], list[Union[dict, "Rectangle"]]]] = empty_dict()
+    ellipses: Optional[Union[dict[Union[str, EllipseName], Union[dict, "Ellipse"]], list[Union[dict, "Ellipse"]]]] = empty_dict()
+    polygons: Optional[Union[dict[Union[str, PolygonName], Union[dict, "Polygon"]], list[Union[dict, "Polygon"]]]] = empty_dict()
+    masks: Optional[Union[dict[Union[str, MaskName], Union[dict, "Mask"]], list[Union[dict, "Mask"]]]] = empty_dict()
+    data_reference: Optional[Union[dict, DataReference]] = None
+    linked_references: Optional[Union[Union[dict, DataReference], list[Union[dict, DataReference]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if not isinstance(self.points, list):
-            self.points = [self.points] if self.points is not None else []
-        self.points = [v if isinstance(v, Point) else Point(**as_dict(v)) for v in self.points]
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, RoiName):
+            self.name = RoiName(self.name)
 
-        if not isinstance(self.lines, list):
-            self.lines = [self.lines] if self.lines is not None else []
-        self.lines = [v if isinstance(v, Line) else Line(**as_dict(v)) for v in self.lines]
+        self._normalize_inlined_as_list(slot_name="points", slot_type=Point, key_name="name", keyed=True)
 
-        self._normalize_inlined_as_list(slot_name="rectangles", slot_type=Rectangle, key_name="width", keyed=False)
+        self._normalize_inlined_as_list(slot_name="lines", slot_type=Line, key_name="name", keyed=True)
 
-        self._normalize_inlined_as_list(slot_name="ellipses", slot_type=Ellipse, key_name="width", keyed=False)
+        self._normalize_inlined_as_list(slot_name="rectangles", slot_type=Rectangle, key_name="name", keyed=True)
 
-        self._normalize_inlined_as_list(slot_name="polygons", slot_type=Polygon, key_name="is_open", keyed=False)
+        self._normalize_inlined_as_list(slot_name="ellipses", slot_type=Ellipse, key_name="name", keyed=True)
 
-        self._normalize_inlined_as_list(slot_name="masks", slot_type=Mask, key_name="x_coord", keyed=False)
+        self._normalize_inlined_as_list(slot_name="polygons", slot_type=Polygon, key_name="name", keyed=True)
+
+        self._normalize_inlined_as_list(slot_name="masks", slot_type=Mask, key_name="name", keyed=True)
+
+        if self.data_reference is not None and not isinstance(self.data_reference, DataReference):
+            self.data_reference = DataReference(**as_dict(self.data_reference))
+
+        if not isinstance(self.linked_references, list):
+            self.linked_references = [self.linked_references] if self.linked_references is not None else []
+        self.linked_references = [v if isinstance(v, DataReference) else DataReference(**as_dict(v)) for v in self.linked_references]
 
         super().__post_init__(**kwargs)
 
@@ -5727,6 +6102,7 @@ class Shape(NamedObject):
     class_name: ClassVar[str] = "Shape"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.Shape
 
+    name: Union[str, ShapeName] = None
     z_coord: Optional[Union[dict, SpaceCoordinate]] = None
     c_coord: Optional[Union[dict, ChannelCoordinate]] = None
     t_coord: Optional[Union[dict, TimeCoordinate]] = None
@@ -5768,10 +6144,16 @@ class Point(Shape):
     class_name: ClassVar[str] = "Point"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.Point
 
+    name: Union[str, PointName] = None
     x_coord: Union[dict, SpaceCoordinate] = None
     y_coord: Union[dict, SpaceCoordinate] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, PointName):
+            self.name = PointName(self.name)
+
         if self._is_empty(self.x_coord):
             self.MissingRequiredField("x_coord")
         if not isinstance(self.x_coord, SpaceCoordinate):
@@ -5797,12 +6179,18 @@ class Line(Shape):
     class_name: ClassVar[str] = "Line"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.Line
 
+    name: Union[str, LineName] = None
     x1_coord: Union[dict, SpaceCoordinate] = None
     y1_coord: Union[dict, SpaceCoordinate] = None
     x2_coord: Union[dict, SpaceCoordinate] = None
     y2_coord: Union[dict, SpaceCoordinate] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, LineName):
+            self.name = LineName(self.name)
+
         if self._is_empty(self.x1_coord):
             self.MissingRequiredField("x1_coord")
         if not isinstance(self.x1_coord, SpaceCoordinate):
@@ -5838,12 +6226,18 @@ class Rectangle(Shape):
     class_name: ClassVar[str] = "Rectangle"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.Rectangle
 
+    name: Union[str, RectangleName] = None
     x_coord: Union[dict, SpaceCoordinate] = None
     y_coord: Union[dict, SpaceCoordinate] = None
     width: float = None
     height: float = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, RectangleName):
+            self.name = RectangleName(self.name)
+
         if self._is_empty(self.x_coord):
             self.MissingRequiredField("x_coord")
         if not isinstance(self.x_coord, SpaceCoordinate):
@@ -5879,12 +6273,18 @@ class Ellipse(Shape):
     class_name: ClassVar[str] = "Ellipse"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.Ellipse
 
+    name: Union[str, EllipseName] = None
     x_coord: Union[dict, SpaceCoordinate] = None
     y_coord: Union[dict, SpaceCoordinate] = None
     width: float = None
     height: float = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, EllipseName):
+            self.name = EllipseName(self.name)
+
         if self._is_empty(self.x_coord):
             self.MissingRequiredField("x_coord")
         if not isinstance(self.x_coord, SpaceCoordinate):
@@ -5920,10 +6320,16 @@ class Polygon(Shape):
     class_name: ClassVar[str] = "Polygon"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.Polygon
 
+    name: Union[str, PolygonName] = None
     vertexes: Union[Union[dict, "Vertex"], list[Union[dict, "Vertex"]]] = None
     is_open: Union[bool, Bool] = False
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, PolygonName):
+            self.name = PolygonName(self.name)
+
         if self._is_empty(self.vertexes):
             self.MissingRequiredField("vertexes")
         if not isinstance(self.vertexes, list):
@@ -5979,11 +6385,17 @@ class Mask(Shape):
     class_name: ClassVar[str] = "Mask"
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.Mask
 
+    name: Union[str, MaskName] = None
     x_coord: int = None
     y_coord: int = None
-    mask: Optional[Union[dict, ImageMask]] = None
+    mask: Optional[Union[str, ImageMaskName]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, MaskName):
+            self.name = MaskName(self.name)
+
         if self._is_empty(self.x_coord):
             self.MissingRequiredField("x_coord")
         if not isinstance(self.x_coord, int):
@@ -5994,8 +6406,8 @@ class Mask(Shape):
         if not isinstance(self.y_coord, int):
             self.y_coord = int(self.y_coord)
 
-        if self.mask is not None and not isinstance(self.mask, ImageMask):
-            self.mask = ImageMask(**as_dict(self.mask))
+        if self.mask is not None and not isinstance(self.mask, ImageMaskName):
+            self.mask = ImageMaskName(self.mask)
 
         super().__post_init__(**kwargs)
 
@@ -6265,29 +6677,41 @@ class OMEROObjectTypeEnum(EnumDefinitionImpl):
 class slots:
     pass
 
+slots.input_data = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/input_data'], name="input_data", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/input_data'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.input_data, domain=None, range=Union[dict, MetaObject])
+
+slots.output = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/output'], name="output", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/output'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.output, domain=None, range=Optional[Union[dict, MetaObject]])
+
+slots.input_parameters = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/input_parameters'], name="input_parameters", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/input_parameters'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.input_parameters, domain=None, range=Optional[Union[dict, MetaObject]])
+
+slots.sample = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/sample'], name="sample", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/sample'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.sample, domain=None, range=Optional[Union[str, SampleName]])
+
 slots.intensity_profiles = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/intensity_profiles'], name="intensity_profiles", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/intensity_profiles'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.intensity_profiles, domain=None, range=Optional[Union[Union[dict, Table], list[Union[dict, Table]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.intensity_profiles, domain=None, range=Optional[Union[dict[Union[str, TableName], Union[dict, Table]], list[Union[dict, Table]]]])
 
 slots.bead_properties = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/bead_properties'], name="bead_properties", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/bead_properties'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.bead_properties, domain=None, range=Optional[Union[dict, Table]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.bead_properties, domain=None, range=Optional[Union[str, TableName]])
 
 slots.image_properties = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/image_properties'], name="image_properties", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/image_properties'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.image_properties, domain=None, range=Optional[Union[dict, Table]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.image_properties, domain=None, range=Optional[Union[str, TableName]])
 
 slots.analyzed_bead_centers = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/analyzed_bead_centers'], name="analyzed_bead_centers", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/analyzed_bead_centers'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.analyzed_bead_centers, domain=None, range=Optional[Union[Union[dict, Roi], list[Union[dict, Roi]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.analyzed_bead_centers, domain=None, range=Optional[Union[dict[Union[str, RoiName], Union[dict, Roi]], list[Union[dict, Roi]]]])
 
 slots.considered_bead_centers_lateral_edge = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/considered_bead_centers_lateral_edge'], name="considered_bead_centers_lateral_edge", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/considered_bead_centers_lateral_edge'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.considered_bead_centers_lateral_edge, domain=None, range=Optional[Union[Union[dict, Roi], list[Union[dict, Roi]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.considered_bead_centers_lateral_edge, domain=None, range=Optional[Union[dict[Union[str, RoiName], Union[dict, Roi]], list[Union[dict, Roi]]]])
 
 slots.considered_bead_centers_self_proximity = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/considered_bead_centers_self_proximity'], name="considered_bead_centers_self_proximity", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/considered_bead_centers_self_proximity'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.considered_bead_centers_self_proximity, domain=None, range=Optional[Union[Union[dict, Roi], list[Union[dict, Roi]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.considered_bead_centers_self_proximity, domain=None, range=Optional[Union[dict[Union[str, RoiName], Union[dict, Roi]], list[Union[dict, Roi]]]])
 
 slots.considered_bead_centers_axial_edge = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/considered_bead_centers_axial_edge'], name="considered_bead_centers_axial_edge", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/considered_bead_centers_axial_edge'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.considered_bead_centers_axial_edge, domain=None, range=Optional[Union[Union[dict, Roi], list[Union[dict, Roi]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.considered_bead_centers_axial_edge, domain=None, range=Optional[Union[dict[Union[str, RoiName], Union[dict, Roi]], list[Union[dict, Roi]]]])
 
 slots.considered_bead_centers_outlier = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/considered_bead_centers_outlier'], name="considered_bead_centers_outlier", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/considered_bead_centers_outlier'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.considered_bead_centers_outlier, domain=None, range=Optional[Union[Union[dict, Roi], list[Union[dict, Roi]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.considered_bead_centers_outlier, domain=None, range=Optional[Union[dict[Union[str, RoiName], Union[dict, Roi]], list[Union[dict, Roi]]]])
 
 slots.total_bead_count = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/total_bead_count'], name="total_bead_count", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/total_bead_count'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.total_bead_count, domain=None, range=Optional[int])
@@ -6308,7 +6732,7 @@ slots.considered_outlier_count = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/conside
                    model_uri=MICROSCOPEMETRICS_SCHEMA.considered_outlier_count, domain=None, range=Optional[int])
 
 slots.comment_collection = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/comment_collection'], name="comment_collection", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/comment_collection'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.comment_collection, domain=None, range=Optional[Union[Union[dict, Comment], list[Union[dict, Comment]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.comment_collection, domain=None, range=Optional[Union[Union[str, CommentName], list[Union[str, CommentName]]]])
 
 slots.channel_nr = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/channel_nr'], name="channel_nr", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/channel_nr'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.channel_nr, domain=None, range=Optional[int])
@@ -6352,6 +6776,9 @@ slots.sigma_y = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/sigma_y'], name="sigma_y
 slots.sigma_x = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/sigma_x'], name="sigma_x", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/sigma_x'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.sigma_x, domain=None, range=Optional[float])
 
+slots.value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.value, domain=None, range=float)
+
 slots.measuring_location = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/light_source_power/measuring_location'], name="measuring_location", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/light_source_power/measuring_location'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.measuring_location, domain=None, range=Optional[Union[str, "MeasuringLocationEnum"]])
 
@@ -6376,11 +6803,23 @@ slots.long_term_stability_required_measurements = Slot(uri=MICROSCOPEMETRICS_SCH
 slots.long_term_stability_required_integration_time_seconds = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/light_source_power/long_term_stability_required_integration_time_seconds'], name="long_term_stability_required_integration_time_seconds", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/light_source_power/long_term_stability_required_integration_time_seconds'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.long_term_stability_required_integration_time_seconds, domain=None, range=Optional[float])
 
+slots.x_coord = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/x_coord'], name="x_coord", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/x_coord'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.x_coord, domain=None, range=Union[dict, SpaceCoordinate])
+
+slots.y_coord = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/y_coord'], name="y_coord", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/y_coord'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.y_coord, domain=None, range=Union[dict, SpaceCoordinate])
+
+slots.width = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/width'], name="width", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/width'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.width, domain=None, range=float)
+
+slots.height = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/height'], name="height", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/height'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.height, domain=None, range=float)
+
 slots.comment__comment_datetime = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/comment_datetime'], name="comment__comment_datetime", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/comment_datetime'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.comment__comment_datetime, domain=None, range=Union[str, XSDDateTime])
 
 slots.comment__author = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/author'], name="comment__author", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/author'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.comment__author, domain=None, range=Optional[Union[dict, Experimenter]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.comment__author, domain=None, range=Optional[Union[str, ExperimenterName]])
 
 slots.comment__comment_type = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/comment_type'], name="comment__comment_type", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/comment_type'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.comment__comment_type, domain=None, range=Union[str, "CommentTypesEnum"])
@@ -6389,19 +6828,19 @@ slots.comment__text = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/text'], name="comm
                    model_uri=MICROSCOPEMETRICS_SCHEMA.comment__text, domain=None, range=str)
 
 slots.metricsDatasetCollection__dataset_collection = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/dataset_collection'], name="metricsDatasetCollection__dataset_collection", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/dataset_collection'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.metricsDatasetCollection__dataset_collection, domain=None, range=Optional[Union[Union[dict, MetricsDataset], list[Union[dict, MetricsDataset]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.metricsDatasetCollection__dataset_collection, domain=None, range=Optional[Union[dict[Union[str, MetricsDatasetName], Union[dict, MetricsDataset]], list[Union[dict, MetricsDataset]]]])
 
 slots.harmonizedMetricsDatasetCollection__dataset_class = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/dataset_class'], name="harmonizedMetricsDatasetCollection__dataset_class", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/dataset_class'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.harmonizedMetricsDatasetCollection__dataset_class, domain=None, range=str)
 
 slots.metricsDataset__microscope = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/microscope'], name="metricsDataset__microscope", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/microscope'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.metricsDataset__microscope, domain=None, range=Union[dict, Microscope])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.metricsDataset__microscope, domain=None, range=Union[str, MicroscopeName])
 
 slots.metricsDataset__experimenter = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/experimenter'], name="metricsDataset__experimenter", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/experimenter'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.metricsDataset__experimenter, domain=None, range=Optional[Union[dict, Experimenter]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.metricsDataset__experimenter, domain=None, range=Optional[Union[str, ExperimenterName]])
 
 slots.metricsDataset__acquisition_protocol = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/acquisition_protocol'], name="metricsDataset__acquisition_protocol", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/acquisition_protocol'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.metricsDataset__acquisition_protocol, domain=None, range=Optional[Union[dict, Protocol]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.metricsDataset__acquisition_protocol, domain=None, range=Optional[Union[str, ProtocolName]])
 
 slots.metricsDataset__acquisition_start_datetime = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/acquisition_start_datetime'], name="metricsDataset__acquisition_start_datetime", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/acquisition_start_datetime'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.metricsDataset__acquisition_start_datetime, domain=None, range=Union[str, XSDDateTime])
@@ -6411,18 +6850,6 @@ slots.metricsDataset__acquisition_end_datetime = Slot(uri=MICROSCOPEMETRICS_SCHE
 
 slots.metricsDataset__processed = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/processed'], name="metricsDataset__processed", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/processed'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.metricsDataset__processed, domain=None, range=Union[bool, Bool])
-
-slots.metricsDataset__input_data = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/input_data'], name="metricsDataset__input_data", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/input_data'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.metricsDataset__input_data, domain=None, range=Union[dict, MetricsInputData])
-
-slots.metricsDataset__output = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/output'], name="metricsDataset__output", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/output'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.metricsDataset__output, domain=None, range=Optional[Union[dict, MetricsOutput]])
-
-slots.hasSampleMixin__sample = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/sample'], name="hasSampleMixin__sample", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/sample'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.hasSampleMixin__sample, domain=None, range=Optional[Union[dict, Sample]])
-
-slots.hasInputParametersMixin__input_parameters = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/input_parameters'], name="hasInputParametersMixin__input_parameters", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/input_parameters'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.hasInputParametersMixin__input_parameters, domain=None, range=Optional[Union[dict, MetricsInputParameters]])
 
 slots.metricsOutput__processing_application = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/processing_application'], name="metricsOutput__processing_application", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/processing_application'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.metricsOutput__processing_application, domain=None, range=Union[str, list[str]])
@@ -6455,25 +6882,22 @@ slots.metricsOutput__measurements = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/meas
                    model_uri=MICROSCOPEMETRICS_SCHEMA.metricsOutput__measurements, domain=None, range=Optional[Union[Union[dict, MeasurementsSeries], list[Union[dict, MeasurementsSeries]]]])
 
 slots.metricsOutput__comment = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/comment'], name="metricsOutput__comment", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/comment'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.metricsOutput__comment, domain=None, range=Optional[Union[dict, Comment]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.metricsOutput__comment, domain=None, range=Optional[Union[str, CommentName]])
 
 slots.profilesIntensity__intensity_profiles_table = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/intensity_profiles_table'], name="profilesIntensity__intensity_profiles_table", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/intensity_profiles_table'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.profilesIntensity__intensity_profiles_table, domain=None, range=Optional[Union[dict, Table]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.profilesIntensity__intensity_profiles_table, domain=None, range=Optional[Union[str, TableName]])
 
 slots.roiMeasurements__measurements_table = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/measurements_table'], name="roiMeasurements__measurements_table", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/measurements_table'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.roiMeasurements__measurements_table, domain=None, range=Optional[Union[dict, Table]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.roiMeasurements__measurements_table, domain=None, range=Optional[Union[str, TableName]])
 
 slots.table__columns = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/columns'], name="table__columns", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/columns'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.table__columns, domain=None, range=Union[Union[dict, Column], list[Union[dict, Column]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.table__columns, domain=None, range=Union[dict[Union[str, ColumnName], Union[dict, Column]], list[Union[dict, Column]]])
 
 slots.table__table_data = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/table_data'], name="table__table_data", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/table_data'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.table__table_data, domain=None, range=Optional[Union[dict, MetaObject]])
 
 slots.measurementsSeries__measurements = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/measurements'], name="measurementsSeries__measurements", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/measurements'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.measurementsSeries__measurements, domain=None, range=Union[Union[dict, Measurement], list[Union[dict, Measurement]]])
-
-slots.measurement__value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="measurement__value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.measurement__value, domain=None, range=float)
 
 slots.measurement__error = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/error'], name="measurement__error", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/error'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.measurement__error, domain=None, range=Optional[float])
@@ -6506,13 +6930,13 @@ slots.hasChannel__em_wavelength = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurement
                    model_uri=MICROSCOPEMETRICS_SCHEMA.hasChannel__em_wavelength, domain=None, range=Optional[int])
 
 slots.hasMeasuringInstrument__measuring_instrument = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/measuring_instrument'], name="hasMeasuringInstrument__measuring_instrument", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/measuring_instrument'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.hasMeasuringInstrument__measuring_instrument, domain=None, range=Union[dict, Instrument])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.hasMeasuringInstrument__measuring_instrument, domain=None, range=Union[str, InstrumentName])
 
 slots.hasMeasuredDevice__measured_device = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/measured_device'], name="hasMeasuredDevice__measured_device", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/measured_device'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.hasMeasuredDevice__measured_device, domain=None, range=Union[dict, Device])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.hasMeasuredDevice__measured_device, domain=None, range=Union[str, DeviceName])
 
 slots.fieldIlluminationInputData__field_illumination_images = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/field_illumination_images'], name="fieldIlluminationInputData__field_illumination_images", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/field_illumination_images'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.fieldIlluminationInputData__field_illumination_images, domain=None, range=Union[Union[dict, Image], list[Union[dict, Image]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.fieldIlluminationInputData__field_illumination_images, domain=None, range=Union[dict[Union[str, ImageName], Union[dict, Image]], list[Union[dict, Image]]])
 
 slots.fieldIlluminationInputParameters__corner_fraction = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/corner_fraction'], name="fieldIlluminationInputParameters__corner_fraction", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/corner_fraction'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.fieldIlluminationInputParameters__corner_fraction, domain=None, range=float)
@@ -6521,49 +6945,49 @@ slots.fieldIlluminationInputParameters__sigma = Slot(uri=MICROSCOPEMETRICS_SCHEM
                    model_uri=MICROSCOPEMETRICS_SCHEMA.fieldIlluminationInputParameters__sigma, domain=None, range=float)
 
 slots.fieldIlluminationOutput__roi_profiles = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/roi_profiles'], name="fieldIlluminationOutput__roi_profiles", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/roi_profiles'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.fieldIlluminationOutput__roi_profiles, domain=None, range=Optional[Union[Union[dict, Roi], list[Union[dict, Roi]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.fieldIlluminationOutput__roi_profiles, domain=None, range=Optional[Union[Union[str, RoiName], list[Union[str, RoiName]]]])
 
 slots.fieldIlluminationOutput__roi_corners = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/roi_corners'], name="fieldIlluminationOutput__roi_corners", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/roi_corners'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.fieldIlluminationOutput__roi_corners, domain=None, range=Optional[Union[Union[dict, Roi], list[Union[dict, Roi]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.fieldIlluminationOutput__roi_corners, domain=None, range=Optional[Union[Union[str, RoiName], list[Union[str, RoiName]]]])
 
 slots.fieldIlluminationOutput__roi_centers_of_mass = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/roi_centers_of_mass'], name="fieldIlluminationOutput__roi_centers_of_mass", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/roi_centers_of_mass'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.fieldIlluminationOutput__roi_centers_of_mass, domain=None, range=Optional[Union[Union[dict, Roi], list[Union[dict, Roi]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.fieldIlluminationOutput__roi_centers_of_mass, domain=None, range=Optional[Union[Union[str, RoiName], list[Union[str, RoiName]]]])
 
 slots.fieldIlluminationOutput__roi_centers_geometric = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/roi_centers_geometric'], name="fieldIlluminationOutput__roi_centers_geometric", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/roi_centers_geometric'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.fieldIlluminationOutput__roi_centers_geometric, domain=None, range=Optional[Union[Union[dict, Roi], list[Union[dict, Roi]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.fieldIlluminationOutput__roi_centers_geometric, domain=None, range=Optional[Union[Union[str, RoiName], list[Union[str, RoiName]]]])
 
 slots.fieldIlluminationOutput__roi_centers_fitted = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/roi_centers_fitted'], name="fieldIlluminationOutput__roi_centers_fitted", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/roi_centers_fitted'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.fieldIlluminationOutput__roi_centers_fitted, domain=None, range=Optional[Union[Union[dict, Roi], list[Union[dict, Roi]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.fieldIlluminationOutput__roi_centers_fitted, domain=None, range=Optional[Union[Union[str, RoiName], list[Union[str, RoiName]]]])
 
 slots.fieldIlluminationOutput__roi_centers_max_intensity = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/roi_centers_max_intensity'], name="fieldIlluminationOutput__roi_centers_max_intensity", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/roi_centers_max_intensity'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.fieldIlluminationOutput__roi_centers_max_intensity, domain=None, range=Optional[Union[Union[dict, Roi], list[Union[dict, Roi]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.fieldIlluminationOutput__roi_centers_max_intensity, domain=None, range=Optional[Union[Union[str, RoiName], list[Union[str, RoiName]]]])
 
 slots.fieldIlluminationOutput__roi_center_region = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/field_illumination/roi_center_region'], name="fieldIlluminationOutput__roi_center_region", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/field_illumination/roi_center_region'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.fieldIlluminationOutput__roi_center_region, domain=None, range=Optional[Union[Union[dict, Roi], list[Union[dict, Roi]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.fieldIlluminationOutput__roi_center_region, domain=None, range=Optional[Union[Union[str, RoiName], list[Union[str, RoiName]]]])
 
 slots.pSFBeadsInputData__psf_beads_images = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/psf_beads/psf_beads_images'], name="pSFBeadsInputData__psf_beads_images", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/psf_beads/psf_beads_images'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.pSFBeadsInputData__psf_beads_images, domain=None, range=Union[Union[dict, Image], list[Union[dict, Image]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.pSFBeadsInputData__psf_beads_images, domain=None, range=Union[dict[Union[str, ImageName], Union[dict, Image]], list[Union[dict, Image]]])
 
 slots.pSFBeadsInputParameters__intensity_robust_z_score_threshold = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/psf_beads/intensity_robust_z_score_threshold'], name="pSFBeadsInputParameters__intensity_robust_z_score_threshold", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/psf_beads/intensity_robust_z_score_threshold'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.pSFBeadsInputParameters__intensity_robust_z_score_threshold, domain=None, range=float)
 
 slots.pSFBeadsOutput__considered_bead_centers_z_fit_airy_quality = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/psf_beads/considered_bead_centers_z_fit_airy_quality'], name="pSFBeadsOutput__considered_bead_centers_z_fit_airy_quality", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/psf_beads/considered_bead_centers_z_fit_airy_quality'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.pSFBeadsOutput__considered_bead_centers_z_fit_airy_quality, domain=None, range=Optional[Union[Union[dict, Roi], list[Union[dict, Roi]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.pSFBeadsOutput__considered_bead_centers_z_fit_airy_quality, domain=None, range=Optional[Union[dict[Union[str, RoiName], Union[dict, Roi]], list[Union[dict, Roi]]]])
 
 slots.pSFBeadsOutput__considered_bead_centers_y_fit_airy_quality = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/psf_beads/considered_bead_centers_y_fit_airy_quality'], name="pSFBeadsOutput__considered_bead_centers_y_fit_airy_quality", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/psf_beads/considered_bead_centers_y_fit_airy_quality'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.pSFBeadsOutput__considered_bead_centers_y_fit_airy_quality, domain=None, range=Optional[Union[Union[dict, Roi], list[Union[dict, Roi]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.pSFBeadsOutput__considered_bead_centers_y_fit_airy_quality, domain=None, range=Optional[Union[dict[Union[str, RoiName], Union[dict, Roi]], list[Union[dict, Roi]]]])
 
 slots.pSFBeadsOutput__considered_bead_centers_x_fit_airy_quality = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/psf_beads/considered_bead_centers_x_fit_airy_quality'], name="pSFBeadsOutput__considered_bead_centers_x_fit_airy_quality", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/psf_beads/considered_bead_centers_x_fit_airy_quality'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.pSFBeadsOutput__considered_bead_centers_x_fit_airy_quality, domain=None, range=Optional[Union[Union[dict, Roi], list[Union[dict, Roi]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.pSFBeadsOutput__considered_bead_centers_x_fit_airy_quality, domain=None, range=Optional[Union[dict[Union[str, RoiName], Union[dict, Roi]], list[Union[dict, Roi]]]])
 
 slots.pSFBeadsOutput__considered_bead_centers_z_fit_gaussian_quality = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/psf_beads/considered_bead_centers_z_fit_gaussian_quality'], name="pSFBeadsOutput__considered_bead_centers_z_fit_gaussian_quality", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/psf_beads/considered_bead_centers_z_fit_gaussian_quality'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.pSFBeadsOutput__considered_bead_centers_z_fit_gaussian_quality, domain=None, range=Optional[Union[Union[dict, Roi], list[Union[dict, Roi]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.pSFBeadsOutput__considered_bead_centers_z_fit_gaussian_quality, domain=None, range=Optional[Union[dict[Union[str, RoiName], Union[dict, Roi]], list[Union[dict, Roi]]]])
 
 slots.pSFBeadsOutput__considered_bead_centers_y_fit_gaussian_quality = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/psf_beads/considered_bead_centers_y_fit_gaussian_quality'], name="pSFBeadsOutput__considered_bead_centers_y_fit_gaussian_quality", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/psf_beads/considered_bead_centers_y_fit_gaussian_quality'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.pSFBeadsOutput__considered_bead_centers_y_fit_gaussian_quality, domain=None, range=Optional[Union[Union[dict, Roi], list[Union[dict, Roi]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.pSFBeadsOutput__considered_bead_centers_y_fit_gaussian_quality, domain=None, range=Optional[Union[dict[Union[str, RoiName], Union[dict, Roi]], list[Union[dict, Roi]]]])
 
 slots.pSFBeadsOutput__considered_bead_centers_x_fit_gaussian_quality = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/psf_beads/considered_bead_centers_x_fit_gaussian_quality'], name="pSFBeadsOutput__considered_bead_centers_x_fit_gaussian_quality", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/psf_beads/considered_bead_centers_x_fit_gaussian_quality'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.pSFBeadsOutput__considered_bead_centers_x_fit_gaussian_quality, domain=None, range=Optional[Union[Union[dict, Roi], list[Union[dict, Roi]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.pSFBeadsOutput__considered_bead_centers_x_fit_gaussian_quality, domain=None, range=Optional[Union[dict[Union[str, RoiName], Union[dict, Roi]], list[Union[dict, Roi]]]])
 
 slots.pSFBeadsOutput__bead_profiles_z = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/psf_beads/bead_profiles_z'], name="pSFBeadsOutput__bead_profiles_z", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/psf_beads/bead_profiles_z'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.pSFBeadsOutput__bead_profiles_z, domain=None, range=Optional[Union[dict, Table]])
@@ -6578,7 +7002,7 @@ slots.pSFBeadsOutput__average_bead = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses
                    model_uri=MICROSCOPEMETRICS_SCHEMA.pSFBeadsOutput__average_bead, domain=None, range=Optional[Union[dict, Image]])
 
 slots.coRegistrationInputData__multiwavelength_beads_images = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/coregistration/multiwavelength_beads_images'], name="coRegistrationInputData__multiwavelength_beads_images", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/coregistration/multiwavelength_beads_images'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.coRegistrationInputData__multiwavelength_beads_images, domain=None, range=Union[Union[dict, Image], list[Union[dict, Image]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.coRegistrationInputData__multiwavelength_beads_images, domain=None, range=Union[dict[Union[str, ImageName], Union[dict, Image]], list[Union[dict, Image]]])
 
 slots.coRegistrationInputParameters__reference_channel_nr = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/coregistration/reference_channel_nr'], name="coRegistrationInputParameters__reference_channel_nr", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/coregistration/reference_channel_nr'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.coRegistrationInputParameters__reference_channel_nr, domain=None, range=int)
@@ -6592,11 +7016,11 @@ slots.lightSourcePowerInputData__power_measurements = Slot(uri=MICROSCOPEMETRICS
 slots.powerMeasurement__measurement_datetime = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/light_source_power/measurement_datetime'], name="powerMeasurement__measurement_datetime", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/light_source_power/measurement_datetime'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.powerMeasurement__measurement_datetime, domain=None, range=Union[str, XSDDateTime])
 
-slots.powerMeasurement__light_source_id = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/light_source_power/light_source_id'], name="powerMeasurement__light_source_id", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/light_source_power/light_source_id'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.powerMeasurement__light_source_id, domain=None, range=Optional[str])
+slots.powerMeasurement__light_source = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/light_source_power/light_source'], name="powerMeasurement__light_source", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/light_source_power/light_source'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.powerMeasurement__light_source, domain=None, range=Optional[Union[str, LightSourceName]])
 
-slots.powerMeasurement__power_meter_id = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/light_source_power/power_meter_id'], name="powerMeasurement__power_meter_id", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/light_source_power/power_meter_id'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.powerMeasurement__power_meter_id, domain=None, range=Optional[str])
+slots.powerMeasurement__power_meter = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/light_source_power/power_meter'], name="powerMeasurement__power_meter", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/light_source_power/power_meter'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.powerMeasurement__power_meter, domain=None, range=Optional[str])
 
 slots.powerMeasurement__power_set_point = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/light_source_power/power_set_point'], name="powerMeasurement__power_set_point", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/light_source_power/power_set_point'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.powerMeasurement__power_set_point, domain=None, range=Optional[float])
@@ -6611,31 +7035,31 @@ slots.lightSource__wavelength_nm = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/l
                    model_uri=MICROSCOPEMETRICS_SCHEMA.lightSource__wavelength_nm, domain=None, range=Optional[float])
 
 slots.stageDriftInputData__beads_images = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/stage_drift/beads_images'], name="stageDriftInputData__beads_images", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/stage_drift/beads_images'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.stageDriftInputData__beads_images, domain=None, range=Union[Union[dict, Image], list[Union[dict, Image]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.stageDriftInputData__beads_images, domain=None, range=Union[Union[str, ImageName], list[Union[str, ImageName]]])
 
 slots.stageDriftInputData__analysis_rois = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/stage_drift/analysis_rois'], name="stageDriftInputData__analysis_rois", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/stage_drift/analysis_rois'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.stageDriftInputData__analysis_rois, domain=None, range=Optional[Union[Union[dict, Roi], list[Union[dict, Roi]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.stageDriftInputData__analysis_rois, domain=None, range=Optional[Union[Union[str, RoiName], list[Union[str, RoiName]]]])
 
 slots.stageDriftInputParameters__reference_frame_nr = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/stage_drift/reference_frame_nr'], name="stageDriftInputParameters__reference_frame_nr", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/stage_drift/reference_frame_nr'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.stageDriftInputParameters__reference_frame_nr, domain=None, range=int)
 
 slots.stageDriftOutput__mean_square_displacements = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/stage_drift/mean_square_displacements'], name="stageDriftOutput__mean_square_displacements", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/stage_drift/mean_square_displacements'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.stageDriftOutput__mean_square_displacements, domain=None, range=Optional[Union[dict, Table]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.stageDriftOutput__mean_square_displacements, domain=None, range=Optional[Union[str, TableName]])
 
 slots.userExperimentInputData__user_experiment_images = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/user_experiment/user_experiment_images'], name="userExperimentInputData__user_experiment_images", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/user_experiment/user_experiment_images'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.userExperimentInputData__user_experiment_images, domain=None, range=Union[Union[dict, Image], list[Union[dict, Image]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.userExperimentInputData__user_experiment_images, domain=None, range=Union[dict[Union[str, ImageName], Union[dict, Image]], list[Union[dict, Image]]])
 
 slots.userExperimentInputData__orthogonal_rois = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/user_experiment/orthogonal_rois'], name="userExperimentInputData__orthogonal_rois", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/user_experiment/orthogonal_rois'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.userExperimentInputData__orthogonal_rois, domain=None, range=Optional[Union[Union[dict, Roi], list[Union[dict, Roi]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.userExperimentInputData__orthogonal_rois, domain=None, range=Optional[Union[dict[Union[str, RoiName], Union[dict, Roi]], list[Union[dict, Roi]]]])
 
 slots.userExperimentInputData__profile_rois = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/user_experiment/profile_rois'], name="userExperimentInputData__profile_rois", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/user_experiment/profile_rois'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.userExperimentInputData__profile_rois, domain=None, range=Optional[Union[Union[dict, Roi], list[Union[dict, Roi]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.userExperimentInputData__profile_rois, domain=None, range=Optional[Union[dict[Union[str, RoiName], Union[dict, Roi]], list[Union[dict, Roi]]]])
 
 slots.userExperimentOutput__orthogonal_images = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/user_experiment/orthogonal_images'], name="userExperimentOutput__orthogonal_images", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/user_experiment/orthogonal_images'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.userExperimentOutput__orthogonal_images, domain=None, range=Optional[Union[Union[dict, OrthogonalImage], list[Union[dict, OrthogonalImage]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.userExperimentOutput__orthogonal_images, domain=None, range=Optional[Union[dict[Union[str, OrthogonalImageName], Union[dict, OrthogonalImage]], list[Union[dict, OrthogonalImage]]]])
 
 slots.userExperimentOutput__fft_images = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/user_experiment/fft_images'], name="userExperimentOutput__fft_images", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/user_experiment/fft_images'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.userExperimentOutput__fft_images, domain=None, range=Optional[Union[Union[dict, Image], list[Union[dict, Image]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.userExperimentOutput__fft_images, domain=None, range=Optional[Union[dict[Union[str, ImageName], Union[dict, Image]], list[Union[dict, Image]]]])
 
 slots.fLuorescentBeads__bead_diameter_micron = Slot(uri=MICROSCOPEMETRICS_SCHEMA['samples/beads/bead_diameter_micron'], name="fLuorescentBeads__bead_diameter_micron", curie=MICROSCOPEMETRICS_SCHEMA.curie('samples/beads/bead_diameter_micron'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.fLuorescentBeads__bead_diameter_micron, domain=None, range=float)
@@ -6647,7 +7071,7 @@ slots.fLuorescentBeads__emission_wavelengths_nm = Slot(uri=MICROSCOPEMETRICS_SCH
                    model_uri=MICROSCOPEMETRICS_SCHEMA.fLuorescentBeads__emission_wavelengths_nm, domain=None, range=Union[float, list[float]])
 
 slots.namedObject__name = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/name'], name="namedObject__name", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/name'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.namedObject__name, domain=None, range=Optional[str])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.namedObject__name, domain=None, range=URIRef)
 
 slots.namedObject__description = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/description'], name="namedObject__description", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/description'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.namedObject__description, domain=None, range=Optional[str])
@@ -6674,7 +7098,7 @@ slots.hasDataReference__linked_references = Slot(uri=MICROSCOPEMETRICS_SCHEMA['l
                    model_uri=MICROSCOPEMETRICS_SCHEMA.hasDataReference__linked_references, domain=None, range=Optional[Union[Union[dict, DataReference], list[Union[dict, DataReference]]]])
 
 slots.microscopeCollection__microscope_collection = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/microscope_collection'], name="microscopeCollection__microscope_collection", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/microscope_collection'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.microscopeCollection__microscope_collection, domain=None, range=Union[Union[dict, Microscope], list[Union[dict, Microscope]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.microscopeCollection__microscope_collection, domain=None, range=Union[Union[str, MicroscopeName], list[Union[str, MicroscopeName]]])
 
 slots.device__manufacturer = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/manufacturer'], name="device__manufacturer", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/manufacturer'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.device__manufacturer, domain=None, range=Optional[str])
@@ -6698,7 +7122,7 @@ slots.protocol__version = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/version'], nam
                    model_uri=MICROSCOPEMETRICS_SCHEMA.protocol__version, domain=None, range=str)
 
 slots.protocol__authors = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/authors'], name="protocol__authors", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/authors'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.protocol__authors, domain=None, range=Optional[Union[Union[dict, Experimenter], list[Union[dict, Experimenter]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.protocol__authors, domain=None, range=Optional[Union[Union[str, ExperimenterName], list[Union[str, ExperimenterName]]]])
 
 slots.protocol__url = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/url'], name="protocol__url", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/url'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.protocol__url, domain=None, range=str)
@@ -6746,13 +7170,13 @@ slots.image__array_data = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/array_data'], 
                    model_uri=MICROSCOPEMETRICS_SCHEMA.image__array_data, domain=None, range=Optional[Union[dict, MetaObject]])
 
 slots.orthogonalImage__source_roi = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/source_roi'], name="orthogonalImage__source_roi", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/source_roi'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.orthogonalImage__source_roi, domain=None, range=Union[dict, Roi])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.orthogonalImage__source_roi, domain=None, range=Union[str, RoiName])
 
 slots.orthogonalImage__axis = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/axis'], name="orthogonalImage__axis", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/axis'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.orthogonalImage__axis, domain=None, range=Union[str, "PlaneAxisEnum"])
 
 slots.channelSeries__channels = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/channels'], name="channelSeries__channels", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/channels'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.channelSeries__channels, domain=None, range=Union[Union[dict, Channel], list[Union[dict, Channel]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.channelSeries__channels, domain=None, range=Union[Union[str, ChannelName], list[Union[str, ChannelName]]])
 
 slots.channel__excitation_wavelength_nm = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/excitation_wavelength_nm'], name="channel__excitation_wavelength_nm", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/excitation_wavelength_nm'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.channel__excitation_wavelength_nm, domain=None, range=Optional[float])
@@ -6782,22 +7206,22 @@ slots.channelCoordinate__value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/value']
                    model_uri=MICROSCOPEMETRICS_SCHEMA.channelCoordinate__value, domain=None, range=int)
 
 slots.roi__points = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/points'], name="roi__points", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/points'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.roi__points, domain=None, range=Optional[Union[Union[dict, Point], list[Union[dict, Point]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.roi__points, domain=None, range=Optional[Union[dict[Union[str, PointName], Union[dict, Point]], list[Union[dict, Point]]]])
 
 slots.roi__lines = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/lines'], name="roi__lines", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/lines'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.roi__lines, domain=None, range=Optional[Union[Union[dict, Line], list[Union[dict, Line]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.roi__lines, domain=None, range=Optional[Union[dict[Union[str, LineName], Union[dict, Line]], list[Union[dict, Line]]]])
 
 slots.roi__rectangles = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/rectangles'], name="roi__rectangles", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/rectangles'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.roi__rectangles, domain=None, range=Optional[Union[Union[dict, Rectangle], list[Union[dict, Rectangle]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.roi__rectangles, domain=None, range=Optional[Union[dict[Union[str, RectangleName], Union[dict, Rectangle]], list[Union[dict, Rectangle]]]])
 
 slots.roi__ellipses = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/ellipses'], name="roi__ellipses", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/ellipses'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.roi__ellipses, domain=None, range=Optional[Union[Union[dict, Ellipse], list[Union[dict, Ellipse]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.roi__ellipses, domain=None, range=Optional[Union[dict[Union[str, EllipseName], Union[dict, Ellipse]], list[Union[dict, Ellipse]]]])
 
 slots.roi__polygons = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/polygons'], name="roi__polygons", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/polygons'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.roi__polygons, domain=None, range=Optional[Union[Union[dict, Polygon], list[Union[dict, Polygon]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.roi__polygons, domain=None, range=Optional[Union[dict[Union[str, PolygonName], Union[dict, Polygon]], list[Union[dict, Polygon]]]])
 
 slots.roi__masks = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/masks'], name="roi__masks", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/masks'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.roi__masks, domain=None, range=Optional[Union[Union[dict, Mask], list[Union[dict, Mask]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.roi__masks, domain=None, range=Optional[Union[dict[Union[str, MaskName], Union[dict, Mask]], list[Union[dict, Mask]]]])
 
 slots.shape__z_coord = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/z_coord'], name="shape__z_coord", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/z_coord'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.shape__z_coord, domain=None, range=Optional[Union[dict, SpaceCoordinate]])
@@ -6817,12 +7241,6 @@ slots.shape__stroke_color = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/stroke_color
 slots.shape__stroke_width = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/stroke_width'], name="shape__stroke_width", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/stroke_width'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.shape__stroke_width, domain=None, range=Optional[int])
 
-slots.point__x_coord = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/x_coord'], name="point__x_coord", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/x_coord'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.point__x_coord, domain=None, range=Union[dict, SpaceCoordinate])
-
-slots.point__y_coord = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/y_coord'], name="point__y_coord", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/y_coord'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.point__y_coord, domain=None, range=Union[dict, SpaceCoordinate])
-
 slots.line__x1_coord = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/x1_coord'], name="line__x1_coord", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/x1_coord'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.line__x1_coord, domain=None, range=Union[dict, SpaceCoordinate])
 
@@ -6835,50 +7253,14 @@ slots.line__x2_coord = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/x2_coord'], name=
 slots.line__y2_coord = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/y2_coord'], name="line__y2_coord", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/y2_coord'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.line__y2_coord, domain=None, range=Union[dict, SpaceCoordinate])
 
-slots.rectangle__x_coord = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/x_coord'], name="rectangle__x_coord", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/x_coord'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.rectangle__x_coord, domain=None, range=Union[dict, SpaceCoordinate])
-
-slots.rectangle__y_coord = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/y_coord'], name="rectangle__y_coord", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/y_coord'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.rectangle__y_coord, domain=None, range=Union[dict, SpaceCoordinate])
-
-slots.rectangle__width = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/width'], name="rectangle__width", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/width'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.rectangle__width, domain=None, range=float)
-
-slots.rectangle__height = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/height'], name="rectangle__height", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/height'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.rectangle__height, domain=None, range=float)
-
-slots.ellipse__x_coord = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/x_coord'], name="ellipse__x_coord", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/x_coord'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.ellipse__x_coord, domain=None, range=Union[dict, SpaceCoordinate])
-
-slots.ellipse__y_coord = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/y_coord'], name="ellipse__y_coord", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/y_coord'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.ellipse__y_coord, domain=None, range=Union[dict, SpaceCoordinate])
-
-slots.ellipse__width = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/width'], name="ellipse__width", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/width'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.ellipse__width, domain=None, range=float)
-
-slots.ellipse__height = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/height'], name="ellipse__height", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/height'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.ellipse__height, domain=None, range=float)
-
 slots.polygon__vertexes = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/vertexes'], name="polygon__vertexes", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/vertexes'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.polygon__vertexes, domain=None, range=Union[Union[dict, Vertex], list[Union[dict, Vertex]]])
 
 slots.polygon__is_open = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/is_open'], name="polygon__is_open", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/is_open'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.polygon__is_open, domain=None, range=Union[bool, Bool])
 
-slots.vertex__x_coord = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/x_coord'], name="vertex__x_coord", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/x_coord'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.vertex__x_coord, domain=None, range=Union[dict, SpaceCoordinate])
-
-slots.vertex__y_coord = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/y_coord'], name="vertex__y_coord", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/y_coord'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.vertex__y_coord, domain=None, range=Union[dict, SpaceCoordinate])
-
-slots.mask__x_coord = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/x_coord'], name="mask__x_coord", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/x_coord'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.mask__x_coord, domain=None, range=int)
-
-slots.mask__y_coord = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/y_coord'], name="mask__y_coord", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/y_coord'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.mask__y_coord, domain=None, range=int)
-
 slots.mask__mask = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/mask'], name="mask__mask", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/mask'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.mask__mask, domain=None, range=Optional[Union[dict, ImageMask]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.mask__mask, domain=None, range=Optional[Union[str, ImageMaskName]])
 
 slots.color__r_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/r_value'], name="color__r_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/r_value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.color__r_value, domain=None, range=int)
@@ -6892,251 +7274,248 @@ slots.color__b_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/b_value'], name="
 slots.color__alpha_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/alpha_value'], name="color__alpha_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/alpha_value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.color__alpha_value, domain=None, range=Optional[int])
 
-slots.name = Slot(uri=MICROSCOPEMETRICS_SCHEMA.name, name="name", curie=MICROSCOPEMETRICS_SCHEMA.curie('name'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.name, domain=None, range=URIRef)
-
-slots.FieldIlluminationDataset_input_data = Slot(uri=MICROSCOPEMETRICS_SCHEMA.input_data, name="FieldIlluminationDataset_input_data", curie=MICROSCOPEMETRICS_SCHEMA.curie('input_data'),
+slots.FieldIlluminationDataset_input_data = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/input_data'], name="FieldIlluminationDataset_input_data", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/input_data'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.FieldIlluminationDataset_input_data, domain=FieldIlluminationDataset, range=Union[dict, FieldIlluminationInputData])
 
-slots.FieldIlluminationDataset_input_parameters = Slot(uri=MICROSCOPEMETRICS_SCHEMA.input_parameters, name="FieldIlluminationDataset_input_parameters", curie=MICROSCOPEMETRICS_SCHEMA.curie('input_parameters'),
+slots.FieldIlluminationDataset_input_parameters = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/input_parameters'], name="FieldIlluminationDataset_input_parameters", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/input_parameters'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.FieldIlluminationDataset_input_parameters, domain=FieldIlluminationDataset, range=Optional[Union[dict, FieldIlluminationInputParameters]])
 
-slots.FieldIlluminationDataset_output = Slot(uri=MICROSCOPEMETRICS_SCHEMA.output, name="FieldIlluminationDataset_output", curie=MICROSCOPEMETRICS_SCHEMA.curie('output'),
+slots.FieldIlluminationDataset_output = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/output'], name="FieldIlluminationDataset_output", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/output'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.FieldIlluminationDataset_output, domain=FieldIlluminationDataset, range=Optional[Union[dict, FieldIlluminationOutput]])
 
-slots.FieldIlluminationDataset_sample = Slot(uri=MICROSCOPEMETRICS_SCHEMA.sample, name="FieldIlluminationDataset_sample", curie=MICROSCOPEMETRICS_SCHEMA.curie('sample'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.FieldIlluminationDataset_sample, domain=FieldIlluminationDataset, range=Optional[Union[dict, "HomogeneousField"]])
+slots.FieldIlluminationDataset_sample = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/sample'], name="FieldIlluminationDataset_sample", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/sample'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.FieldIlluminationDataset_sample, domain=FieldIlluminationDataset, range=Optional[Union[str, HomogeneousFieldName]])
 
 slots.FieldIlluminationInputParameters_saturation_threshold = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/saturation_threshold'], name="FieldIlluminationInputParameters_saturation_threshold", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/saturation_threshold'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.FieldIlluminationInputParameters_saturation_threshold, domain=FieldIlluminationInputParameters, range=float)
 
 slots.FieldIlluminationOutput_intensity_profiles = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/intensity_profiles'], name="FieldIlluminationOutput_intensity_profiles", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/intensity_profiles'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.FieldIlluminationOutput_intensity_profiles, domain=FieldIlluminationOutput, range=Optional[Union[Union[dict, "Table"], list[Union[dict, "Table"]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.FieldIlluminationOutput_intensity_profiles, domain=FieldIlluminationOutput, range=Optional[Union[dict[Union[str, TableName], Union[dict, "Table"]], list[Union[dict, "Table"]]]])
 
-slots.CenterRegionIntensityFraction_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="CenterRegionIntensityFraction_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.CenterRegionIntensityFraction_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="CenterRegionIntensityFraction_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.CenterRegionIntensityFraction_value, domain=CenterRegionIntensityFraction, range=float)
 
-slots.CenterRegionAreaFraction_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="CenterRegionAreaFraction_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.CenterRegionAreaFraction_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="CenterRegionAreaFraction_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.CenterRegionAreaFraction_value, domain=CenterRegionAreaFraction, range=float)
 
-slots.CenterOfMassYRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="CenterOfMassYRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.CenterOfMassYRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="CenterOfMassYRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.CenterOfMassYRelative_value, domain=CenterOfMassYRelative, range=float)
 
-slots.CenterOfMassXRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="CenterOfMassXRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.CenterOfMassXRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="CenterOfMassXRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.CenterOfMassXRelative_value, domain=CenterOfMassXRelative, range=float)
 
-slots.CenterOfMassDistanceRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="CenterOfMassDistanceRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.CenterOfMassDistanceRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="CenterOfMassDistanceRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.CenterOfMassDistanceRelative_value, domain=CenterOfMassDistanceRelative, range=float)
 
-slots.CenterGeometricYRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="CenterGeometricYRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.CenterGeometricYRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="CenterGeometricYRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.CenterGeometricYRelative_value, domain=CenterGeometricYRelative, range=float)
 
-slots.CenterGeometricXRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="CenterGeometricXRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.CenterGeometricXRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="CenterGeometricXRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.CenterGeometricXRelative_value, domain=CenterGeometricXRelative, range=float)
 
-slots.CenterGeometricDistanceRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="CenterGeometricDistanceRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.CenterGeometricDistanceRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="CenterGeometricDistanceRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.CenterGeometricDistanceRelative_value, domain=CenterGeometricDistanceRelative, range=float)
 
-slots.CenterFittedYRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="CenterFittedYRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.CenterFittedYRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="CenterFittedYRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.CenterFittedYRelative_value, domain=CenterFittedYRelative, range=float)
 
-slots.CenterFittedXRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="CenterFittedXRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.CenterFittedXRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="CenterFittedXRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.CenterFittedXRelative_value, domain=CenterFittedXRelative, range=float)
 
-slots.CenterFittedDistanceRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="CenterFittedDistanceRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.CenterFittedDistanceRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="CenterFittedDistanceRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.CenterFittedDistanceRelative_value, domain=CenterFittedDistanceRelative, range=float)
 
-slots.MaxMinIntensityRatio_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="MaxMinIntensityRatio_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.MaxMinIntensityRatio_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="MaxMinIntensityRatio_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.MaxMinIntensityRatio_value, domain=MaxMinIntensityRatio, range=float)
 
-slots.MeanCornerIntensityRatio_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="MeanCornerIntensityRatio_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.MeanCornerIntensityRatio_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="MeanCornerIntensityRatio_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.MeanCornerIntensityRatio_value, domain=MeanCornerIntensityRatio, range=float)
 
-slots.MinCornerIntensityRatio_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="MinCornerIntensityRatio_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.MinCornerIntensityRatio_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="MinCornerIntensityRatio_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.MinCornerIntensityRatio_value, domain=MinCornerIntensityRatio, range=float)
 
-slots.MaxIntensityPosYRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="MaxIntensityPosYRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.MaxIntensityPosYRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="MaxIntensityPosYRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.MaxIntensityPosYRelative_value, domain=MaxIntensityPosYRelative, range=float)
 
-slots.MaxIntensityPosXRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="MaxIntensityPosXRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.MaxIntensityPosXRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="MaxIntensityPosXRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.MaxIntensityPosXRelative_value, domain=MaxIntensityPosXRelative, range=float)
 
-slots.MaxIntensityDistanceRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="MaxIntensityDistanceRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.MaxIntensityDistanceRelative_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="MaxIntensityDistanceRelative_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.MaxIntensityDistanceRelative_value, domain=MaxIntensityDistanceRelative, range=float)
 
-slots.PSFBeadsDataset_input_data = Slot(uri=MICROSCOPEMETRICS_SCHEMA.input_data, name="PSFBeadsDataset_input_data", curie=MICROSCOPEMETRICS_SCHEMA.curie('input_data'),
+slots.PSFBeadsDataset_input_data = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/input_data'], name="PSFBeadsDataset_input_data", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/input_data'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.PSFBeadsDataset_input_data, domain=PSFBeadsDataset, range=Union[dict, PSFBeadsInputData])
 
-slots.PSFBeadsDataset_input_parameters = Slot(uri=MICROSCOPEMETRICS_SCHEMA.input_parameters, name="PSFBeadsDataset_input_parameters", curie=MICROSCOPEMETRICS_SCHEMA.curie('input_parameters'),
+slots.PSFBeadsDataset_input_parameters = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/input_parameters'], name="PSFBeadsDataset_input_parameters", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/input_parameters'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.PSFBeadsDataset_input_parameters, domain=PSFBeadsDataset, range=Optional[Union[dict, PSFBeadsInputParameters]])
 
-slots.PSFBeadsDataset_output = Slot(uri=MICROSCOPEMETRICS_SCHEMA.output, name="PSFBeadsDataset_output", curie=MICROSCOPEMETRICS_SCHEMA.curie('output'),
+slots.PSFBeadsDataset_output = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/output'], name="PSFBeadsDataset_output", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/output'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.PSFBeadsDataset_output, domain=PSFBeadsDataset, range=Optional[Union[dict, PSFBeadsOutput]])
 
-slots.PSFBeadsDataset_sample = Slot(uri=MICROSCOPEMETRICS_SCHEMA.sample, name="PSFBeadsDataset_sample", curie=MICROSCOPEMETRICS_SCHEMA.curie('sample'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.PSFBeadsDataset_sample, domain=PSFBeadsDataset, range=Optional[Union[dict, "PSFBeads"]])
+slots.PSFBeadsDataset_sample = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/sample'], name="PSFBeadsDataset_sample", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/sample'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.PSFBeadsDataset_sample, domain=PSFBeadsDataset, range=Optional[Union[str, PSFBeadsName]])
 
-slots.ConsideredIntensityStdOutlierCount_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="ConsideredIntensityStdOutlierCount_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.ConsideredIntensityStdOutlierCount_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="ConsideredIntensityStdOutlierCount_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.ConsideredIntensityStdOutlierCount_value, domain=ConsideredIntensityStdOutlierCount, range=int)
 
-slots.ConsideredBadFitAiryZCount_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="ConsideredBadFitAiryZCount_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.ConsideredBadFitAiryZCount_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="ConsideredBadFitAiryZCount_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.ConsideredBadFitAiryZCount_value, domain=ConsideredBadFitAiryZCount, range=int)
 
-slots.ConsideredBadFitAiryYCount_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="ConsideredBadFitAiryYCount_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.ConsideredBadFitAiryYCount_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="ConsideredBadFitAiryYCount_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.ConsideredBadFitAiryYCount_value, domain=ConsideredBadFitAiryYCount, range=int)
 
-slots.ConsideredBadFitAiryXCount_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="ConsideredBadFitAiryXCount_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.ConsideredBadFitAiryXCount_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="ConsideredBadFitAiryXCount_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.ConsideredBadFitAiryXCount_value, domain=ConsideredBadFitAiryXCount, range=int)
 
-slots.ConsideredBadFitGaussianZCount_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="ConsideredBadFitGaussianZCount_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.ConsideredBadFitGaussianZCount_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="ConsideredBadFitGaussianZCount_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.ConsideredBadFitGaussianZCount_value, domain=ConsideredBadFitGaussianZCount, range=int)
 
-slots.ConsideredBadFitGaussianYCount_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="ConsideredBadFitGaussianYCount_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.ConsideredBadFitGaussianYCount_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="ConsideredBadFitGaussianYCount_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.ConsideredBadFitGaussianYCount_value, domain=ConsideredBadFitGaussianYCount, range=int)
 
-slots.ConsideredBadFitGaussianXCount_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="ConsideredBadFitGaussianXCount_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.ConsideredBadFitGaussianXCount_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="ConsideredBadFitGaussianXCount_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.ConsideredBadFitGaussianXCount_value, domain=ConsideredBadFitGaussianXCount, range=int)
 
-slots.AverageBeadFitAiryR2Z_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="AverageBeadFitAiryR2Z_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFitAiryR2Z_value, domain=AverageBeadFitAiryR2Z, range=Optional[float])
+slots.AverageBeadFitAiryR2Z_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="AverageBeadFitAiryR2Z_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFitAiryR2Z_value, domain=AverageBeadFitAiryR2Z, range=float)
 
-slots.AverageBeadFitAiryR2Y_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="AverageBeadFitAiryR2Y_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFitAiryR2Y_value, domain=AverageBeadFitAiryR2Y, range=Optional[float])
+slots.AverageBeadFitAiryR2Y_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="AverageBeadFitAiryR2Y_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFitAiryR2Y_value, domain=AverageBeadFitAiryR2Y, range=float)
 
-slots.AverageBeadFitAiryR2X_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="AverageBeadFitAiryR2X_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFitAiryR2X_value, domain=AverageBeadFitAiryR2X, range=Optional[float])
+slots.AverageBeadFitAiryR2X_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="AverageBeadFitAiryR2X_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFitAiryR2X_value, domain=AverageBeadFitAiryR2X, range=float)
 
-slots.AverageBeadFitGaussianR2Z_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="AverageBeadFitGaussianR2Z_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFitGaussianR2Z_value, domain=AverageBeadFitGaussianR2Z, range=Optional[float])
+slots.AverageBeadFitGaussianR2Z_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="AverageBeadFitGaussianR2Z_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFitGaussianR2Z_value, domain=AverageBeadFitGaussianR2Z, range=float)
 
-slots.AverageBeadFitGaussianR2Y_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="AverageBeadFitGaussianR2Y_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFitGaussianR2Y_value, domain=AverageBeadFitGaussianR2Y, range=Optional[float])
+slots.AverageBeadFitGaussianR2Y_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="AverageBeadFitGaussianR2Y_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFitGaussianR2Y_value, domain=AverageBeadFitGaussianR2Y, range=float)
 
-slots.AverageBeadFitGaussianR2X_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="AverageBeadFitGaussianR2X_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFitGaussianR2X_value, domain=AverageBeadFitGaussianR2X, range=Optional[float])
+slots.AverageBeadFitGaussianR2X_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="AverageBeadFitGaussianR2X_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFitGaussianR2X_value, domain=AverageBeadFitGaussianR2X, range=float)
 
-slots.AverageBeadFwhmPixelZ_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="AverageBeadFwhmPixelZ_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmPixelZ_value, domain=AverageBeadFwhmPixelZ, range=Optional[float])
+slots.AverageBeadFwhmPixelZ_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="AverageBeadFwhmPixelZ_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmPixelZ_value, domain=AverageBeadFwhmPixelZ, range=float)
 
-slots.AverageBeadFwhmPixelY_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="AverageBeadFwhmPixelY_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmPixelY_value, domain=AverageBeadFwhmPixelY, range=Optional[float])
+slots.AverageBeadFwhmPixelY_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="AverageBeadFwhmPixelY_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmPixelY_value, domain=AverageBeadFwhmPixelY, range=float)
 
-slots.AverageBeadFwhmPixelX_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="AverageBeadFwhmPixelX_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmPixelX_value, domain=AverageBeadFwhmPixelX, range=Optional[float])
+slots.AverageBeadFwhmPixelX_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="AverageBeadFwhmPixelX_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmPixelX_value, domain=AverageBeadFwhmPixelX, range=float)
 
-slots.AverageBeadFwhmMicronZ_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="AverageBeadFwhmMicronZ_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmMicronZ_value, domain=AverageBeadFwhmMicronZ, range=Optional[float])
+slots.AverageBeadFwhmMicronZ_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="AverageBeadFwhmMicronZ_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmMicronZ_value, domain=AverageBeadFwhmMicronZ, range=float)
 
-slots.AverageBeadFwhmMicronY_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="AverageBeadFwhmMicronY_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmMicronY_value, domain=AverageBeadFwhmMicronY, range=Optional[float])
+slots.AverageBeadFwhmMicronY_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="AverageBeadFwhmMicronY_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmMicronY_value, domain=AverageBeadFwhmMicronY, range=float)
 
-slots.AverageBeadFwhmMicronX_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="AverageBeadFwhmMicronX_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmMicronX_value, domain=AverageBeadFwhmMicronX, range=Optional[float])
+slots.AverageBeadFwhmMicronX_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="AverageBeadFwhmMicronX_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmMicronX_value, domain=AverageBeadFwhmMicronX, range=float)
 
-slots.AverageBeadFwhmLateralAsymmetryRatio_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="AverageBeadFwhmLateralAsymmetryRatio_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmLateralAsymmetryRatio_value, domain=AverageBeadFwhmLateralAsymmetryRatio, range=Optional[float])
+slots.AverageBeadFwhmLateralAsymmetryRatio_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="AverageBeadFwhmLateralAsymmetryRatio_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmLateralAsymmetryRatio_value, domain=AverageBeadFwhmLateralAsymmetryRatio, range=float)
 
-slots.AverageBeadFwhmAxialAsymmetryRatio_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="AverageBeadFwhmAxialAsymmetryRatio_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmAxialAsymmetryRatio_value, domain=AverageBeadFwhmAxialAsymmetryRatio, range=Optional[float])
+slots.AverageBeadFwhmAxialAsymmetryRatio_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="AverageBeadFwhmAxialAsymmetryRatio_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadFwhmAxialAsymmetryRatio_value, domain=AverageBeadFwhmAxialAsymmetryRatio, range=float)
 
-slots.AverageBeadIntensityIntegrated_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="AverageBeadIntensityIntegrated_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadIntensityIntegrated_value, domain=AverageBeadIntensityIntegrated, range=Optional[float])
+slots.AverageBeadIntensityIntegrated_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="AverageBeadIntensityIntegrated_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadIntensityIntegrated_value, domain=AverageBeadIntensityIntegrated, range=float)
 
-slots.AverageBeadIntensityMax_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="AverageBeadIntensityMax_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadIntensityMax_value, domain=AverageBeadIntensityMax, range=Optional[float])
+slots.AverageBeadIntensityMax_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="AverageBeadIntensityMax_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadIntensityMax_value, domain=AverageBeadIntensityMax, range=float)
 
-slots.AverageBeadIntensityMin_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="AverageBeadIntensityMin_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadIntensityMin_value, domain=AverageBeadIntensityMin, range=Optional[float])
+slots.AverageBeadIntensityMin_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="AverageBeadIntensityMin_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.AverageBeadIntensityMin_value, domain=AverageBeadIntensityMin, range=float)
 
-slots.CoRegistrationDataset_input_data = Slot(uri=MICROSCOPEMETRICS_SCHEMA.input_data, name="CoRegistrationDataset_input_data", curie=MICROSCOPEMETRICS_SCHEMA.curie('input_data'),
+slots.CoRegistrationDataset_input_data = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/input_data'], name="CoRegistrationDataset_input_data", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/input_data'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.CoRegistrationDataset_input_data, domain=CoRegistrationDataset, range=Union[dict, CoRegistrationInputData])
 
-slots.CoRegistrationDataset_input_parameters = Slot(uri=MICROSCOPEMETRICS_SCHEMA.input_parameters, name="CoRegistrationDataset_input_parameters", curie=MICROSCOPEMETRICS_SCHEMA.curie('input_parameters'),
+slots.CoRegistrationDataset_input_parameters = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/input_parameters'], name="CoRegistrationDataset_input_parameters", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/input_parameters'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.CoRegistrationDataset_input_parameters, domain=CoRegistrationDataset, range=Optional[Union[dict, CoRegistrationInputParameters]])
 
-slots.CoRegistrationDataset_output = Slot(uri=MICROSCOPEMETRICS_SCHEMA.output, name="CoRegistrationDataset_output", curie=MICROSCOPEMETRICS_SCHEMA.curie('output'),
+slots.CoRegistrationDataset_output = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/output'], name="CoRegistrationDataset_output", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/output'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.CoRegistrationDataset_output, domain=CoRegistrationDataset, range=Optional[Union[dict, CoRegistrationOutput]])
 
-slots.CoRegistrationDataset_sample = Slot(uri=MICROSCOPEMETRICS_SCHEMA.sample, name="CoRegistrationDataset_sample", curie=MICROSCOPEMETRICS_SCHEMA.curie('sample'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.CoRegistrationDataset_sample, domain=CoRegistrationDataset, range=Optional[Union[dict, "MultiWavelengthBeads"]])
+slots.CoRegistrationDataset_sample = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/sample'], name="CoRegistrationDataset_sample", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/sample'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.CoRegistrationDataset_sample, domain=CoRegistrationDataset, range=Optional[Union[str, MultiWavelengthBeadsName]])
 
-slots.LightSourcePowerDataset_input_data = Slot(uri=MICROSCOPEMETRICS_SCHEMA.input_data, name="LightSourcePowerDataset_input_data", curie=MICROSCOPEMETRICS_SCHEMA.curie('input_data'),
+slots.LightSourcePowerDataset_input_data = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/input_data'], name="LightSourcePowerDataset_input_data", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/input_data'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.LightSourcePowerDataset_input_data, domain=LightSourcePowerDataset, range=Union[dict, LightSourcePowerInputData])
 
-slots.LightSourcePowerDataset_input_parameters = Slot(uri=MICROSCOPEMETRICS_SCHEMA.input_parameters, name="LightSourcePowerDataset_input_parameters", curie=MICROSCOPEMETRICS_SCHEMA.curie('input_parameters'),
+slots.LightSourcePowerDataset_input_parameters = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/input_parameters'], name="LightSourcePowerDataset_input_parameters", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/input_parameters'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.LightSourcePowerDataset_input_parameters, domain=LightSourcePowerDataset, range=Optional[Union[dict, LightSourcePowerInputParameters]])
 
-slots.LightSourcePowerDataset_output = Slot(uri=MICROSCOPEMETRICS_SCHEMA.output, name="LightSourcePowerDataset_output", curie=MICROSCOPEMETRICS_SCHEMA.curie('output'),
+slots.LightSourcePowerDataset_output = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/output'], name="LightSourcePowerDataset_output", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/output'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.LightSourcePowerDataset_output, domain=LightSourcePowerDataset, range=Optional[Union[dict, LightSourcePowerOutput]])
 
-slots.LightSource_name = Slot(uri=MICROSCOPEMETRICS_SCHEMA.name, name="LightSource_name", curie=MICROSCOPEMETRICS_SCHEMA.curie('name'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.LightSource_name, domain=LightSource, range=Union[str, LightSourceName])
-
-slots.PowerMeter_name = Slot(uri=MICROSCOPEMETRICS_SCHEMA.name, name="PowerMeter_name", curie=MICROSCOPEMETRICS_SCHEMA.curie('name'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.PowerMeter_name, domain=PowerMeter, range=Union[str, PowerMeterName])
-
-slots.NrOfMeasurements_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="NrOfMeasurements_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.NrOfMeasurements_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="NrOfMeasurements_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.NrOfMeasurements_value, domain=NrOfMeasurements, range=int)
 
-slots.PowerLinearityStartDatetime_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="PowerLinearityStartDatetime_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.PowerLinearityStartDatetime_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="PowerLinearityStartDatetime_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.PowerLinearityStartDatetime_value, domain=PowerLinearityStartDatetime, range=Union[str, XSDDateTime])
 
-slots.PowerLinearityEndDatetime_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="PowerLinearityEndDatetime_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.PowerLinearityEndDatetime_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="PowerLinearityEndDatetime_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.PowerLinearityEndDatetime_value, domain=PowerLinearityEndDatetime, range=Union[str, XSDDateTime])
 
-slots.ShortTermPowerStabilityStartDatetime_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="ShortTermPowerStabilityStartDatetime_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.ShortTermPowerStabilityStartDatetime_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="ShortTermPowerStabilityStartDatetime_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.ShortTermPowerStabilityStartDatetime_value, domain=ShortTermPowerStabilityStartDatetime, range=Union[str, XSDDateTime])
 
-slots.ShortTermPowerStabilityEndDatetime_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="ShortTermPowerStabilityEndDatetime_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.ShortTermPowerStabilityEndDatetime_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="ShortTermPowerStabilityEndDatetime_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.ShortTermPowerStabilityEndDatetime_value, domain=ShortTermPowerStabilityEndDatetime, range=Union[str, XSDDateTime])
 
-slots.LongTermPowerStabilityStartDatetime_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="LongTermPowerStabilityStartDatetime_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.LongTermPowerStabilityStartDatetime_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="LongTermPowerStabilityStartDatetime_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.LongTermPowerStabilityStartDatetime_value, domain=LongTermPowerStabilityStartDatetime, range=Union[str, XSDDateTime])
 
-slots.LongTermPowerStabilityEndDatetime_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="LongTermPowerStabilityEndDatetime_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.LongTermPowerStabilityEndDatetime_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="LongTermPowerStabilityEndDatetime_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.LongTermPowerStabilityEndDatetime_value, domain=LongTermPowerStabilityEndDatetime, range=Union[str, XSDDateTime])
 
-slots.StageDriftDataset_input_data = Slot(uri=MICROSCOPEMETRICS_SCHEMA.input_data, name="StageDriftDataset_input_data", curie=MICROSCOPEMETRICS_SCHEMA.curie('input_data'),
+slots.StageDriftDataset_input_data = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/input_data'], name="StageDriftDataset_input_data", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/input_data'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.StageDriftDataset_input_data, domain=StageDriftDataset, range=Union[dict, StageDriftInputData])
 
-slots.StageDriftDataset_input_parameters = Slot(uri=MICROSCOPEMETRICS_SCHEMA.input_parameters, name="StageDriftDataset_input_parameters", curie=MICROSCOPEMETRICS_SCHEMA.curie('input_parameters'),
+slots.StageDriftDataset_input_parameters = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/input_parameters'], name="StageDriftDataset_input_parameters", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/input_parameters'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.StageDriftDataset_input_parameters, domain=StageDriftDataset, range=Optional[Union[dict, StageDriftInputParameters]])
 
-slots.StageDriftDataset_output = Slot(uri=MICROSCOPEMETRICS_SCHEMA.output, name="StageDriftDataset_output", curie=MICROSCOPEMETRICS_SCHEMA.curie('output'),
+slots.StageDriftDataset_output = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/output'], name="StageDriftDataset_output", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/output'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.StageDriftDataset_output, domain=StageDriftDataset, range=Optional[Union[dict, StageDriftOutput]])
 
-slots.StageDriftDataset_sample = Slot(uri=MICROSCOPEMETRICS_SCHEMA.sample, name="StageDriftDataset_sample", curie=MICROSCOPEMETRICS_SCHEMA.curie('sample'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.StageDriftDataset_sample, domain=StageDriftDataset, range=Optional[Union[dict, "NonPSFBeads"]])
+slots.StageDriftDataset_sample = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/sample'], name="StageDriftDataset_sample", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/sample'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.StageDriftDataset_sample, domain=StageDriftDataset, range=Optional[Union[str, NonPSFBeadsName]])
 
 slots.StageDriftInputParameters_channel_nr = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/channel_nr'], name="StageDriftInputParameters_channel_nr", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/channel_nr'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.StageDriftInputParameters_channel_nr, domain=StageDriftInputParameters, range=Optional[int])
 
-slots.StabilizationTimePointX_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="StabilizationTimePointX_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.StabilizationTimePointX_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="StabilizationTimePointX_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.StabilizationTimePointX_value, domain=StabilizationTimePointX, range=int)
 
-slots.StabilizationTimePointY_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="StabilizationTimePointY_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.StabilizationTimePointY_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="StabilizationTimePointY_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.StabilizationTimePointY_value, domain=StabilizationTimePointY, range=int)
 
-slots.StabilizationTimePointZ_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="StabilizationTimePointZ_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.StabilizationTimePointZ_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="StabilizationTimePointZ_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.StabilizationTimePointZ_value, domain=StabilizationTimePointZ, range=int)
 
-slots.StabilizationTimePoint3D_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="StabilizationTimePoint3D_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.StabilizationTimePoint3D_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="StabilizationTimePoint3D_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.StabilizationTimePoint3D_value, domain=StabilizationTimePoint3D, range=int)
 
-slots.UserExperimentDataset_input_data = Slot(uri=MICROSCOPEMETRICS_SCHEMA.input_data, name="UserExperimentDataset_input_data", curie=MICROSCOPEMETRICS_SCHEMA.curie('input_data'),
+slots.UserExperimentDataset_input_data = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/input_data'], name="UserExperimentDataset_input_data", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/input_data'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.UserExperimentDataset_input_data, domain=UserExperimentDataset, range=Union[dict, UserExperimentInputData])
 
-slots.UserExperimentDataset_input_parameters = Slot(uri=MICROSCOPEMETRICS_SCHEMA.input_parameters, name="UserExperimentDataset_input_parameters", curie=MICROSCOPEMETRICS_SCHEMA.curie('input_parameters'),
+slots.UserExperimentDataset_input_parameters = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/input_parameters'], name="UserExperimentDataset_input_parameters", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/input_parameters'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.UserExperimentDataset_input_parameters, domain=UserExperimentDataset, range=Optional[Union[dict, UserExperimentInputParameters]])
 
-slots.UserExperimentDataset_output = Slot(uri=MICROSCOPEMETRICS_SCHEMA.output, name="UserExperimentDataset_output", curie=MICROSCOPEMETRICS_SCHEMA.curie('output'),
+slots.UserExperimentDataset_output = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/output'], name="UserExperimentDataset_output", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/output'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.UserExperimentDataset_output, domain=UserExperimentDataset, range=Optional[Union[dict, UserExperimentOutput]])
 
-slots.UserExperimentDataset_sample = Slot(uri=MICROSCOPEMETRICS_SCHEMA.sample, name="UserExperimentDataset_sample", curie=MICROSCOPEMETRICS_SCHEMA.curie('sample'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.UserExperimentDataset_sample, domain=UserExperimentDataset, range=Optional[Union[dict, "UserExperiment"]])
+slots.UserExperimentDataset_sample = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/sample'], name="UserExperimentDataset_sample", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/sample'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.UserExperimentDataset_sample, domain=UserExperimentDataset, range=Optional[Union[str, UserExperimentName]])
 
 slots.UserExperimentOutput_intensity_profiles = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/intensity_profiles'], name="UserExperimentOutput_intensity_profiles", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/intensity_profiles'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.UserExperimentOutput_intensity_profiles, domain=UserExperimentOutput, range=Optional[Union[Union[dict, "Table"], list[Union[dict, "Table"]]]])
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.UserExperimentOutput_intensity_profiles, domain=UserExperimentOutput, range=Optional[Union[dict[Union[str, TableName], Union[dict, "Table"]], list[Union[dict, "Table"]]]])
 
-slots.SaturatedChannels_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA.value, name="SaturatedChannels_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('value'),
+slots.SaturatedChannels_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="SaturatedChannels_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.SaturatedChannels_value, domain=SaturatedChannels, range=int)
+
+slots.Mask_x_coord = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/x_coord'], name="Mask_x_coord", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/x_coord'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.Mask_x_coord, domain=Mask, range=int)
+
+slots.Mask_y_coord = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/y_coord'], name="Mask_y_coord", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/y_coord'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.Mask_y_coord, domain=Mask, range=int)

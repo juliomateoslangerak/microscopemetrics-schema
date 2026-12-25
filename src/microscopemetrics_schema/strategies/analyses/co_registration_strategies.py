@@ -3,7 +3,9 @@ from microscopemetrics_schema.datamodel import microscopemetrics_schema as mm_sc
 from microscopemetrics_schema.strategies import (
     st_mm_image,
     st_mm_dataset,
+    st_mm_measurement,
     st_mm_output,
+    st_mm_roi,
 )
 from microscopemetrics_schema.strategies.samples.fluorescent_beads_strategies import (
     st_mm_multi_wavelength_beads_sample,
@@ -13,7 +15,7 @@ from microscopemetrics_schema.strategies.samples.fluorescent_beads_strategies im
 @st.composite
 def st_mm_co_registration_input_data(
     draw,
-    multiwavelength_beads_images=st.lists(st_mm_image(), min_size=1, max_size=3),
+    multiwavelength_beads_images=st.lists(st_mm_image(), min_size=1, max_size=3, unique_by=lambda image: image.name),
 ) -> mm_schema.CoRegistrationInputData:
     return mm_schema.CoRegistrationInputData(
         multiwavelength_beads_images=draw(multiwavelength_beads_images),
@@ -32,6 +34,7 @@ def st_mm_co_registration_input_parameters(
     snr_threshold=st.just(10.0),
     fitting_gaussian_r2_threshold=st.just(0.95),
     robust_z_score_threshold=st.just(2.0),
+    bit_depth=st.sampled_from([8, 12, 16]),
 ) -> mm_schema.CoRegistrationInputParameters:
     return mm_schema.CoRegistrationInputParameters(
         saturation_threshold=draw(saturation_threshold),
@@ -43,75 +46,25 @@ def st_mm_co_registration_input_parameters(
         fitting_gaussian_r2_threshold=draw(fitting_gaussian_r2_threshold),
         robust_z_score_threshold=draw(robust_z_score_threshold),
         reference_channel_nr=draw(reference_channel_nr),
+        bit_depth=draw(bit_depth),
     )
 
+
 @st.composite
-def st_mm_co_registration_key_measurement(
+def st_mm_co_registration_measurement_series(
     draw,
-    reference_channel_name=st.just("channel_0"),
-    reference_channel_nr=st.just(0),
     channel_name=st.just("channel_1"),
     channel_nr=st.just(1),
-    excitation_wavelength_nm=st.just(488),
-    emission_wavelength_nm=st.just(520),
-    total_bead_count=st.just(15),
-    considered_valid_count=st.just(10),
-    considered_self_proximity_count=st.just(2),
-    considered_lateral_edge_count=st.just(2),
-    considered_axial_edge_count=st.just(1),
-    considered_outlier_count=st.just(2),
-    translation_abs_mean_pixel_x=st.just(0.1),
-    translation_abs_median_pixel_x=st.just(0.1),
-    translation_abs_std_pixel_x=st.just(0.1),
-    translation_abs_mean_pixel_y=st.just(0.2),
-    translation_abs_median_pixel_y=st.just(0.2),
-    translation_abs_std_pixel_y=st.just(0.2),
-    translation_abs_mean_pixel_z=st.just(0.3),
-    translation_abs_median_pixel_z=st.just(0.3),
-    translation_abs_std_pixel_z=st.just(0.3),
-    translation_abs_mean_micron_x=st.just(0.1),
-    translation_abs_median_micron_x=st.just(0.1),
-    translation_abs_std_micron_x=st.just(0.1),
-    translation_abs_mean_micron_y=st.just(0.2),
-    translation_abs_median_micron_y=st.just(0.2),
-    translation_abs_std_micron_y=st.just(0.2),
-    translation_abs_mean_micron_z=st.just(0.3),
-    translation_abs_median_micron_z=st.just(0.3),
-    translation_abs_std_micron_z=st.just(0.3),
-    distance_mean_micron_3d=st.just(0.4),
-    distance_median_micron_3d=st.just(0.4),
-    distance_std_micron_3d=st.just(0.4),
-    rotation_z_mean=st.just(0.4),
-) -> mm_schema.CoRegistrationKeyMeasurement:
-    return mm_schema.CoRegistrationKeyMeasurement(
-        reference_channel_name=draw(reference_channel_name),
-        reference_channel_nr=draw(reference_channel_nr),
+    ex_wavelength=st.just(488),
+    em_wavelength=st.just(520),
+    measurements=st.lists(st_mm_measurement(), min_size=1, max_size=3),
+) -> mm_schema.CoRegistrationMeasurement:
+    return mm_schema.CoRegistrationMeasurement(
         channel_name=draw(channel_name),
         channel_nr=draw(channel_nr),
-        excitation_wavelength_nm=draw(excitation_wavelength_nm),
-        emission_wavelength_nm=draw(emission_wavelength_nm),
-        total_bead_count=draw(total_bead_count),
-        considered_valid_count=draw(considered_valid_count),
-        considered_self_proximity_count=draw(considered_self_proximity_count),
-        considered_lateral_edge_count=draw(considered_lateral_edge_count),
-        considered_axial_edge_count=draw(considered_axial_edge_count),
-        considered_outlier_count=draw(considered_outlier_count),
-        translation_abs_mean_pixel_x=draw(translation_abs_mean_pixel_x),
-        translation_abs_median_pixel_x=draw(translation_abs_median_pixel_x),
-        translation_abs_std_pixel_x=draw(translation_abs_std_pixel_x),
-        translation_abs_mean_pixel_y=draw(translation_abs_mean_pixel_y),
-        translation_abs_median_pixel_y=draw(translation_abs_median_pixel_y),
-        translation_abs_std_pixel_y=draw(translation_abs_std_pixel_y),
-        translation_abs_mean_pixel_z=draw(translation_abs_mean_pixel_z),
-        translation_abs_median_pixel_z=draw(translation_abs_median_pixel_z),
-        translation_abs_std_pixel_z=draw(translation_abs_std_pixel_z),
-        translation_abs_mean_micron_x=draw(translation_abs_mean_micron_x),
-        translation_abs_median_micron_y=draw(translation_abs_median_micron_y),
-        translation_abs_std_micron_z=draw(translation_abs_std_micron_z),
-        distance_mean_micron_3d=draw(distance_mean_micron_3d),
-        distance_median_micron_3d=draw(distance_median_micron_3d),
-        distance_std_micron_3d=draw(distance_std_micron_3d),
-        rotation_z_mean=draw(rotation_z_mean),
+        ex_wavelength=draw(ex_wavelength),
+        em_wavelength=draw(em_wavelength),
+        measurements=draw(measurements),
     )
 
 
@@ -120,8 +73,15 @@ def st_mm_co_registration_output(
     draw,
     output=st_mm_output(
         processing_entity=st.just("CoRegistrationAnalysis"),
-        key_measurements=st.lists(st_mm_co_registration_key_measurement(), min_size=1, max_size=3),
     ),
+    measurements=st.lists(st_mm_co_registration_measurement_series(), min_size=1, max_size=3),
+    analyzed_bead_centers=st.lists(st_mm_roi(), max_size=3, unique_by=lambda roi: roi.name),
+    considered_bead_centers_lateral_edge=st.lists(st_mm_roi(), max_size=3, unique_by=lambda roi: roi.name),
+    considered_bead_centers_self_proximity=st.lists(st_mm_roi(), max_size=3, unique_by=lambda roi: roi.name),
+    considered_bead_centers_axial_edge=st.lists(st_mm_roi(), max_size=3, unique_by=lambda roi: roi.name),
+    considered_bead_centers_outlier=st.lists(st_mm_roi(), max_size=3, unique_by=lambda roi: roi.name),
+    bead_properties=st.text(min_size=1, max_size=32),
+    image_properties=st.text(min_size=1, max_size=32),
 ) -> mm_schema.CoRegistrationOutput:
     mm_output = draw(output)
     return mm_schema.CoRegistrationOutput(
@@ -129,7 +89,14 @@ def st_mm_co_registration_output(
         processing_version=mm_output.processing_version,
         processing_entity=mm_output.processing_entity,
         processing_datetime=mm_output.processing_datetime,
-        key_measurements=mm_output.key_measurements,
+        measurements=draw(measurements),
+        analyzed_bead_centers=draw(analyzed_bead_centers),
+        considered_bead_centers_lateral_edge=draw(considered_bead_centers_lateral_edge),
+        considered_bead_centers_self_proximity=draw(considered_bead_centers_self_proximity),
+        considered_bead_centers_axial_edge=draw(considered_bead_centers_axial_edge),
+        considered_bead_centers_outlier=draw(considered_bead_centers_outlier),
+        bead_properties=draw(bead_properties),
+        image_properties=draw(image_properties),
         processing_log=mm_output.processing_log,
         warnings=mm_output.warnings,
         errors=mm_output.errors,

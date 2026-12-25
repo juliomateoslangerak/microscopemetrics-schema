@@ -3,9 +3,9 @@ from microscopemetrics_schema.datamodel import microscopemetrics_schema as mm_sc
 from microscopemetrics_schema.strategies import (
     st_mm_metrics_object,
     st_mm_dataset,
+    st_mm_measurement,
     st_mm_output,
 )
-from datetime import datetime
 
 
 # Light Source Power
@@ -40,27 +40,27 @@ def st_mm_power_meter(
 @st.composite
 def st_mm_light_source_power_measurement(
     draw,
-    acquisition_datetime=st.datetimes(),
+    measurement_datetime=st.datetimes(),
     light_source=st_mm_light_source(),
     power_meter=st_mm_power_meter(),
     measuring_location=st.sampled_from(
         [
-            "SOURCE_EXIT",
-            "FIBER_EXIT",
-            "OBJECTIVE_BACKFOCAL",
-            "OBJECTIVE_EXIT",
-            "OBJECTIVE_FOCAL",
-            "OTHER",
+            "source_exit",
+            "fiber_exit",
+            "objective_backfocal",
+            "objective_exit",
+            "objective_focal",
+            "other",
         ]
     ),
     power_set_point=st.floats(min_value=0.0, max_value=1.0),
     power_mw=st.floats(min_value=0.0, max_value=100.0),
     integration_time_seconds=st.floats(min_value=0.0, max_value=0.5),
-) -> mm_schema.LightSourcePower:
+) -> mm_schema.PowerMeasurement:
     return mm_schema.PowerMeasurement(
-        acquisition_datetime=draw(acquisition_datetime),
-        light_source=draw(light_source),
-        power_meter=draw(power_meter),
+        measurement_datetime=draw(measurement_datetime),
+        light_source=draw(light_source).name,
+        power_meter=draw(power_meter).name,
         measuring_location=draw(measuring_location),
         power_set_point=draw(power_set_point),
         power_mw=draw(power_mw),
@@ -101,34 +101,18 @@ def st_mm_light_source_power_input_parameters(
 
 
 @st.composite
-def st_mm_light_source_power_key_measurement(
+def st_mm_light_source_power_measurement_series(
     draw,
-    light_source=st_mm_light_source(),
-    power_meter=st_mm_power_meter(),
-) -> mm_schema.LightSourcePowerKeyMeasurement:
-    return mm_schema.LightSourcePowerKeyMeasurement(
-        light_source=draw(light_source),
-        power_meter=draw(power_meter),
-        measuring_location="OBJECTIVE_FOCAL",
-        nr_of_measurements=100,
-        power_mean_mw=25.0,
-        power_median_mw=25.0,
-        power_std_mw=2.0,
-        power_min_mw=20.0,
-        power_max_mw=30.0,
-        power_linearity_start_datetime=datetime(2023, 1, 1, 12, 0, 0),
-        power_linearity_end_datetime=datetime(2023, 1, 1, 12, 30, 0),
-        power_linearity_slope=0.80,
-        power_linearity_intercept=0.2,
-        power_linearity_coefficient_of_determination=0.95,
-        power_linearity_p_value=0.01,
-        power_linearity_std_err=0.05,
-        short_term_power_stability_start_datetime=datetime(2023, 1, 1, 13, 0, 0),
-        short_term_power_stability_end_datetime=datetime(2023, 1, 1, 13, 10, 0),
-        short_term_power_stability=0.9,
-        long_term_power_stability_start_datetime=datetime(2023, 1, 1, 14, 0, 0),
-        long_term_power_stability_end_datetime=datetime(2023, 1, 1, 15, 0, 0),
-        long_term_power_stability=0.9,
+    measuring_instrument=st.text(alphabet=st.characters(codec="latin-1"), min_size=1, max_size=32),
+    measured_device=st.text(alphabet=st.characters(codec="latin-1"), min_size=1, max_size=32),
+    measuring_location=st.just("objective_focal"),
+    measurements=st.lists(st_mm_measurement(), min_size=1, max_size=3),
+) -> mm_schema.LightSourcePowerMeasurement:
+    return mm_schema.LightSourcePowerMeasurement(
+        measuring_instrument=draw(measuring_instrument),
+        measured_device=draw(measured_device),
+        measuring_location=draw(measuring_location),
+        measurements=draw(measurements),
     )
 
 
@@ -137,8 +121,8 @@ def st_mm_light_source_power_output(
     draw,
     output=st_mm_output(
         processing_entity=st.just("LightSourcePowerAnalysis"),
-        key_measurements=st.lists(st_mm_light_source_power_key_measurement(), min_size=1, max_size=3)
     ),
+    measurements=st.lists(st_mm_light_source_power_measurement_series(), min_size=1, max_size=1),
 ) -> mm_schema.LightSourcePowerOutput:
     mm_output = draw(output)
     return mm_schema.LightSourcePowerOutput(
@@ -146,7 +130,7 @@ def st_mm_light_source_power_output(
         processing_version=mm_output.processing_version,
         processing_entity=mm_output.processing_entity,
         processing_datetime=mm_output.processing_datetime,
-        key_measurements=mm_output.key_measurements,
+        measurements=draw(measurements),
         processing_log=mm_output.processing_log,
         warnings=mm_output.warnings,
         errors=mm_output.errors,
