@@ -177,6 +177,8 @@ classes:
 
   Image:
     is_a: NamedObject
+    mixins:
+      - HasDataReference
     description: >-
       A microscope-metrics image
     attributes:
@@ -287,6 +289,8 @@ classes:
 
   Channel:
     is_a: NamedObject
+    mixins:
+      - HasDataReference
     description: A image channel
     attributes:
       excitation_wavelength_nm:
@@ -366,6 +370,8 @@ classes:
 
   Roi:
     is_a: NamedObject
+    mixins:
+      - HasDataReference
     description: A ROI (Region Of Interest). Collection of shapes and an image to which they are applied
     attributes:
       points:
