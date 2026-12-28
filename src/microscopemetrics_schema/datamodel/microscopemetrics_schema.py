@@ -1,5 +1,5 @@
 # Auto generated from microscopemetrics_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-27T14:53:09
+# Generation date: 2026-12-28T09:29:47
 # Schema: microscopemetrics-schema
 #
 # id: https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema
@@ -525,6 +525,145 @@ class Measurement(YAMLRoot):
 
         if self.aggregation_method is not None and not isinstance(self.aggregation_method, AggregationMethodEnum):
             self.aggregation_method = AggregationMethodEnum(self.aggregation_method)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class TotalBeadCount(Measurement):
+    """
+    Total number of beads detected in the measurement series.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["measurements/TotalBeadCount"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:measurements/TotalBeadCount"
+    class_name: ClassVar[str] = "TotalBeadCount"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TotalBeadCount
+
+    value: int = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, int):
+            self.value = int(self.value)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class ConsideredValidCount(Measurement):
+    """
+    Number of beads analyzed in the measurement series.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["measurements/ConsideredValidCount"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:measurements/ConsideredValidCount"
+    class_name: ClassVar[str] = "ConsideredValidCount"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.ConsideredValidCount
+
+    value: int = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, int):
+            self.value = int(self.value)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class ConsideredLateralEdgeCount(Measurement):
+    """
+    Number of beads considered for being too close to the edge of the image in the measurement series.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["measurements/ConsideredLateralEdgeCount"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:measurements/ConsideredLateralEdgeCount"
+    class_name: ClassVar[str] = "ConsideredLateralEdgeCount"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.ConsideredLateralEdgeCount
+
+    value: int = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, int):
+            self.value = int(self.value)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class ConsideredSelfProximityCount(Measurement):
+    """
+    Number of beads considered for being too close to another bead in the measurement series.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["measurements/ConsideredSelfProximityCount"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:measurements/ConsideredSelfProximityCount"
+    class_name: ClassVar[str] = "ConsideredSelfProximityCount"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.ConsideredSelfProximityCount
+
+    value: int = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, int):
+            self.value = int(self.value)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class ConsideredAxialEdgeCount(Measurement):
+    """
+    Number of beads considered as being too close to the top and or bottom of the image. These beads are not
+    considered for the z axis FWHM measurements.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["measurements/ConsideredAxialEdgeCount"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:measurements/ConsideredAxialEdgeCount"
+    class_name: ClassVar[str] = "ConsideredAxialEdgeCount"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.ConsideredAxialEdgeCount
+
+    value: int = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, int):
+            self.value = int(self.value)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class ConsideredOutlierCount(Measurement):
+    """
+    Number of beads considered as outliers in the measurement series.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["measurements/ConsideredOutlierCount"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:measurements/ConsideredOutlierCount"
+    class_name: ClassVar[str] = "ConsideredOutlierCount"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.ConsideredOutlierCount
+
+    value: int = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, int):
+            self.value = int(self.value)
 
         super().__post_init__(**kwargs)
 
@@ -6923,24 +7062,6 @@ slots.considered_bead_centers_axial_edge = Slot(uri=MICROSCOPEMETRICS_SCHEMA['co
 slots.considered_bead_centers_outlier = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/considered_bead_centers_outlier'], name="considered_bead_centers_outlier", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/considered_bead_centers_outlier'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.considered_bead_centers_outlier, domain=None, range=Optional[Union[dict[Union[str, RoiName], Union[dict, Roi]], list[Union[dict, Roi]]]])
 
-slots.total_bead_count = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/total_bead_count'], name="total_bead_count", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/total_bead_count'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.total_bead_count, domain=None, range=Optional[int])
-
-slots.considered_valid_count = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/considered_valid_count'], name="considered_valid_count", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/considered_valid_count'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.considered_valid_count, domain=None, range=Optional[int])
-
-slots.considered_lateral_edge_count = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/considered_lateral_edge_count'], name="considered_lateral_edge_count", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/considered_lateral_edge_count'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.considered_lateral_edge_count, domain=None, range=Optional[int])
-
-slots.considered_self_proximity_count = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/considered_self_proximity_count'], name="considered_self_proximity_count", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/considered_self_proximity_count'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.considered_self_proximity_count, domain=None, range=Optional[int])
-
-slots.considered_axial_edge_count = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/considered_axial_edge_count'], name="considered_axial_edge_count", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/considered_axial_edge_count'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.considered_axial_edge_count, domain=None, range=Optional[int])
-
-slots.considered_outlier_count = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/considered_outlier_count'], name="considered_outlier_count", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/considered_outlier_count'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.considered_outlier_count, domain=None, range=Optional[int])
-
 slots.comment_collection = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/comment_collection'], name="comment_collection", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/comment_collection'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.comment_collection, domain=None, range=Optional[Union[Union[str, CommentName], list[Union[str, CommentName]]]])
 
@@ -6988,6 +7109,24 @@ slots.sigma_x = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/sigma_x'], name="sigma_x
 
 slots.value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.value, domain=None, range=float)
+
+slots.total_bead_count = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/total_bead_count'], name="total_bead_count", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/total_bead_count'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.total_bead_count, domain=None, range=Optional[int])
+
+slots.considered_valid_count = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/considered_valid_count'], name="considered_valid_count", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/considered_valid_count'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.considered_valid_count, domain=None, range=Optional[int])
+
+slots.considered_lateral_edge_count = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/considered_lateral_edge_count'], name="considered_lateral_edge_count", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/considered_lateral_edge_count'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.considered_lateral_edge_count, domain=None, range=Optional[int])
+
+slots.considered_self_proximity_count = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/considered_self_proximity_count'], name="considered_self_proximity_count", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/considered_self_proximity_count'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.considered_self_proximity_count, domain=None, range=Optional[int])
+
+slots.considered_axial_edge_count = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/considered_axial_edge_count'], name="considered_axial_edge_count", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/considered_axial_edge_count'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.considered_axial_edge_count, domain=None, range=Optional[int])
+
+slots.considered_outlier_count = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/considered_outlier_count'], name="considered_outlier_count", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/considered_outlier_count'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.considered_outlier_count, domain=None, range=Optional[int])
 
 slots.measuring_location = Slot(uri=MICROSCOPEMETRICS_SCHEMA['analyses/light_source_power/measuring_location'], name="measuring_location", curie=MICROSCOPEMETRICS_SCHEMA.curie('analyses/light_source_power/measuring_location'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.measuring_location, domain=None, range=Optional[Union[str, "MeasuringLocationEnum"]])
@@ -7483,6 +7622,24 @@ slots.color__b_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/b_value'], name="
 
 slots.color__alpha_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/alpha_value'], name="color__alpha_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/alpha_value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.color__alpha_value, domain=None, range=Optional[int])
+
+slots.TotalBeadCount_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="TotalBeadCount_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.TotalBeadCount_value, domain=TotalBeadCount, range=int)
+
+slots.ConsideredValidCount_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="ConsideredValidCount_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.ConsideredValidCount_value, domain=ConsideredValidCount, range=int)
+
+slots.ConsideredLateralEdgeCount_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="ConsideredLateralEdgeCount_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.ConsideredLateralEdgeCount_value, domain=ConsideredLateralEdgeCount, range=int)
+
+slots.ConsideredSelfProximityCount_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="ConsideredSelfProximityCount_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.ConsideredSelfProximityCount_value, domain=ConsideredSelfProximityCount, range=int)
+
+slots.ConsideredAxialEdgeCount_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="ConsideredAxialEdgeCount_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.ConsideredAxialEdgeCount_value, domain=ConsideredAxialEdgeCount, range=int)
+
+slots.ConsideredOutlierCount_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="ConsideredOutlierCount_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.ConsideredOutlierCount_value, domain=ConsideredOutlierCount, range=int)
 
 slots.FieldIlluminationDataset_input_data = Slot(uri=MICROSCOPEMETRICS_SCHEMA['core/input_data'], name="FieldIlluminationDataset_input_data", curie=MICROSCOPEMETRICS_SCHEMA.curie('core/input_data'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.FieldIlluminationDataset_input_data, domain=FieldIlluminationDataset, range=Union[dict, FieldIlluminationInputData])

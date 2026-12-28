@@ -479,6 +479,114 @@ class Measurement(ConfiguredBaseModel):
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
 
 
+class TotalBeadCount(Measurement):
+    """
+    Total number of beads detected in the measurement series.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/measurements',
+         'slot_usage': {'value': {'name': 'value', 'range': 'integer'}},
+         'title': 'Total Bead Count'})
+
+    value: int = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement',
+                       'SpaceCoordinate',
+                       'TimeCoordinate',
+                       'ChannelCoordinate']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class ConsideredValidCount(Measurement):
+    """
+    Number of beads analyzed in the measurement series.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/measurements',
+         'slot_usage': {'value': {'name': 'value', 'range': 'integer'}},
+         'title': 'Considered Valid Count'})
+
+    value: int = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement',
+                       'SpaceCoordinate',
+                       'TimeCoordinate',
+                       'ChannelCoordinate']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class ConsideredLateralEdgeCount(Measurement):
+    """
+    Number of beads considered for being too close to the edge of the image in the measurement series.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/measurements',
+         'slot_usage': {'value': {'name': 'value', 'range': 'integer'}},
+         'title': 'Considered Lateral Edge Count'})
+
+    value: int = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement',
+                       'SpaceCoordinate',
+                       'TimeCoordinate',
+                       'ChannelCoordinate']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class ConsideredSelfProximityCount(Measurement):
+    """
+    Number of beads considered for being too close to another bead in the measurement series.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/measurements',
+         'slot_usage': {'value': {'name': 'value', 'range': 'integer'}},
+         'title': 'Considered Self Proximity Count'})
+
+    value: int = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement',
+                       'SpaceCoordinate',
+                       'TimeCoordinate',
+                       'ChannelCoordinate']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class ConsideredAxialEdgeCount(Measurement):
+    """
+    Number of beads considered as being too close to the top and or bottom of the image. These beads are not considered for the z axis FWHM measurements.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/measurements',
+         'slot_usage': {'value': {'name': 'value', 'range': 'integer'}},
+         'title': 'Considered Axial Edge Count'})
+
+    value: int = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement',
+                       'SpaceCoordinate',
+                       'TimeCoordinate',
+                       'ChannelCoordinate']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
+class ConsideredOutlierCount(Measurement):
+    """
+    Number of beads considered as outliers in the measurement series.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/measurements',
+         'slot_usage': {'value': {'name': 'value', 'range': 'integer'}},
+         'title': 'Considered Outlier Count'})
+
+    value: int = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement',
+                       'SpaceCoordinate',
+                       'TimeCoordinate',
+                       'ChannelCoordinate']} })
+    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+
+
 class HasImage(ConfiguredBaseModel):
     """
     Mixin for measurements that are associated with an image
@@ -5312,6 +5420,12 @@ ProfilesIntensity.model_rebuild()
 RoiMeasurements.model_rebuild()
 MeasurementsSeries.model_rebuild()
 Measurement.model_rebuild()
+TotalBeadCount.model_rebuild()
+ConsideredValidCount.model_rebuild()
+ConsideredLateralEdgeCount.model_rebuild()
+ConsideredSelfProximityCount.model_rebuild()
+ConsideredAxialEdgeCount.model_rebuild()
+ConsideredOutlierCount.model_rebuild()
 HasImage.model_rebuild()
 HasChannel.model_rebuild()
 HasMeasuringInstrument.model_rebuild()
