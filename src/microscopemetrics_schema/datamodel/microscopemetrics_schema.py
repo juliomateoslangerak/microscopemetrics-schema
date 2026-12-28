@@ -1,5 +1,5 @@
 # Auto generated from microscopemetrics_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-28T09:29:47
+# Generation date: 2026-12-28T10:00:32
 # Schema: microscopemetrics-schema
 #
 # id: https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema
@@ -3182,205 +3182,123 @@ class CoRegistrationMeasurement(MeasurementsSeries):
 
 
 @dataclass(repr=False)
-class TranslationAbsMeanPixelX(Measurement):
+class TranslationAbsMeanX(Measurement):
     """
-    The mean absolute translation in the x direction in pixels.
+    The mean absolute translation in the x direction.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
-    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/TranslationAbsMeanPixelX"]
-    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/coregistration/TranslationAbsMeanPixelX"
-    class_name: ClassVar[str] = "TranslationAbsMeanPixelX"
-    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TranslationAbsMeanPixelX
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/TranslationAbsMeanX"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/coregistration/TranslationAbsMeanX"
+    class_name: ClassVar[str] = "TranslationAbsMeanX"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TranslationAbsMeanX
 
     value: float = None
 
 @dataclass(repr=False)
-class TranslationAbsMedianPixelX(Measurement):
+class TranslationAbsMedianX(Measurement):
     """
-    The median absolute translation in the x direction in pixels.
+    The median absolute translation in the x direction.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
-    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/TranslationAbsMedianPixelX"]
-    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/coregistration/TranslationAbsMedianPixelX"
-    class_name: ClassVar[str] = "TranslationAbsMedianPixelX"
-    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TranslationAbsMedianPixelX
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/TranslationAbsMedianX"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/coregistration/TranslationAbsMedianX"
+    class_name: ClassVar[str] = "TranslationAbsMedianX"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TranslationAbsMedianX
 
     value: float = None
 
 @dataclass(repr=False)
-class TranslationAbsMeanPixelY(Measurement):
+class TranslationAbsMeanY(Measurement):
     """
-    The mean absolute translation in the y direction in pixels.
+    The mean absolute translation in the y direction.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
-    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/TranslationAbsMeanPixelY"]
-    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/coregistration/TranslationAbsMeanPixelY"
-    class_name: ClassVar[str] = "TranslationAbsMeanPixelY"
-    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TranslationAbsMeanPixelY
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/TranslationAbsMeanY"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/coregistration/TranslationAbsMeanY"
+    class_name: ClassVar[str] = "TranslationAbsMeanY"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TranslationAbsMeanY
 
     value: float = None
 
 @dataclass(repr=False)
-class TranslationAbsMedianPixelY(Measurement):
+class TranslationAbsMedianY(Measurement):
     """
-    The median absolute translation in the y direction in pixels.
+    The median absolute translation in the y direction.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
-    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/TranslationAbsMedianPixelY"]
-    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/coregistration/TranslationAbsMedianPixelY"
-    class_name: ClassVar[str] = "TranslationAbsMedianPixelY"
-    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TranslationAbsMedianPixelY
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/TranslationAbsMedianY"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/coregistration/TranslationAbsMedianY"
+    class_name: ClassVar[str] = "TranslationAbsMedianY"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TranslationAbsMedianY
 
     value: float = None
 
 @dataclass(repr=False)
-class TranslationAbsMeanPixelZ(Measurement):
+class TranslationAbsMeanZ(Measurement):
     """
-    The mean absolute translation in the z direction in pixels.
+    The mean absolute translation in the z direction.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
-    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/TranslationAbsMeanPixelZ"]
-    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/coregistration/TranslationAbsMeanPixelZ"
-    class_name: ClassVar[str] = "TranslationAbsMeanPixelZ"
-    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TranslationAbsMeanPixelZ
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/TranslationAbsMeanZ"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/coregistration/TranslationAbsMeanZ"
+    class_name: ClassVar[str] = "TranslationAbsMeanZ"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TranslationAbsMeanZ
 
     value: float = None
 
 @dataclass(repr=False)
-class TranslationAbsMedianPixelZ(Measurement):
+class TranslationAbsMedianZ(Measurement):
     """
-    The median absolute translation in the z direction in pixels.
+    The median absolute translation in the z direction.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
-    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/TranslationAbsMedianPixelZ"]
-    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/coregistration/TranslationAbsMedianPixelZ"
-    class_name: ClassVar[str] = "TranslationAbsMedianPixelZ"
-    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TranslationAbsMedianPixelZ
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/TranslationAbsMedianZ"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/coregistration/TranslationAbsMedianZ"
+    class_name: ClassVar[str] = "TranslationAbsMedianZ"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TranslationAbsMedianZ
 
     value: float = None
 
 @dataclass(repr=False)
-class TranslationAbsMeanMicronX(Measurement):
+class DistanceMean3D(Measurement):
     """
-    The mean absolute translation in the x direction in microns.
+    The mean distance in the 3D space. Measured in physical units if pixel size is available. If no pixel size is
+    available, the distance is not measured.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
-    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/TranslationAbsMeanMicronX"]
-    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/coregistration/TranslationAbsMeanMicronX"
-    class_name: ClassVar[str] = "TranslationAbsMeanMicronX"
-    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TranslationAbsMeanMicronX
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/DistanceMean3D"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/coregistration/DistanceMean3D"
+    class_name: ClassVar[str] = "DistanceMean3D"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.DistanceMean3D
 
     value: float = None
 
 @dataclass(repr=False)
-class TranslationAbsMedianMicronX(Measurement):
+class DistanceMedian3D(Measurement):
     """
-    The median absolute translation in the x direction in microns.
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/TranslationAbsMedianMicronX"]
-    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/coregistration/TranslationAbsMedianMicronX"
-    class_name: ClassVar[str] = "TranslationAbsMedianMicronX"
-    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TranslationAbsMedianMicronX
-
-    value: float = None
-
-@dataclass(repr=False)
-class TranslationAbsMeanMicronY(Measurement):
-    """
-    The mean absolute translation in the y direction in microns.
+    The median distance in the 3D space. Measured in physical units if pixel size is available. If no pixel size is
+    available, the distance is not measured.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
-    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/TranslationAbsMeanMicronY"]
-    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/coregistration/TranslationAbsMeanMicronY"
-    class_name: ClassVar[str] = "TranslationAbsMeanMicronY"
-    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TranslationAbsMeanMicronY
-
-    value: float = None
-
-@dataclass(repr=False)
-class TranslationAbsMedianMicronY(Measurement):
-    """
-    The median absolute translation in the y direction in microns.
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/TranslationAbsMedianMicronY"]
-    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/coregistration/TranslationAbsMedianMicronY"
-    class_name: ClassVar[str] = "TranslationAbsMedianMicronY"
-    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TranslationAbsMedianMicronY
-
-    value: float = None
-
-@dataclass(repr=False)
-class TranslationAbsMeanMicronZ(Measurement):
-    """
-    The mean absolute translation in the z direction in microns.
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/TranslationAbsMeanMicronZ"]
-    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/coregistration/TranslationAbsMeanMicronZ"
-    class_name: ClassVar[str] = "TranslationAbsMeanMicronZ"
-    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TranslationAbsMeanMicronZ
-
-    value: float = None
-
-@dataclass(repr=False)
-class TranslationAbsMedianMicronZ(Measurement):
-    """
-    The median absolute translation in the z direction in microns.
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/TranslationAbsMedianMicronZ"]
-    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/coregistration/TranslationAbsMedianMicronZ"
-    class_name: ClassVar[str] = "TranslationAbsMedianMicronZ"
-    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.TranslationAbsMedianMicronZ
-
-    value: float = None
-
-@dataclass(repr=False)
-class DistanceMeanMicron3D(Measurement):
-    """
-    The mean distance in the 3D space in microns.
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/DistanceMeanMicron3D"]
-    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/coregistration/DistanceMeanMicron3D"
-    class_name: ClassVar[str] = "DistanceMeanMicron3D"
-    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.DistanceMeanMicron3D
-
-    value: float = None
-
-@dataclass(repr=False)
-class DistanceMedianMicron3D(Measurement):
-    """
-    The median distance in the 3D space in microns.
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/DistanceMedianMicron3D"]
-    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/coregistration/DistanceMedianMicron3D"
-    class_name: ClassVar[str] = "DistanceMedianMicron3D"
-    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.DistanceMedianMicron3D
+    class_class_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA["analyses/coregistration/DistanceMedian3D"]
+    class_class_curie: ClassVar[str] = "microscopemetrics_schema:analyses/coregistration/DistanceMedian3D"
+    class_name: ClassVar[str] = "DistanceMedian3D"
+    class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.DistanceMedian3D
 
     value: float = None
 
 @dataclass(repr=False)
 class RotationMeanZ(Measurement):
     """
-    The mean rotation in the z direction in degrees.
+    The mean rotation in the z direction.
     """
     _inherited_slots: ClassVar[list[str]] = []
 

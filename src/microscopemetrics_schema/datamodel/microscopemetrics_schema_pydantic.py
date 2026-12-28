@@ -2729,12 +2729,12 @@ class CoRegistrationMeasurement(HasChannel, MeasurementsSeries):
     measurements: list[Measurement] = Field(default=..., description="""A series of Measurements sharing the same conditional origin""", json_schema_extra = { "linkml_meta": {'domain_of': ['MetricsOutput', 'MeasurementsSeries']} })
 
 
-class TranslationAbsMeanPixelX(Measurement):
+class TranslationAbsMeanX(Measurement):
     """
-    The mean absolute translation in the x direction in pixels.
+    The mean absolute translation in the x direction.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/coregistration',
-         'title': 'Translation Abs Mean Pixel X'})
+         'title': 'Translation Abs Mean X'})
 
     value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement',
                        'SpaceCoordinate',
@@ -2746,12 +2746,12 @@ class TranslationAbsMeanPixelX(Measurement):
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
 
 
-class TranslationAbsMedianPixelX(Measurement):
+class TranslationAbsMedianX(Measurement):
     """
-    The median absolute translation in the x direction in pixels.
+    The median absolute translation in the x direction.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/coregistration',
-         'title': 'Translation Abs Median Pixel X'})
+         'title': 'Translation Abs Median X'})
 
     value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement',
                        'SpaceCoordinate',
@@ -2763,12 +2763,12 @@ class TranslationAbsMedianPixelX(Measurement):
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
 
 
-class TranslationAbsMeanPixelY(Measurement):
+class TranslationAbsMeanY(Measurement):
     """
-    The mean absolute translation in the y direction in pixels.
+    The mean absolute translation in the y direction.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/coregistration',
-         'title': 'Translation Abs Mean Pixel Y'})
+         'title': 'Translation Abs Mean Y'})
 
     value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement',
                        'SpaceCoordinate',
@@ -2780,12 +2780,12 @@ class TranslationAbsMeanPixelY(Measurement):
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
 
 
-class TranslationAbsMedianPixelY(Measurement):
+class TranslationAbsMedianY(Measurement):
     """
-    The median absolute translation in the y direction in pixels.
+    The median absolute translation in the y direction.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/coregistration',
-         'title': 'Translation Abs Median Pixel Y'})
+         'title': 'Translation Abs Median Y'})
 
     value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement',
                        'SpaceCoordinate',
@@ -2797,12 +2797,12 @@ class TranslationAbsMedianPixelY(Measurement):
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
 
 
-class TranslationAbsMeanPixelZ(Measurement):
+class TranslationAbsMeanZ(Measurement):
     """
-    The mean absolute translation in the z direction in pixels.
+    The mean absolute translation in the z direction.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/coregistration',
-         'title': 'Translation Abs Mean Pixel Z'})
+         'title': 'Translation Abs Mean Z'})
 
     value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement',
                        'SpaceCoordinate',
@@ -2814,12 +2814,12 @@ class TranslationAbsMeanPixelZ(Measurement):
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
 
 
-class TranslationAbsMedianPixelZ(Measurement):
+class TranslationAbsMedianZ(Measurement):
     """
-    The median absolute translation in the z direction in pixels.
+    The median absolute translation in the z direction.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/coregistration',
-         'title': 'Translation Abs Median Pixel Z'})
+         'title': 'Translation Abs Median Z'})
 
     value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement',
                        'SpaceCoordinate',
@@ -2831,12 +2831,12 @@ class TranslationAbsMedianPixelZ(Measurement):
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
 
 
-class TranslationAbsMeanMicronX(Measurement):
+class DistanceMean3D(Measurement):
     """
-    The mean absolute translation in the x direction in microns.
+    The mean distance in the 3D space. Measured in physical units if pixel size is available. If no pixel size is available, the distance is not measured.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/coregistration',
-         'title': 'Translation Abs Mean Micron X'})
+         'title': 'Distance Mean 3D'})
 
     value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement',
                        'SpaceCoordinate',
@@ -2848,111 +2848,9 @@ class TranslationAbsMeanMicronX(Measurement):
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
 
 
-class TranslationAbsMedianMicronX(Measurement):
+class DistanceMedian3D(Measurement):
     """
-    The median absolute translation in the x direction in microns.
-    """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/coregistration',
-         'title': 'Translation Abs Median Micron X'})
-
-    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement',
-                       'SpaceCoordinate',
-                       'TimeCoordinate',
-                       'ChannelCoordinate']} })
-    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-    aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-
-
-class TranslationAbsMeanMicronY(Measurement):
-    """
-    The mean absolute translation in the y direction in microns.
-    """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/coregistration',
-         'title': 'Translation Abs Mean Micron Y'})
-
-    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement',
-                       'SpaceCoordinate',
-                       'TimeCoordinate',
-                       'ChannelCoordinate']} })
-    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-    aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-
-
-class TranslationAbsMedianMicronY(Measurement):
-    """
-    The median absolute translation in the y direction in microns.
-    """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/coregistration',
-         'title': 'Translation Abs Median Micron Y'})
-
-    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement',
-                       'SpaceCoordinate',
-                       'TimeCoordinate',
-                       'ChannelCoordinate']} })
-    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-    aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-
-
-class TranslationAbsMeanMicronZ(Measurement):
-    """
-    The mean absolute translation in the z direction in microns.
-    """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/coregistration',
-         'title': 'Translation Abs Mean Micron Z'})
-
-    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement',
-                       'SpaceCoordinate',
-                       'TimeCoordinate',
-                       'ChannelCoordinate']} })
-    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-    aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-
-
-class TranslationAbsMedianMicronZ(Measurement):
-    """
-    The median absolute translation in the z direction in microns.
-    """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/coregistration',
-         'title': 'Translation Abs Median Micron Z'})
-
-    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement',
-                       'SpaceCoordinate',
-                       'TimeCoordinate',
-                       'ChannelCoordinate']} })
-    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-    aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-
-
-class DistanceMeanMicron3D(Measurement):
-    """
-    The mean distance in the 3D space in microns.
-    """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/coregistration',
-         'title': 'Distance Mean Micron 3D'})
-
-    value: float = Field(default=..., description="""The literal value of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement',
-                       'SpaceCoordinate',
-                       'TimeCoordinate',
-                       'ChannelCoordinate']} })
-    error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-    domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-    dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-    aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
-
-
-class DistanceMedianMicron3D(Measurement):
-    """
-    The median distance in the 3D space in microns.
+    The median distance in the 3D space. Measured in physical units if pixel size is available. If no pixel size is available, the distance is not measured.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/coregistration',
          'title': 'Distance Median Micron 3D'})
@@ -2969,7 +2867,7 @@ class DistanceMedianMicron3D(Measurement):
 
 class RotationMeanZ(Measurement):
     """
-    The mean rotation in the z direction in degrees.
+    The mean rotation in the z direction.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/coregistration',
          'title': 'Rotation Mean Z'})
@@ -5546,20 +5444,14 @@ CoRegistrationInputData.model_rebuild()
 CoRegistrationInputParameters.model_rebuild()
 CoRegistrationOutput.model_rebuild()
 CoRegistrationMeasurement.model_rebuild()
-TranslationAbsMeanPixelX.model_rebuild()
-TranslationAbsMedianPixelX.model_rebuild()
-TranslationAbsMeanPixelY.model_rebuild()
-TranslationAbsMedianPixelY.model_rebuild()
-TranslationAbsMeanPixelZ.model_rebuild()
-TranslationAbsMedianPixelZ.model_rebuild()
-TranslationAbsMeanMicronX.model_rebuild()
-TranslationAbsMedianMicronX.model_rebuild()
-TranslationAbsMeanMicronY.model_rebuild()
-TranslationAbsMedianMicronY.model_rebuild()
-TranslationAbsMeanMicronZ.model_rebuild()
-TranslationAbsMedianMicronZ.model_rebuild()
-DistanceMeanMicron3D.model_rebuild()
-DistanceMedianMicron3D.model_rebuild()
+TranslationAbsMeanX.model_rebuild()
+TranslationAbsMedianX.model_rebuild()
+TranslationAbsMeanY.model_rebuild()
+TranslationAbsMedianY.model_rebuild()
+TranslationAbsMeanZ.model_rebuild()
+TranslationAbsMedianZ.model_rebuild()
+DistanceMean3D.model_rebuild()
+DistanceMedian3D.model_rebuild()
 RotationMeanZ.model_rebuild()
 LightSourcePowerInputData.model_rebuild()
 LightSourcePowerInputParameters.model_rebuild()

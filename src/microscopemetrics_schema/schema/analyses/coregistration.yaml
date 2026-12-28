@@ -93,93 +93,59 @@ classes:
     description: >-
       Measurement series for coregistration measurements related to the channel.
 
-  TranslationAbsMeanPixelX:
+  TranslationAbsMeanX:
     is_a: Measurement
-    title: Translation Abs Mean Pixel X
+    title: Translation Abs Mean X
     description: >-
-      The mean absolute translation in the x direction in pixels.
+      The mean absolute translation in the x direction.
 
-  TranslationAbsMedianPixelX:
+  TranslationAbsMedianX:
     is_a: Measurement
-    title: Translation Abs Median Pixel X
+    title: Translation Abs Median X
     description: >-
-      The median absolute translation in the x direction in pixels.
+      The median absolute translation in the x direction.
 
-  TranslationAbsMeanPixelY:
+  TranslationAbsMeanY:
     is_a: Measurement
-    title: Translation Abs Mean Pixel Y
+    title: Translation Abs Mean Y
     description: >-
-      The mean absolute translation in the y direction in pixels.
+      The mean absolute translation in the y direction.
 
-  TranslationAbsMedianPixelY:
+  TranslationAbsMedianY:
     is_a: Measurement
-    title: Translation Abs Median Pixel Y
+    title: Translation Abs Median Y
     description: >-
-      The median absolute translation in the y direction in pixels.
+      The median absolute translation in the y direction.
 
-  TranslationAbsMeanPixelZ:
+  TranslationAbsMeanZ:
     is_a: Measurement
-    title: Translation Abs Mean Pixel Z
+    title: Translation Abs Mean Z
     description: >-
-      The mean absolute translation in the z direction in pixels.
+      The mean absolute translation in the z direction.
 
-  TranslationAbsMedianPixelZ:
+  TranslationAbsMedianZ:
     is_a: Measurement
-    title: Translation Abs Median Pixel Z
+    title: Translation Abs Median Z
     description: >-
-      The median absolute translation in the z direction in pixels.
+      The median absolute translation in the z direction.
 
-  TranslationAbsMeanMicronX:
+  DistanceMean3D:
     is_a: Measurement
-    title: Translation Abs Mean Micron X
+    title: Distance Mean 3D
     description: >-
-      The mean absolute translation in the x direction in microns.
+      The mean distance in the 3D space. Measured in physical units if pixel size
+      is available. If no pixel size is available, the distance is not measured.
 
-  TranslationAbsMedianMicronX:
-    is_a: Measurement
-    title: Translation Abs Median Micron X
-    description: >-
-      The median absolute translation in the x direction in microns.
-
-  TranslationAbsMeanMicronY:
-    is_a: Measurement
-    title: Translation Abs Mean Micron Y
-    description: >-
-      The mean absolute translation in the y direction in microns.
-
-  TranslationAbsMedianMicronY:
-    is_a: Measurement
-    title: Translation Abs Median Micron Y
-    description: >-
-      The median absolute translation in the y direction in microns.
-
-  TranslationAbsMeanMicronZ:
-    is_a: Measurement
-    title: Translation Abs Mean Micron Z
-    description: >-
-      The mean absolute translation in the z direction in microns.
-
-  TranslationAbsMedianMicronZ:
-    is_a: Measurement
-    title: Translation Abs Median Micron Z
-    description: >-
-      The median absolute translation in the z direction in microns.
-
-  DistanceMeanMicron3D:
-    is_a: Measurement
-    title: Distance Mean Micron 3D
-    description: >-
-      The mean distance in the 3D space in microns.
-
-  DistanceMedianMicron3D:
+  DistanceMedian3D:
     is_a: Measurement
     title: Distance Median Micron 3D
     description: >-
-      The median distance in the 3D space in microns.
+      The median distance in the 3D space. Measured in physical units if pixel size
+      is available. If no pixel size is available, the distance is not measured.
 
   RotationMeanZ:
     is_a: Measurement
     title: Rotation Mean Z
     description: >-
-      The mean rotation in the z direction in degrees.
+      The mean rotation in the z direction.
 
