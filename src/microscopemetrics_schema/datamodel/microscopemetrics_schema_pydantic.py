@@ -474,6 +474,7 @@ class Measurement(ConfiguredBaseModel):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -492,6 +493,7 @@ class TotalBeadCount(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -510,6 +512,7 @@ class ConsideredValidCount(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -528,6 +531,7 @@ class ConsideredLateralEdgeCount(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -546,6 +550,7 @@ class ConsideredSelfProximityCount(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -564,6 +569,7 @@ class ConsideredAxialEdgeCount(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -582,6 +588,7 @@ class ConsideredOutlierCount(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -724,6 +731,7 @@ class CenterRegionIntensityFraction(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -744,6 +752,7 @@ class CenterRegionAreaFraction(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -761,6 +770,7 @@ class CenterOfMassY(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -781,6 +791,7 @@ class CenterOfMassYRelative(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -798,6 +809,7 @@ class CenterOfMassX(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -818,6 +830,7 @@ class CenterOfMassXRelative(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -838,6 +851,7 @@ class CenterOfMassDistanceRelative(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -855,6 +869,7 @@ class CenterGeometricY(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -875,6 +890,7 @@ class CenterGeometricYRelative(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -892,6 +908,7 @@ class CenterGeometricX(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -912,6 +929,7 @@ class CenterGeometricXRelative(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -932,6 +950,7 @@ class CenterGeometricDistanceRelative(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -949,6 +968,7 @@ class CenterFittedY(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -969,6 +989,7 @@ class CenterFittedYRelative(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -986,6 +1007,7 @@ class CenterFittedX(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1006,6 +1028,7 @@ class CenterFittedXRelative(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1026,6 +1049,7 @@ class CenterFittedDistanceRelative(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1043,6 +1067,7 @@ class MaxIntensity(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1063,6 +1088,7 @@ class MaxMinIntensityRatio(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1083,6 +1109,7 @@ class MeanCornerIntensityRatio(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1103,6 +1130,7 @@ class MinCornerIntensityRatio(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1120,6 +1148,7 @@ class MaxIntensityPosY(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1140,6 +1169,7 @@ class MaxIntensityPosYRelative(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1157,6 +1187,7 @@ class MaxIntensityPosX(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1177,6 +1208,7 @@ class MaxIntensityPosXRelative(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1197,6 +1229,7 @@ class MaxIntensityDistanceRelative(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1214,6 +1247,7 @@ class TopLeftIntensityMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1231,6 +1265,7 @@ class TopLeftIntensityRatio(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1248,6 +1283,7 @@ class TopCenterIntensityMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1265,6 +1301,7 @@ class TopCenterIntensityRatio(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1282,6 +1319,7 @@ class TopRightIntensityMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1299,6 +1337,7 @@ class TopRightIntensityRatio(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1316,6 +1355,7 @@ class MiddleLeftIntensityMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1333,6 +1373,7 @@ class MiddleLeftIntensityRatio(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1350,6 +1391,7 @@ class MiddleCenterIntensityMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1367,6 +1409,7 @@ class MiddleCenterIntensityRatio(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1384,6 +1427,7 @@ class MiddleRightIntensityMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1401,6 +1445,7 @@ class MiddleRightIntensityRatio(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1418,6 +1463,7 @@ class BottomLeftIntensityMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1435,6 +1481,7 @@ class BottomLeftIntensityRatio(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1452,6 +1499,7 @@ class BottomCenterIntensityMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1469,6 +1517,7 @@ class BottomCenterIntensityRatio(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1486,6 +1535,7 @@ class BottomRightIntensityMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1503,6 +1553,7 @@ class BottomRightIntensityRatio(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1614,6 +1665,7 @@ class ConsideredIntensityStdOutlierCount(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1632,6 +1684,7 @@ class ConsideredBadFitAiryZCount(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1650,6 +1703,7 @@ class ConsideredBadFitAiryYCount(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1668,6 +1722,7 @@ class ConsideredBadFitAiryXCount(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1686,6 +1741,7 @@ class ConsideredBadFitGaussianZCount(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1704,6 +1760,7 @@ class ConsideredBadFitGaussianYCount(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1722,6 +1779,7 @@ class ConsideredBadFitGaussianXCount(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1739,6 +1797,7 @@ class IntensityIntegratedMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1756,6 +1815,7 @@ class IntensityIntegratedMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1773,6 +1833,7 @@ class IntensityMaxMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1790,6 +1851,7 @@ class IntensityMaxMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1807,6 +1869,7 @@ class IntensityMinMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1824,6 +1887,7 @@ class IntensityMinMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1841,6 +1905,7 @@ class IntensityStdMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1858,6 +1923,7 @@ class IntensityStdMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1875,6 +1941,7 @@ class FitAiryR2ZMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1892,6 +1959,7 @@ class FitAiryR2ZMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1909,6 +1977,7 @@ class FitAiryR2YMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1926,6 +1995,7 @@ class FitAiryR2YMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1943,6 +2013,7 @@ class FitAiryR2XMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1960,6 +2031,7 @@ class FitAiryR2XMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1977,6 +2049,7 @@ class FitGaussianR2ZMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -1994,6 +2067,7 @@ class FitGaussianR2ZMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2011,6 +2085,7 @@ class FitGaussianR2YMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2028,6 +2103,7 @@ class FitGaussianR2YMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2045,6 +2121,7 @@ class FitGaussianR2XMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2062,6 +2139,7 @@ class FitGaussianR2XMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2079,6 +2157,7 @@ class FwhmPixelZMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2096,6 +2175,7 @@ class FwhmPixelZMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2113,6 +2193,7 @@ class FwhmPixelYMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2130,6 +2211,7 @@ class FwhmPixelYMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2147,6 +2229,7 @@ class FwhmPixelXMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2164,6 +2247,7 @@ class FwhmPixelXMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2181,6 +2265,7 @@ class FwhmMicronZMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2198,6 +2283,7 @@ class FwhmMicronZMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2215,6 +2301,7 @@ class FwhmMicronYMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2232,6 +2319,7 @@ class FwhmMicronYMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2249,6 +2337,7 @@ class FwhmMicronXMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2266,6 +2355,7 @@ class FwhmMicronXMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2283,6 +2373,7 @@ class FwhmLateralAsymmetryRatioMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2300,6 +2391,7 @@ class FwhmLateralAsymmetryRatioMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2317,6 +2409,7 @@ class FwhmAxialAsymmetryRatioMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2334,6 +2427,7 @@ class FwhmAxialAsymmetryRatioMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2352,6 +2446,7 @@ class AverageBeadFitAiryR2Z(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2370,6 +2465,7 @@ class AverageBeadFitAiryR2Y(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2388,6 +2484,7 @@ class AverageBeadFitAiryR2X(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2406,6 +2503,7 @@ class AverageBeadFitGaussianR2Z(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2424,6 +2522,7 @@ class AverageBeadFitGaussianR2Y(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2442,6 +2541,7 @@ class AverageBeadFitGaussianR2X(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2460,6 +2560,7 @@ class AverageBeadFwhmPixelZ(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2478,6 +2579,7 @@ class AverageBeadFwhmPixelY(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2496,6 +2598,7 @@ class AverageBeadFwhmPixelX(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2514,6 +2617,7 @@ class AverageBeadFwhmMicronZ(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2532,6 +2636,7 @@ class AverageBeadFwhmMicronY(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2550,6 +2655,7 @@ class AverageBeadFwhmMicronX(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2568,6 +2674,7 @@ class AverageBeadFwhmLateralAsymmetryRatio(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2586,6 +2693,7 @@ class AverageBeadFwhmAxialAsymmetryRatio(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2604,6 +2712,7 @@ class AverageBeadIntensityIntegrated(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2622,6 +2731,7 @@ class AverageBeadIntensityMax(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2640,6 +2750,7 @@ class AverageBeadIntensityMin(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2741,6 +2852,7 @@ class TranslationAbsMeanX(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2758,6 +2870,7 @@ class TranslationAbsMedianX(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2775,6 +2888,7 @@ class TranslationAbsMeanY(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2792,6 +2906,7 @@ class TranslationAbsMedianY(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2809,6 +2924,7 @@ class TranslationAbsMeanZ(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2826,6 +2942,7 @@ class TranslationAbsMedianZ(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2843,6 +2960,7 @@ class DistanceMean3D(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2860,6 +2978,7 @@ class DistanceMedian3D(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2877,6 +2996,7 @@ class RotationMeanZ(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2952,6 +3072,7 @@ class PowerMeasurement(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2970,6 +3091,7 @@ class NrOfMeasurements(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -2987,6 +3109,7 @@ class PowerMeanMw(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3004,6 +3127,7 @@ class PowerMedianMw(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3021,6 +3145,7 @@ class PowerStdMw(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3038,6 +3163,7 @@ class PowerMinMw(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3055,6 +3181,7 @@ class PowerMaxMw(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3073,6 +3200,7 @@ class PowerLinearityStartDatetime(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3091,6 +3219,7 @@ class PowerLinearityEndDatetime(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3108,6 +3237,7 @@ class PowerLinearitySlope(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3125,6 +3255,7 @@ class PowerLinearityIntercept(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3142,6 +3273,7 @@ class PowerLinearityCoefficientOfDetermination(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3159,6 +3291,7 @@ class PowerLinearityPValue(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3176,6 +3309,7 @@ class PowerLinearityStdErr(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3194,6 +3328,7 @@ class ShortTermPowerStabilityStartDatetime(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3212,6 +3347,7 @@ class ShortTermPowerStabilityEndDatetime(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3229,6 +3365,7 @@ class ShortTermPowerStability(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3247,6 +3384,7 @@ class LongTermPowerStabilityStartDatetime(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3265,6 +3403,7 @@ class LongTermPowerStabilityEndDatetime(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3282,6 +3421,7 @@ class LongTermPowerStability(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3368,6 +3508,7 @@ class StabilizationTimePointX(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3388,6 +3529,7 @@ class StabilizationTimePointY(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3408,6 +3550,7 @@ class StabilizationTimePointZ(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3428,6 +3571,7 @@ class StabilizationTimePoint3D(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3445,6 +3589,7 @@ class RelativePositionPixelXMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3462,6 +3607,7 @@ class RelativePositionPixelXMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3479,6 +3625,7 @@ class RelativePositionPixelYMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3496,6 +3643,7 @@ class RelativePositionPixelYMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3513,6 +3661,7 @@ class RelativePositionPixelZMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3530,6 +3679,7 @@ class RelativePositionPixelZMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3547,6 +3697,7 @@ class RelativePositionMicronXMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3564,6 +3715,7 @@ class RelativePositionMicronXMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3581,6 +3733,7 @@ class RelativePositionMicronYMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3598,6 +3751,7 @@ class RelativePositionMicronYMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3615,6 +3769,7 @@ class RelativePositionMicronZMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3632,6 +3787,7 @@ class RelativePositionMicronZMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3649,6 +3805,7 @@ class DisplacementPixelXMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3666,6 +3823,7 @@ class DisplacementPixelXMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3683,6 +3841,7 @@ class DisplacementPixelYMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3700,6 +3859,7 @@ class DisplacementPixelYMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3717,6 +3877,7 @@ class DisplacementPixelZMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3734,6 +3895,7 @@ class DisplacementPixelZMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3751,6 +3913,7 @@ class DisplacementMicronXMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3768,6 +3931,7 @@ class DisplacementMicronXMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3785,6 +3949,7 @@ class DisplacementMicronYMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3802,6 +3967,7 @@ class DisplacementMicronYMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3819,6 +3985,7 @@ class DisplacementMicronZMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3836,6 +4003,7 @@ class DisplacementMicronZMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3853,6 +4021,7 @@ class DisplacementMicron3DMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3870,6 +4039,7 @@ class DisplacementMicron3DMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3887,6 +4057,7 @@ class VelocityMicronPerSecXMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3904,6 +4075,7 @@ class VelocityMicronPerSecXMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3921,6 +4093,7 @@ class VelocityMicronPerSecYMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3938,6 +4111,7 @@ class VelocityMicronPerSecYMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3955,6 +4129,7 @@ class VelocityMicronPerSecZMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3972,6 +4147,7 @@ class VelocityMicronPerSecZMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -3989,6 +4165,7 @@ class VelocityMicronPerSec3DMean(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -4006,6 +4183,7 @@ class VelocityMicronPerSec3DMedian(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -4023,6 +4201,7 @@ class MsdSlopePixelX(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -4040,6 +4219,7 @@ class MsdSlopePixelY(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -4057,6 +4237,7 @@ class MsdSlopePixelZ(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -4074,6 +4255,7 @@ class MsdSlopeMicronX(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -4091,6 +4273,7 @@ class MsdSlopeMicronY(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -4108,6 +4291,7 @@ class MsdSlopeMicronZ(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -4125,6 +4309,7 @@ class MsdSlopeMicron3D(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -4142,6 +4327,7 @@ class MsdInterceptPixelX(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -4159,6 +4345,7 @@ class MsdInterceptPixelY(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -4176,6 +4363,7 @@ class MsdInterceptPixelZ(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -4193,6 +4381,7 @@ class MsdInterceptMicronX(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -4210,6 +4399,7 @@ class MsdInterceptMicronY(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -4227,6 +4417,7 @@ class MsdInterceptMicronZ(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -4244,6 +4435,7 @@ class MsdInterceptMicron3D(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -4261,6 +4453,7 @@ class MsdR2X(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -4278,6 +4471,7 @@ class MsdR2Y(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -4295,6 +4489,7 @@ class MsdR2Z(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -4312,6 +4507,7 @@ class MsdR23D(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -4398,6 +4594,7 @@ class VariationCoefficient(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
@@ -4415,6 +4612,7 @@ class SaturatedChannels(Measurement):
                        'TimeCoordinate',
                        'ChannelCoordinate']} })
     error: Optional[float] = Field(default=None, description="""The literal indicating the systematic error measured""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    units: Optional[str] = Field(default=None, description="""The units of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     domain: Optional[DomainEnum] = Field(default=None, description="""Enum describing the domain of the measurement""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     dimension: Optional[DimensionEnum] = Field(default=None, description="""Enum describing in which dimension the measurement is taken""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
     aggregation_method: Optional[AggregationMethodEnum] = Field(default=None, description="""Method used to aggregate the measurements""", json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })

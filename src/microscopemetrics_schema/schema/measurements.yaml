@@ -38,6 +38,12 @@ classes:
         description: >-
           The literal indicating the systematic error measured
         required: false
+      units:
+        range: string
+        multivalued: false
+        description: >-
+          The units of the measurement
+        required: false
       domain:
         range: DomainEnum
         description: >-

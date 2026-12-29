@@ -1,5 +1,5 @@
 # Auto generated from microscopemetrics_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-29T11:49:59
+# Generation date: 2026-12-29T23:10:22
 # Schema: microscopemetrics-schema
 #
 # id: https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema
@@ -335,6 +335,7 @@ class Measurement(YAMLRoot):
 
     value: float = None
     error: Optional[float] = None
+    units: Optional[str] = None
     domain: Optional[Union[str, "DomainEnum"]] = None
     dimension: Optional[Union[str, "DimensionEnum"]] = None
     aggregation_method: Optional[Union[str, "AggregationMethodEnum"]] = None
@@ -347,6 +348,9 @@ class Measurement(YAMLRoot):
 
         if self.error is not None and not isinstance(self.error, float):
             self.error = float(self.error)
+
+        if self.units is not None and not isinstance(self.units, str):
+            self.units = str(self.units)
 
         if self.domain is not None and not isinstance(self.domain, DomainEnum):
             self.domain = DomainEnum(self.domain)
@@ -6742,6 +6746,9 @@ slots.measurementsSeries__measurements = Slot(uri=MICROSCOPEMETRICS_SCHEMA['meas
 
 slots.measurement__error = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/error'], name="measurement__error", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/error'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.measurement__error, domain=None, range=Optional[float])
+
+slots.measurement__units = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/units'], name="measurement__units", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/units'),
+                   model_uri=MICROSCOPEMETRICS_SCHEMA.measurement__units, domain=None, range=Optional[str])
 
 slots.measurement__domain = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/domain'], name="measurement__domain", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/domain'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.measurement__domain, domain=None, range=Optional[Union[str, "DomainEnum"]])
