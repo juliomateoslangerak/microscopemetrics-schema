@@ -7,6 +7,7 @@ from microscopemetrics_schema.strategies import (
     st_mm_output,
     st_mm_roi,
     st_mm_rectangle,
+    st_mm_table,
 )
 from microscopemetrics_schema.strategies.samples.fluorescent_beads_strategies import (
     st_mm_non_psf_beads_sample,
@@ -67,7 +68,7 @@ def st_mm_stage_drift_output(
         processing_entity=st.just("StageDriftAnalysis"),
     ),
     measurements=st.lists(st_mm_stage_drift_measurement_series(), min_size=1, max_size=1),
-    image_properties=st.text(min_size=1, max_size=32),
+    image_properties=st_mm_table(),
 ) -> mm_schema.StageDriftOutput:
     mm_output = draw(output)
     return mm_schema.StageDriftOutput(

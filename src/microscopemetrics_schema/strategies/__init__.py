@@ -42,10 +42,9 @@ def st_mm_metrics_object(
 
 
 @st.composite
-def st_mm_microscope(
+def st_mm_device(
     draw,
     metrics_object=st_mm_metrics_object(),
-    microscope_type=st.sampled_from(["widefield", "confocal", "sted", "sim_3d", "other"]),
     manufacturer=st.text(
         alphabet=st.characters(codec="latin-1"), min_size=1, max_size=32
     ),
@@ -55,14 +54,11 @@ def st_mm_microscope(
     serial_number=st.text(
         alphabet=st.characters(codec="latin-1"), min_size=1, max_size=32
     ),
-    data_reference=st_mm_data_reference(),
-) -> mm_schema.Microscope:
+):
     metrics_object = draw(metrics_object)
-    return mm_schema.Microscope(
+    return mm_schema.Device(
         name=metrics_object.name,
         description=metrics_object.description,
-        data_reference=draw(data_reference),
-        microscope_type=draw(microscope_type),
         manufacturer=draw(manufacturer),
         model=draw(model),
         serial_number=draw(serial_number),
@@ -70,15 +66,48 @@ def st_mm_microscope(
 
 
 @st.composite
+def st_mm_instrument(
+    draw,
+    device=st_mm_device(),
+) -> mm_schema.Instrument:
+    device = draw(device)
+    return mm_schema.Instrument(
+        name=device.name,
+        description=device.description,
+        manufacturer=device.manufacturer,
+        model=device.model,
+        serial_number=device.serial_number,
+    )
+
+
+@st.composite
+def st_mm_microscope(
+    draw,
+    instrument=st_mm_instrument(),
+    microscope_type=st.sampled_from(["widefield", "confocal", "sted", "sim_3d", "other"]),
+    data_reference=st_mm_data_reference(),
+) -> mm_schema.Microscope:
+    instrument = draw(instrument)
+    return mm_schema.Microscope(
+        name=instrument.name,
+        description=instrument.description,
+        data_reference=draw(data_reference),
+        microscope_type=draw(microscope_type),
+        manufacturer=instrument.manufacturer,
+        model=instrument.model,
+        serial_number=instrument.serial_number,
+    )
+
+
+@st.composite
 def st_mm_experimenter(
     draw,
-    name=st.text(
-        alphabet=st.characters(codec="latin-1"), min_size=1, max_size=32
-    ),
+    named_thing=st_mm_metrics_object(),
     orcid=st.from_regex(r"[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{4}", fullmatch=True),
 ) -> mm_schema.Experimenter:
+    named_thing = draw(named_thing)
     return mm_schema.Experimenter(
-        name=draw(name),
+        name=named_thing.name,
         orcid=draw(orcid),
     )
 
@@ -545,4 +574,32 @@ def st_mm_roi(
         rectangles=[shape for shape in shapes if isinstance(shape, mm_schema.Rectangle)],
         ellipses=[shape for shape in shapes if isinstance(shape, mm_schema.Ellipse)],
         polygons=[shape for shape in shapes if isinstance(shape, mm_schema.Polygon)],
+    )
+
+
+@st.composite
+def st_mm_column(
+    draw,
+    metrics_object=st_mm_metrics_object(),
+    values=st.lists(st.text(), min_size=5, max_size=5),
+):
+    metrics_object = draw(metrics_object)
+    return mm_schema.Column(
+        name=metrics_object.name,
+        description=metrics_object.description,
+        values=draw(values),
+    )
+
+
+@st.composite
+def st_mm_table(
+    draw,
+    metrics_object=st_mm_metrics_object(),
+    columns=st.lists(st_mm_column(), min_size=2, max_size=5),
+):
+    named_object = draw(metrics_object)
+    return mm_schema.Table(
+        name=named_object.name,
+        description=named_object.description,
+        columns=draw(columns),
     )

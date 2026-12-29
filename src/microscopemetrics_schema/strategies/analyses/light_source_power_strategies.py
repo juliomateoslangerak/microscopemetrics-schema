@@ -1,10 +1,10 @@
 from hypothesis import strategies as st
 from microscopemetrics_schema.datamodel import microscopemetrics_schema as mm_schema
 from microscopemetrics_schema.strategies import (
-    st_mm_metrics_object,
     st_mm_dataset,
-    st_mm_measurement,
     st_mm_output,
+    st_mm_instrument,
+    st_mm_device,
 )
 
 
@@ -41,29 +41,14 @@ def st_mm_power_meter(
 def st_mm_light_source_power_measurement(
     draw,
     measurement_datetime=st.datetimes(),
-    light_source=st_mm_light_source(),
-    power_meter=st_mm_power_meter(),
-    measuring_location=st.sampled_from(
-        [
-            "source_exit",
-            "fiber_exit",
-            "objective_backfocal",
-            "objective_exit",
-            "objective_focal",
-            "other",
-        ]
-    ),
     power_set_point=st.floats(min_value=0.0, max_value=1.0),
-    power_mw=st.floats(min_value=0.0, max_value=100.0),
+    value=st.floats(min_value=0.0, max_value=100.0),
     integration_time_seconds=st.floats(min_value=0.0, max_value=0.5),
 ) -> mm_schema.PowerMeasurement:
     return mm_schema.PowerMeasurement(
         measurement_datetime=draw(measurement_datetime),
-        light_source=draw(light_source).name,
-        power_meter=draw(power_meter).name,
-        measuring_location=draw(measuring_location),
         power_set_point=draw(power_set_point),
-        power_mw=draw(power_mw),
+        value=draw(value),
         integration_time_seconds=draw(integration_time_seconds),
     )
 
@@ -101,17 +86,34 @@ def st_mm_light_source_power_input_parameters(
 
 
 @st.composite
+def st_mm_power_measurement(
+    draw,
+    value=st.floats(min_value=0.0, max_value=1.0),
+    measurement_datetime=st.datetimes(),
+    power_set_point=st.floats(min_value=0.0, max_value=1.0),
+    integration_time_seconds=st.floats(min_value=0.1, max_value=1.0),
+) -> mm_schema.PowerMeasurement:
+
+    return mm_schema.PowerMeasurement(
+        value=draw(value),
+        measurement_datetime=draw(measurement_datetime),
+        power_set_point=draw(power_set_point),
+        integration_time_seconds=draw(integration_time_seconds),
+    )
+
+
+@st.composite
 def st_mm_light_source_power_measurement_series(
     draw,
-    measuring_instrument=st.text(alphabet=st.characters(codec="latin-1"), min_size=1, max_size=32),
-    measured_device=st.text(alphabet=st.characters(codec="latin-1"), min_size=1, max_size=32),
-    measuring_location=st.just("objective_focal"),
-    measurements=st.lists(st_mm_measurement(), min_size=1, max_size=3),
+    measuring_instrument=st_mm_instrument(),
+    measured_device=st_mm_device(),
+    measurement_location=st.just("objective_focal"),
+    measurements=st.lists(st_mm_power_measurement(), min_size=1, max_size=3),
 ) -> mm_schema.LightSourcePowerMeasurement:
     return mm_schema.LightSourcePowerMeasurement(
         measuring_instrument=draw(measuring_instrument),
         measured_device=draw(measured_device),
-        measuring_location=draw(measuring_location),
+        measurement_location=draw(measurement_location),
         measurements=draw(measurements),
     )
 

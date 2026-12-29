@@ -6,6 +6,7 @@ from microscopemetrics_schema.strategies import (
     st_mm_measurement,
     st_mm_output,
     st_mm_roi,
+    st_mm_table,
 )
 from microscopemetrics_schema.strategies.samples.fluorescent_beads_strategies import (
     st_mm_multi_wavelength_beads_sample,
@@ -80,8 +81,8 @@ def st_mm_co_registration_output(
     considered_bead_centers_self_proximity=st.lists(st_mm_roi(), max_size=3, unique_by=lambda roi: roi.name),
     considered_bead_centers_axial_edge=st.lists(st_mm_roi(), max_size=3, unique_by=lambda roi: roi.name),
     considered_bead_centers_outlier=st.lists(st_mm_roi(), max_size=3, unique_by=lambda roi: roi.name),
-    bead_properties=st.text(min_size=1, max_size=32),
-    image_properties=st.text(min_size=1, max_size=32),
+    bead_properties=st_mm_table(),
+    image_properties=st_mm_table(),
 ) -> mm_schema.CoRegistrationOutput:
     mm_output = draw(output)
     return mm_schema.CoRegistrationOutput(
