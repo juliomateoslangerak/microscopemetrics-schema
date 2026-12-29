@@ -160,7 +160,6 @@ classes:
         range: Experimenter
         description: The authors of the protocol
         multivalued: true
-        inlined: false
       url:
         range: string
         description: The URL where the protocol can be found
