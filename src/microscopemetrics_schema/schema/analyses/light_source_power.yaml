@@ -66,10 +66,16 @@ classes:
       - HasMeasuredDevice
     description: >-
       Key measurements for light source power measurements.
-    slots:
-      - measuring_location
+    attributes:
+      measurement_location:
+        range: MeasuringLocationEnum
+        description: >-
+          The location at which the measurement was taken.
+        required: false
+        multivalued: false
 
   PowerMeasurement:
+    is_a: Measurement
     description: >-
       A single power measurement for a light source.
     attributes:
@@ -79,18 +85,6 @@ classes:
           The datetime of the measurement.
         required: true
         multivalued: false
-      light_source:
-        range: LightSource
-        description: >-
-          The id of the light source under investigation.
-        multivalued: false
-        inlined: false
-      power_meter:
-        range: string
-        description: >-
-          The id of the power meter used to measure the power.
-        multivalued: false
-        inlined: false
       power_set_point:
         range: float
         description: >-
@@ -98,20 +92,12 @@ classes:
         multivalued: false
         minimum_value: 0.0
         maximum_value: 1.0
-      power_mw:
-        range: float
-        description: >-
-          The power measured in milliwatts.
-        multivalued: false
-        minimum_value: 0.0
       integration_time_seconds:
         range: float
         description: >-
           The integration time in seconds.
         multivalued: false
         minimum_value: 0.0
-    slots:
-      - measuring_location
 
   LightSource:
     is_a: Device
@@ -270,13 +256,6 @@ classes:
       The long term stability of the light source
 
 slots:
-  measuring_location:
-    range: MeasuringLocationEnum
-    description: >-
-      The location at which the measurement was taken.
-    required: false
-    multivalued: false
-
   # Input parameters
   linearity_required_measurements:
     range: integer
