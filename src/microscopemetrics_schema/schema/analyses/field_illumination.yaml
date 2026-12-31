@@ -165,7 +165,7 @@ classes:
     is_a: Measurement
     title: Center of Mass Y
     description: >-
-      The y coordinate of the center of mass of the center of illumination region. In pixels. One value per channel.
+      The y coordinate of the center of mass of the center of illumination region. One value per channel.
 
   CenterOfMassYRelative:
     is_a: Measurement
@@ -183,7 +183,7 @@ classes:
     is_a: Measurement
     title: Center of Mass X
     description: >-
-      The x coordinate of the center of mass of the center of illumination region. In pixels. One value per channel.
+      The x coordinate of the center of mass of the center of illumination region. One value per channel.
 
   CenterOfMassXRelative:
     is_a: Measurement
@@ -213,7 +213,7 @@ classes:
     is_a: Measurement
     title: Center Geometric Y
     description: >-
-      The y coordinate of the geometric center of the center of illumination region. In pixels. One value per channel.
+      The y coordinate of the geometric center of the center of illumination region. One value per channel.
 
   CenterGeometricYRelative:
     is_a: Measurement
@@ -231,7 +231,7 @@ classes:
     is_a: Measurement
     title: Center Geometric X
     description: >-
-      The x coordinate of the geometric center of the center of illumination region. In pixels
+      The x coordinate of the geometric center of the center of illumination region.
 
   CenterGeometricXRelative:
     is_a: Measurement
@@ -260,7 +260,7 @@ classes:
     is_a: Measurement
     title: Center Fitted Y
     description: >-
-      The y coordinate of the fitted center of illumination. In pixels
+      The y coordinate of the fitted center of illumination.
 
   CenterFittedYRelative:
     is_a: Measurement
@@ -277,7 +277,7 @@ classes:
     is_a: Measurement
     title: Center Fitted X
     description: >-
-      The x coordinate of the fitted center of illumination. In pixels
+      The x coordinate of the fitted center of illumination.
 
   CenterFittedXRelative:
     is_a: Measurement
@@ -342,7 +342,7 @@ classes:
     is_a: Measurement
     title: Max Intensity Pos Y
     description: >-
-      The y coordinate of the maximum intensity of the center of illumination. In pixels
+      The y coordinate of the maximum intensity of the center of illumination.
 
   MaxIntensityPosYRelative:
     is_a: Measurement
@@ -359,7 +359,7 @@ classes:
     is_a: Measurement
     title: Max Intensity Pos X
     description: >-
-      The x coordinate of the maximum intensity of the center of illumination. In pixels
+      The x coordinate of the maximum intensity of the center of illumination.
 
   MaxIntensityPosXRelative:
     is_a: Measurement

@@ -1,5 +1,5 @@
 # Auto generated from microscopemetrics_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-29T23:10:22
+# Generation date: 2026-12-31T17:34:38
 # Schema: microscopemetrics-schema
 #
 # id: https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema
@@ -807,7 +807,7 @@ class CenterRegionAreaFraction(Measurement):
 @dataclass(repr=False)
 class CenterOfMassY(Measurement):
     """
-    The y coordinate of the center of mass of the center of illumination region. In pixels. One value per channel.
+    The y coordinate of the center of mass of the center of illumination region. One value per channel.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -845,7 +845,7 @@ class CenterOfMassYRelative(Measurement):
 @dataclass(repr=False)
 class CenterOfMassX(Measurement):
     """
-    The x coordinate of the center of mass of the center of illumination region. In pixels. One value per channel.
+    The x coordinate of the center of mass of the center of illumination region. One value per channel.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -907,7 +907,7 @@ class CenterOfMassDistanceRelative(Measurement):
 @dataclass(repr=False)
 class CenterGeometricY(Measurement):
     """
-    The y coordinate of the geometric center of the center of illumination region. In pixels. One value per channel.
+    The y coordinate of the geometric center of the center of illumination region. One value per channel.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -945,7 +945,7 @@ class CenterGeometricYRelative(Measurement):
 @dataclass(repr=False)
 class CenterGeometricX(Measurement):
     """
-    The x coordinate of the geometric center of the center of illumination region. In pixels
+    The x coordinate of the geometric center of the center of illumination region.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -1007,7 +1007,7 @@ class CenterGeometricDistanceRelative(Measurement):
 @dataclass(repr=False)
 class CenterFittedY(Measurement):
     """
-    The y coordinate of the fitted center of illumination. In pixels
+    The y coordinate of the fitted center of illumination.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -1045,7 +1045,7 @@ class CenterFittedYRelative(Measurement):
 @dataclass(repr=False)
 class CenterFittedX(Measurement):
     """
-    The x coordinate of the fitted center of illumination. In pixels
+    The x coordinate of the fitted center of illumination.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -1191,7 +1191,7 @@ class MinCornerIntensityRatio(Measurement):
 @dataclass(repr=False)
 class MaxIntensityPosY(Measurement):
     """
-    The y coordinate of the maximum intensity of the center of illumination. In pixels
+    The y coordinate of the maximum intensity of the center of illumination.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -1229,7 +1229,7 @@ class MaxIntensityPosYRelative(Measurement):
 @dataclass(repr=False)
 class MaxIntensityPosX(Measurement):
     """
-    The x coordinate of the maximum intensity of the center of illumination. In pixels
+    The x coordinate of the maximum intensity of the center of illumination.
     """
     _inherited_slots: ClassVar[list[str]] = []
 

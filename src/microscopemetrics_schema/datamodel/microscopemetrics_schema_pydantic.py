@@ -760,7 +760,7 @@ class CenterRegionAreaFraction(Measurement):
 
 class CenterOfMassY(Measurement):
     """
-    The y coordinate of the center of mass of the center of illumination region. In pixels. One value per channel.
+    The y coordinate of the center of mass of the center of illumination region. One value per channel.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
          'title': 'Center of Mass Y'})
@@ -799,7 +799,7 @@ class CenterOfMassYRelative(Measurement):
 
 class CenterOfMassX(Measurement):
     """
-    The x coordinate of the center of mass of the center of illumination region. In pixels. One value per channel.
+    The x coordinate of the center of mass of the center of illumination region. One value per channel.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
          'title': 'Center of Mass X'})
@@ -859,7 +859,7 @@ class CenterOfMassDistanceRelative(Measurement):
 
 class CenterGeometricY(Measurement):
     """
-    The y coordinate of the geometric center of the center of illumination region. In pixels. One value per channel.
+    The y coordinate of the geometric center of the center of illumination region. One value per channel.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
          'title': 'Center Geometric Y'})
@@ -898,7 +898,7 @@ class CenterGeometricYRelative(Measurement):
 
 class CenterGeometricX(Measurement):
     """
-    The x coordinate of the geometric center of the center of illumination region. In pixels
+    The x coordinate of the geometric center of the center of illumination region.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
          'title': 'Center Geometric X'})
@@ -958,7 +958,7 @@ class CenterGeometricDistanceRelative(Measurement):
 
 class CenterFittedY(Measurement):
     """
-    The y coordinate of the fitted center of illumination. In pixels
+    The y coordinate of the fitted center of illumination.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
          'title': 'Center Fitted Y'})
@@ -997,7 +997,7 @@ class CenterFittedYRelative(Measurement):
 
 class CenterFittedX(Measurement):
     """
-    The x coordinate of the fitted center of illumination. In pixels
+    The x coordinate of the fitted center of illumination.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
          'title': 'Center Fitted X'})
@@ -1138,7 +1138,7 @@ class MinCornerIntensityRatio(Measurement):
 
 class MaxIntensityPosY(Measurement):
     """
-    The y coordinate of the maximum intensity of the center of illumination. In pixels
+    The y coordinate of the maximum intensity of the center of illumination.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
          'title': 'Max Intensity Pos Y'})
@@ -1177,7 +1177,7 @@ class MaxIntensityPosYRelative(Measurement):
 
 class MaxIntensityPosX(Measurement):
     """
-    The x coordinate of the maximum intensity of the center of illumination. In pixels
+    The x coordinate of the maximum intensity of the center of illumination.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/analyses/field_illumination',
          'title': 'Max Intensity Pos X'})
