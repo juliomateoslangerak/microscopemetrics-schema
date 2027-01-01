@@ -1,5 +1,5 @@
 # Auto generated from microscopemetrics_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-31T17:34:38
+# Generation date: 2027-01-01T10:49:31
 # Schema: microscopemetrics-schema
 #
 # id: https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema
@@ -6239,20 +6239,20 @@ class Mask(Shape):
     class_model_uri: ClassVar[URIRef] = MICROSCOPEMETRICS_SCHEMA.Mask
 
     name: str = None
-    x_coord: int = None
-    y_coord: int = None
+    x_coord: Union[dict, SpaceCoordinate] = None
+    y_coord: Union[dict, SpaceCoordinate] = None
     mask: Optional[Union[dict, ImageMask]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.x_coord):
             self.MissingRequiredField("x_coord")
-        if not isinstance(self.x_coord, int):
-            self.x_coord = int(self.x_coord)
+        if not isinstance(self.x_coord, SpaceCoordinate):
+            self.x_coord = SpaceCoordinate(**as_dict(self.x_coord))
 
         if self._is_empty(self.y_coord):
             self.MissingRequiredField("y_coord")
-        if not isinstance(self.y_coord, int):
-            self.y_coord = int(self.y_coord)
+        if not isinstance(self.y_coord, SpaceCoordinate):
+            self.y_coord = SpaceCoordinate(**as_dict(self.y_coord))
 
         if self.mask is not None and not isinstance(self.mask, ImageMask):
             self.mask = ImageMask(**as_dict(self.mask))
@@ -7373,9 +7373,3 @@ slots.UserExperimentOutput_intensity_profiles = Slot(uri=MICROSCOPEMETRICS_SCHEM
 
 slots.SaturatedChannels_value = Slot(uri=MICROSCOPEMETRICS_SCHEMA['measurements/value'], name="SaturatedChannels_value", curie=MICROSCOPEMETRICS_SCHEMA.curie('measurements/value'),
                    model_uri=MICROSCOPEMETRICS_SCHEMA.SaturatedChannels_value, domain=SaturatedChannels, range=int)
-
-slots.Mask_x_coord = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/x_coord'], name="Mask_x_coord", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/x_coord'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.Mask_x_coord, domain=Mask, range=int)
-
-slots.Mask_y_coord = Slot(uri=MICROSCOPEMETRICS_SCHEMA['limi/y_coord'], name="Mask_y_coord", curie=MICROSCOPEMETRICS_SCHEMA.curie('limi/y_coord'),
-                   model_uri=MICROSCOPEMETRICS_SCHEMA.Mask_y_coord, domain=Mask, range=int)

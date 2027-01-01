@@ -531,11 +531,6 @@ classes:
         range: ImageMask
         description: The mask image
         multivalued: false
-    slot_usage:
-      x_coord:
-        range: integer
-      y_coord:
-        range: integer
 
   Color:
     description: A color as defined by RGB values and an optional alpha value

@@ -5476,12 +5476,10 @@ class Mask(Shape):
     """
     A mask as defined by a boolean image
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/limi',
-         'slot_usage': {'x_coord': {'name': 'x_coord', 'range': 'integer'},
-                        'y_coord': {'name': 'y_coord', 'range': 'integer'}}})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://MontpellierRessourcesImagerie.github.io/microscopemetrics-schema/limi'})
 
-    x_coord: int = Field(default=..., description="""The x coordinate of a shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
-    y_coord: int = Field(default=..., description="""The y coordinate of a shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
+    x_coord: SpaceCoordinate = Field(default=..., description="""The x coordinate of a shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
+    y_coord: SpaceCoordinate = Field(default=..., description="""The y coordinate of a shape""", json_schema_extra = { "linkml_meta": {'domain_of': ['Point', 'Rectangle', 'Ellipse', 'Vertex', 'Mask']} })
     mask: Optional[ImageMask] = Field(default=None, description="""The mask image""", json_schema_extra = { "linkml_meta": {'domain_of': ['Mask']} })
     z_coord: Optional[SpaceCoordinate] = Field(default=None, description="""The z coordinate""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
     c_coord: Optional[ChannelCoordinate] = Field(default=None, description="""The c coordinate""", json_schema_extra = { "linkml_meta": {'domain_of': ['Shape']} })
